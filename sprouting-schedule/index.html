@@ -12,7 +12,7 @@
 @media(max-width:800px){.layout{grid-template-columns:240px 1fr}.guide,.workspace,.section-heading{padding:20px}.fields{grid-template-columns:1fr}header{align-items:flex-start}.save-area{flex-direction:column-reverse;align-items:flex-end;gap:6px}.save-status{max-width:150px;text-align:right}}
 @media(max-width:600px){header{padding:24px 16px 20px;gap:12px}h1{max-width:210px}header .subtitle{font-size:var(--text-xs)}.save-status{font-size:var(--text-xs);max-width:130px}.save-area button{padding:10px 12px;white-space:nowrap}nav{padding:6px 8px;gap:0;justify-content:space-between}nav a{padding:10px 8px;font-size:var(--text-xs)}nav .nav-caption{display:none}main{padding:20px 12px 32px}.notice{padding:14px;gap:8px;align-items:flex-start}.notice .text-button{white-space:normal;min-width:60px}.overview{align-items:flex-start}.overview span{text-align:right;max-width:155px}.layout{display:block}.guide{border-right:0;border-bottom:1px solid var(--line);padding:16px}.facts{grid-template-columns:1fr 1fr;gap:12px}.guide details{margin-top:12px}.workspace,.section-heading{padding:16px}.section-title{gap:10px}.fields{grid-template-columns:1fr 1fr}.fields .field:first-child{grid-column:1/-1}.task-time{max-width:86px}.batch-line{align-items:flex-start}.batch-line button{white-space:nowrap}.section-heading .badge{max-width:130px;white-space:normal;text-align:center}footer{display:block}footer span{display:block;margin-bottom:8px}.schedule-heading{gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+.alerts{margin:-12px 0 28px;border:1px solid var(--line);border-radius:5px;background:var(--white);font-size:var(--text-sm)}.alerts summary{padding:14px 20px;cursor:pointer;font-weight:600;min-height:44px}.alerts summary span{font-weight:400;color:var(--muted)}.alerts-body{padding:0 20px 18px}.alerts-body p{margin:0 0 12px}.alerts input{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);width:100%}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,6 +21,7 @@
 <main id="main">
 <div class="notice"><p><strong>Rinse, then drain completely.</strong><br>Checkboxes, notes, and batch edits save automatically in this browser. Use “Save HTML” for a backup or to move your progress to another device.</p><button class="text-button" id="help-toggle" aria-expanded="false" aria-controls="help">How it works</button></div>
 <section id="help" class="help" hidden><h2>Your portable growing log</h2><p>Start each batch independently. Edit seed amounts, soak duration, rinse frequency, light-change day, and planned growing days. Every rinse has its own checkbox; checking it records the completion time.</p><p>Save HTML downloads a complete, offline copy of this dashboard with all four batches, notes, and progress embedded. Changes also save automatically in this browser, so reopening this page on the same device picks up where you left off. Progress does not sync between devices or browsers, and clearing browser data erases it. Use Save HTML for a backup or to continue elsewhere. Some mobile file viewers show only a preview; open the file in a browser that supports local HTML.</p><p>Schedule convention: growing day 1 begins after the initial soak. Rinses are evenly spaced from that point (every 12 hours for twice daily or every 8 hours for three times daily). These clock times are a planning choice, not times specified by the PDFs. Dates use the viewing device’s local timezone; elapsed-hour spacing stays fixed across clock changes.</p><p>Harvest windows are estimates, not automatic readiness checks. Follow the listed size or leaf criteria. You can harvest early when ready; future rinses become inactive. If a batch needs longer, edit the plan before continuing; rebuilding a schedule clears that batch’s checkmarks.</p><p>Care instructions come from the four supplied PDFs. The broccoli PDF gives both 2–3 rinses daily and a twice-daily tip; the default is twice daily, with a three-rinse option. The optional customer tip about a 5–10 minute broccoli rinse soak is not included as a required step.</p></section>
+<details class="alerts" id="alerts"><summary>Email alerts · <span id="alert-summary">Off</span></summary><div class="alerts-body"><p>Get an email when you start, rebuild, harvest, or clear a batch, and when a batch changes stage: soak done, each new growing day with its rinse times, move to light, harvest window, and harvest check. Stage emails arrive within about 5 minutes, even with this page closed.</p><p class="small" id="alert-status" role="status">Paste the Web app URL from your Sprouting Schedule Alerts script to turn alerts on. It is stored only in this browser.</p><form id="alert-form"><label class="field">Alerts web app URL<input id="alert-url" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label><div class="form-actions"><button class="primary" type="submit">Save &amp; turn on</button><button type="button" id="alert-test">Send test email</button><button type="button" class="text-button" id="alert-off">Turn off</button></div></form></div></details>
 <div class="overview"><h2>Your batch checklists</h2><span id="overview">Start a batch to build its schedule.</span></div>
 <div id="app"></div>
 <footer><span>Instructions: your four sprouting PDFs · Each document is one page.</span><span>Created with Perplexity Computer</span></footer>
@@ -127,7 +128,7 @@ e.preventDefault();const id=e.target.dataset.form,t=TYPES.find(t=>t.id===id),f=n
 if(!Number.isFinite(start.getTime()))return;
 const previous=state[id];
 state[id]={...previous,start:start.toISOString(),seed:String(f.get('seed')).trim(),soak:Number(f.get('soak')),freq:Number(f.get('freq')),days:Number(f.get('days')),lightDay:Number(f.get('lightDay')||3),checks:{},harvestedAt:null};
-editing.delete(id);dayOpen.add(`${id}-${Math.min(state[id].days,growDay(state[id]))}`);markDirty();render();
+editing.delete(id);dayOpen.add(`${id}-${Math.min(state[id].days,growDay(state[id]))}`);markDirty();render();alertSchedule(t,previous.start?'rebuilt':'started');
 });
 document.getElementById('app').addEventListener('input',e=>{
 if(e.target.dataset.notes){state[e.target.dataset.notes].notes=e.target.value;markDirty()}
@@ -137,6 +138,7 @@ const id=e.target.dataset.type,key=e.target.dataset.check;if(!id||!key)return;
 if(e.target.checked)state[id].checks[key]=Date.now();else delete state[id].checks[key];
 if(key==='harvested')state[id].harvestedAt=e.target.checked?Date.now():null;
 markDirty();render();
+if(key==='harvested'){const t=TYPES.find(x=>x.id===id);if(e.target.checked)alertCancel(t,`${t.name} batch harvested`,`${t.name} was marked harvested ${fullStamp(state[id].harvestedAt)}. Remaining stage alerts for this batch are canceled.`);else alertSchedule(t,null)}
 });
 document.getElementById('app').addEventListener('click',e=>{
 const el=e.target.closest('button');if(!el)return;
@@ -144,7 +146,7 @@ if(el.dataset.edit){editing.add(el.dataset.edit);render()}
 if(el.dataset.cancel){editing.delete(el.dataset.cancel);render()}
 if(el.dataset.askReset)document.getElementById('confirm-'+el.dataset.askReset).hidden=false;
 if(el.dataset.keep)document.getElementById('confirm-'+el.dataset.keep).hidden=true;
-if(el.dataset.reset){const id=el.dataset.reset;state[id]=blank(TYPES.find(t=>t.id===id));editing.delete(id);markDirty();render()}
+if(el.dataset.reset){const id=el.dataset.reset,t0=TYPES.find(t=>t.id===id);if(state[id].start&&!state[id].harvestedAt)alertCancel(t0,`${t0.name} batch cleared`,`The ${t0.name} batch was cleared. Its remaining stage alerts are canceled.`);state[id]=blank(t0);editing.delete(id);markDirty();render()}
 });
 document.getElementById('help-toggle').addEventListener('click',e=>{
 const help=document.getElementById('help');help.hidden=!help.hidden;e.target.setAttribute('aria-expanded',String(!help.hidden));
@@ -160,6 +162,52 @@ const blob=new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charse
 const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`Sprouting-Schedule-${localInput(new Date()).replace(/[:T]/g,'-')}.html`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }catch(e){document.getElementById('save-status').textContent='Download failed. Keep this page open and try again.'}
 });
+
+const ALERT_KEY='sprouting-schedule-alerts-v1';
+let alertUrl='';try{alertUrl=localStorage.getItem(ALERT_KEY)||''}catch(e){}
+const fullStamp=ms=>new Date(ms).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function alertStatus(msg){document.getElementById('alert-status').textContent=msg}
+function alertUi(){document.getElementById('alert-summary').textContent=alertUrl?'On':'Off';document.getElementById('alert-url').value=alertUrl}
+function alertPost(payload,okMsg){
+if(!alertUrl)return;
+fetch(alertUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+.then(()=>alertStatus(`${okMsg||'Alert sent'} · ${clock(Date.now())}`))
+.catch(()=>alertStatus('An alert could not be sent. Check your connection, then use Send test email.'));
+}
+function rinseTimes(b,d){return Array.from({length:b.freq},(_,r)=>stamp(end(b)+((d-1)*24+(r+1)*24/b.freq)*HOUR)).join('; ')}
+function pageLink(){return /^https?:/.test(location.href)?`\n\nOpen the dashboard: ${location.href.split('#')[0]}`:''}
+function batchLine(t,b){return `${t.name} batch: ${b.seed}, soak started ${fullStamp(new Date(b.start).getTime())}, ${b.soak}-hour soak, rinse every ${24/b.freq} hours, ${b.days} planned growing days.`}
+function stageEvents(t,b){
+const s=new Date(b.start).getTime(),e=end(b),map=new Map();
+const add=(at,subject,line)=>{const x=map.get(at)||{at,subjects:[],lines:[]};x.subjects.push(subject);x.lines.push(line);map.set(at,x)};
+if(s>Date.now()+60000)add(s,`${t.name} soak begins`,`Time to soak: ${b.seed}; ${t.water.toLowerCase()}. Soak for ${b.soak} hours.`);
+add(e,`${t.name} soak done · growing day 1`,`Soak is complete. ${t.initial} ${t.environment}\nDay 1 rinse & drain times: ${rinseTimes(b,1)}.`);
+for(let d=2;d<=b.days;d++)add(e+(d-1)*24*HOUR,`${t.name} growing day ${d}`,`Growing day ${d} of ${b.days} has started. Rinse & drain ${b.freq} times: ${rinseTimes(b,d)}.`);
+if(t.light)add(e+(b.lightDay-1)*24*HOUR,`move ${t.name.toLowerCase()} to ${t.id==='salad'?'bright ':''}light`,`Move the jar to ${t.id==='salad'?'bright ':''}light now (${b.lightDay-1} full growing days after the soak).`);
+if(t.days[0]<b.days)add(e+t.days[0]*24*HOUR,`${t.name} harvest window opens`,`The harvest window is open. Harvest when: ${t.ready}`);
+add(e+b.days*24*HOUR,`${t.name}: check harvest readiness`,`All ${b.days} planned growing days are done. Harvest when: ${t.ready} Mark the batch harvested on the dashboard to stop alerts.`);
+return [...map.values()].filter(x=>x.at>Date.now()).sort((a,c)=>a.at-c.at).map(x=>({at:x.at,subject:x.subjects.join(' · '),body:`${x.lines.join('\n\n')}\n\n${batchLine(t,b)}${pageLink()}`}));
+}
+function alertSchedule(t,kind){
+const b=state[t.id];if(!alertUrl||!b.start)return;
+const events=b.harvestedAt?[]:stageEvents(t,b);
+const payload={action:'schedule',variety:t.id,events};
+if(kind){const list=events.length?events.map(ev=>`• ${fullStamp(ev.at)} — ${ev.subject}`).join('\n'):'No upcoming stage alerts.';
+payload.now={subject:`${t.name} batch ${kind}`,body:`${batchLine(t,b)}\n\nUpcoming stage alerts:\n${list}${pageLink()}`}}
+alertPost(payload,kind?`${t.name} ${kind} alert sent`:`${t.name} stage alerts updated`);
+}
+function alertCancel(t,subject,body){if(!alertUrl)return;alertPost({action:'cancel',variety:t.id,now:subject?{subject,body:body+pageLink()}:null},subject?`${subject} alert sent`:'Alerts canceled')}
+document.getElementById('alert-form').addEventListener('submit',e=>{
+e.preventDefault();const v=document.getElementById('alert-url').value.trim();
+if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v)){alertStatus('That does not look like an Apps Script Web app URL. It should start with https://script.google.com/macros/s/ and end with /exec.');return}
+alertUrl=v;try{localStorage.setItem(ALERT_KEY,v)}catch(err){alertStatus('This browser cannot store the URL.');return}
+alertUi();const active=TYPES.filter(t=>state[t.id].start&&!state[t.id].harvestedAt);
+active.forEach(t=>alertSchedule(t,null));
+alertPost({action:'test',now:{subject:'alerts turned on',body:`Email alerts are on for this dashboard.${active.length?`\n\nStage alerts scheduled for: ${active.map(t=>t.name).join(', ')}.`:'\n\nStart a batch to schedule stage alerts.'}${pageLink()}`}},'Alerts on. Confirmation email sent');
+});
+document.getElementById('alert-test').addEventListener('click',()=>{if(!alertUrl){alertStatus('Save a Web app URL first.');return}alertPost({action:'test',now:{subject:'test alert',body:`Email alerts from the Sprouting Schedule dashboard are working.${pageLink()}`}},'Test email sent')});
+document.getElementById('alert-off').addEventListener('click',()=>{alertUrl='';try{localStorage.removeItem(ALERT_KEY)}catch(e){}alertUi();alertStatus('Alerts are off in this browser. Stage alerts already scheduled will still send unless you clear the batch while alerts are on.')});
+alertUi();if(alertUrl)alertStatus('On. Batch changes from this browser send email alerts.');
 render();
 if(TYPES.some(t=>state[t.id].start||state[t.id].notes))document.getElementById('save-status').textContent=loadedFrom==='browser'?'Restored from this browser. Changes save automatically.':'Saved copy loaded. Changes save automatically.';
 if(loadedFrom==='file')persist();
