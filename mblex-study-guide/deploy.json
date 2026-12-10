@@ -1,12 +1,21 @@
 {
- "commit": "6a716ff1d3f98cd84fa50b0938147eab3f988774",
- "short": "6a716ff",
- "message": "app: add usage, coverage, controls and deploy-token panels to the agent dashboard (#81)",
- "builtAt": "2026-12-10T20:01:45Z",
+ "commit": "7f0aa131cf0c7af9b2c6fec3c7fb9417f22aaefc",
+ "short": "7f0aa13",
+ "message": "app: installable offline site, flashcard read-aloud, search and stars (#83)",
+ "builtAt": "2026-12-10T20:03:04Z",
  "ciRunUrl": "",
  "changed": true,
- "guideKB": 4144,
+ "guideKB": 4183,
  "history": [
+  {
+   "commit": "7f0aa131cf0c7af9b2c6fec3c7fb9417f22aaefc",
+   "short": "7f0aa13",
+   "message": "app: installable offline site, flashcard read-aloud, search and stars (#83)",
+   "builtAt": "2026-12-10T20:03:04Z",
+   "ciRunUrl": "",
+   "changed": true,
+   "guideKB": 4183
+  },
   {
    "commit": "6a716ff1d3f98cd84fa50b0938147eab3f988774",
    "short": "6a716ff",
