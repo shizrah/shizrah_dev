@@ -1,8 +1,8 @@
 {
  "commit": "e03568a513ce238a7d421b8d007751ce8e4a1870",
  "short": "e03568a",
- "message": "app: spaced repetition, smart practice, readiness, day plan; option rationales",
- "builtAt": "2026-12-10T20:09:18Z",
+ "message": "content: why-each-wrong-option rationales for all 322 questions (#86)",
+ "builtAt": "2026-12-10T20:37:21Z",
  "ciRunUrl": "",
  "changed": true,
  "guideKB": 4302,
@@ -10,8 +10,8 @@
   {
    "commit": "e03568a513ce238a7d421b8d007751ce8e4a1870",
    "short": "e03568a",
-   "message": "app: spaced repetition, smart practice, readiness, day plan; option rationales",
-   "builtAt": "2026-12-10T20:09:18Z",
+   "message": "content: why-each-wrong-option rationales for all 322 questions (#86)",
+   "builtAt": "2026-12-10T20:37:21Z",
    "ciRunUrl": "",
    "changed": true,
    "guideKB": 4302
