@@ -1,0 +1,20 @@
+{
+ "commit": "2bfd8d77a1b791c18a0708b8399184ef5277ede1",
+ "short": "2bfd8d7",
+ "message": "ci: deploy the live site automatically after CI passes on main (#68)",
+ "builtAt": "2026-12-10T17:39:53Z",
+ "ciRunUrl": "manual deploy",
+ "changed": true,
+ "guideKB": 4128,
+ "history": [
+  {
+   "commit": "2bfd8d77a1b791c18a0708b8399184ef5277ede1",
+   "short": "2bfd8d7",
+   "message": "ci: deploy the live site automatically after CI passes on main (#68)",
+   "builtAt": "2026-12-10T17:39:53Z",
+   "ciRunUrl": "manual deploy",
+   "changed": true,
+   "guideKB": 4128
+  }
+ ]
+}
