@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MBLEx agents, live</title>
+<meta name="claude:search" content="A live dashboard of the AI agents building an MBLEx massage-exam study guide. It watches the project's GitHub repository and animates each agent as a node: pull requests opening and merging, checks running, and site deploys, with a timeline, an activity feed and progress toward the question and flashcard targets. Like a mission-control or build-status board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm control-room board; plain words, what is happening now first.
+   IDEA: a dispatch board: agents on the left, the repo's main branch as the hub, checks and the live site beside it.
+   PICTURE: a node graph where sparks travel along the wires as PRs open, checks run, merges land and the site deploys.
+   COLOUR and TYPE: one sky-blue field, white, ink; orange only for "working now". Outfit for titles, Inter for text.
+   LAYOUT: band with finding, live status, graph and figures; then timeline; then progress and feed side by side; then the agent table. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--mut:light-dark(#4a5d75,#9fb3c8);--line:light-dark(#dbe4ee,#21364f);
+--sky:light-dark(#4fb3e8,#123a5c);--skyink:light-dark(#10223a,#e8f1fa);--pill:light-dark(#ffffff,#0e2238);--hot:#ff7a1a;--ok:#2f9e44;--bad:#e03131;--soft:light-dark(#f3f7fb,#0f2135)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:24px;margin-bottom:14px}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sky);color:var(--skyink)}
+.topline{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:flex-end}
+.sub{margin:10px 0 0;max-width:62ch;font-size:17px}
+.live{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 0 0 rgba(47,158,68,.6);animation:beat 2s infinite}
+.dot.snap{background:var(--mut);animation:none}.dot.pause{background:var(--hot);animation:none}
+@keyframes beat{70%{box-shadow:0 0 0 8px rgba(47,158,68,0)}100%{box-shadow:0 0 0 0 rgba(47,158,68,0)}}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.net{height:clamp(340px,42vw,440px);margin:18px 0 6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.figs div{background:var(--pill);border-radius:12px;padding:12px 14px}
+.figs b{display:block;font:600 clamp(26px,3vw,34px)/1.1 Outfit,sans-serif;white-space:nowrap}.figs span{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.tag.live{background:#d3f9d8;color:#1b5e20}.tag.inf{background:#fff0e0;color:#8a4500}.tag.sch{background:#e7f1ff;color:#1c4f8a}
+.replay{background:var(--hot);color:#fff;border-radius:12px;padding:2px 10px;font-size:13px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}.btns{display:flex;gap:8px}
+.tl{min-height:260px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.prog .ar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.6em;gap:4px 10px;align-items:center;font-size:14px;margin:6px 0}
+.prog .ar .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}.tot b{font:600 28px Outfit,sans-serif;display:block}.tot span{font-size:13px;color:var(--mut)}
+.mix{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin-top:6px}.mix i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#feed{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto}
+#feed li{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+#feed time{color:var(--mut);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:2px}
+#feed .new{animation:flash 2.4s}@keyframes flash{0%{background:#ffe3cc}100%{background:transparent}}
+.chip{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-weight:600;color:var(--mut);font-size:13px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.st{font-weight:600;white-space:nowrap}.st.run{color:var(--hot)}.st.pr{color:#1c7ed6}
+.note{color:var(--mut);font-size:14px;max-width:80ch}.err{background:#fff0e0;color:#8a4500;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14px}
+.pulse{animation:pulse 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}.pulsep{animation:pulsep 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulsep{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.05,1.45)}}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@media(prefers-reduced-motion:reduce){.pulse,.pulsep,.dot,#feed .new{animation:none}}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.prog .ar{grid-template-columns:6.5em minmax(0,1fr) 4.6em}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="topline">
+    <div><h1 id="headline">Checking GitHub for agent activity</h1><p class="sub" id="sub">The MBLEx study guide's agents show up here when they open pull requests, run checks, merge and deploy.</p></div>
+    <div class="live" id="live"><span class="dot" id="dot"></span><span id="livetxt">Connecting</span><span id="replay"></span><button id="now" type="button">Check now</button></div>
+  </div>
+  <div class="fig net" id="netbox"><svg id="net" role="img" aria-label="Agent network: agents on the left connect to the main branch, which feeds checks and the live site"></svg></div>
+  <div class="figs" id="figs"></div>
+  <div id="err"></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <div class="row"><h2 style="margin:0">Timeline</h2><div class="btns" id="ranges"><button type="button" data-h="6">6 hours</button><button type="button" data-h="24">24 hours</button><button type="button" data-h="168">7 days</button></div></div>
+  <div class="fig tl" id="tlbox"><svg id="tl" role="img" aria-label="Timeline of pull requests, checks and deploys per agent"></svg></div>
+  <p class="note">Bars run from when a pull request opened to when it merged (dot) or closed. Ticks are checks and deploys: green passed, red failed, orange running.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="prog"><h2>Progress toward targets</h2><div id="prog"><p class="note">Loading content counts.</p></div></div>
+  <div><h2>Activity feed</h2><ol id="feed"></ol></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Agents</h2>
+  <table class="stack"><thead><tr><th>Agent</th><th>Status</th><th>Evidence</th><th>What it does</th></tr></thead><tbody id="agents"></tbody></table>
+  <h2 style="margin-top:36px">What is live and what is inferred</h2>
+  <p class="note"><span class="tag live">Live</span> comes straight from GitHub's API: pull requests, check runs and deploys, re-checked every minute or two. <span class="tag inf">Inferred</span> means the dashboard worked it out: which agent did something comes from the branch name, and "active" means it touched GitHub in the last 15 minutes. <span class="tag sch">Scheduled</span> comes from the agent registry. Claude threads themselves can't be watched from outside, so an agent appears only once it pushes, opens a pull request or triggers a check.</p>
+  <p class="note">Anonymous visitors get 60 GitHub API calls an hour, so the page slows its checks to stay inside that and pauses while the tab is hidden. Content counts come from the raw files on <code>main</code>, which GitHub caches for up to 5 minutes. Agents are defined in <a id="reglink" href="https://github.com/shizrah/mblex-study-guide/blob/main/dashboard/agents.json">dashboard/agents.json</a>.</p>
+</div></section>
+
+<script id="registry" type="application/json">{"_comment":"Agent registry for the live agent dashboard (dashboard/index.html, docs/agent-dashboard.md). The page reads this file from main on every load, so adding or renaming an agent needs no code change. An agent is recognised from its pull request: 'title' is a JavaScript regex tested against the PR title (checked first, for every agent), then 'match' is tested against the branch name. With 'perBranch': true each matching branch becomes its own node, named from 'branches' or the regex's first capture group. 'schedule' is the default start time in UTC: weekdayUTC (0 = Sunday) or monthDayUTC, plus hourUTC and minuteUTC. Keep it in step with docs/agents/README.md.","repo":"shizrah/mblex-study-guide","liveUrl":"https://shizrah.github.io/shizrah_dev/mblex-study-guide/agents/","site":{"repo":"shizrah/shizrah_dev","url":"https://shizrah.github.io/shizrah_dev/mblex-study-guide/","workflow":"Deploy to GitHub Pages"},"ci":{"workflow":"Validate content"},"agents":[{"id":"researcher","name":"Researcher","match":"^research/|^agent/research(er)?/","title":"^research: ","color":"#2f9e44","does":"Researches one topic with verified sources and writes a research note.","schedule":{"weekdayUTC":1,"hourUTC":3,"minuteUTC":38},"runbook":"docs/research-agent.md"},{"id":"writer","name":"Writer","match":"^agent/writer/","title":"^content: \\S+ .+\\(\\d+ items\\)$","color":"#0ca678","does":"Turns one merged research note into flashcards, questions, facts and study notes.","schedule":{"weekdayUTC":2,"hourUTC":3,"minuteUTC":44},"runbook":"docs/agents/writer.md"},{"id":"reviewer","name":"Reviewer","match":"^agent/reviewer/","title":"^review: ","color":"#7048e8","does":"Reviews up to 20 draft items against the checklist and fixes or promotes them.","schedule":{"weekdayUTC":3,"hourUTC":3,"minuteUTC":47},"runbook":"docs/agents/reviewer.md"},{"id":"illustrator","name":"Illustrator","match":"^agent/illustrator/","title":"^diagram: ","color":"#d6336c","does":"Draws one diagram from the visual backlog.","schedule":{"weekdayUTC":4,"hourUTC":3,"minuteUTC":41},"runbook":"docs/agents/illustrator.md"},{"id":"builder","name":"Builder","match":"^agent/builder/","title":"^app: ","color":"#1098ad","does":"Builds one interactive feature from the app backlog.","schedule":{"weekdayUTC":5,"hourUTC":3,"minuteUTC":52},"runbook":"docs/agents/builder.md"},{"id":"freshness","name":"Freshness","match":"^agent/freshness/","title":"^chore: freshness check","color":"#5c940d","does":"Rechecks FSMTB exam facts and stale or broken source links.","schedule":{"monthDayUTC":1,"hourUTC":4,"minuteUTC":13},"runbook":"docs/agents/freshness.md"},{"id":"agent","name":"Other agents","match":"^agents?/([^/]+)/","perBranch":true,"color":"#e64980","does":"Agents on agent/\u003cname>/ branches that have no entry above yet."},{"id":"thread","name":"Claude threads","match":"^claude/(.+)$","perBranch":true,"color":"#1c7ed6","does":"Claude project threads you start by hand: content batches, app changes, docs.","branches":{"claude/project-thread-ptqqgn":"Content expansion thread","claude/project-thread-s8gpsu":"Agent team setup thread","claude/project-thread-eftb2e":"Dashboard thread"}},{"id":"content","name":"Sourcing passes","match":"^content/","color":"#ae3ec9","does":"Batch passes that add citations to existing items."},{"id":"docs","name":"Docs","match":"^docs/","color":"#868e96","does":"Documentation and workflow changes."},{"id":"publisher","name":"Site publisher","match":"^update-mblex|^add-mblex","repo":"site","color":"#f08c00","does":"Copies each new build to the live site repo."}]}</script>
+<script id="snap" type="application/json">{"taken":"2026-12-10T05:11:14Z","pulls":[{"number":15,"title":"app: add live agent dashboard","state":"open","html_url":"https://github.com/shizrah/mblex-study-guide/pull/15","created_at":"2026-12-10T05:11:02Z","updated_at":"2026-12-10T05:11:04Z","closed_at":null,"merged_at":null,"head":{"ref":"claude/project-thread-eftb2e"}},{"number":14,"title":"docs: add agent team (writer, reviewer, illustrator, builder, freshness)","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/14","created_at":"2026-12-10T05:04:41Z","updated_at":"2026-12-10T05:06:48Z","closed_at":"2026-12-10T05:06:48Z","merged_at":"2026-12-10T05:06:48Z","head":{"ref":"claude/project-thread-s8gpsu"}},{"number":13,"title":"content: Ethics to target (48 questions, 50 cards, 4 diagrams)","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/13","created_at":"2026-12-10T05:04:39Z","updated_at":"2026-12-10T05:05:38Z","closed_at":"2026-12-10T05:05:38Z","merged_at":"2026-12-10T05:05:38Z","head":{"ref":"claude/project-thread-ptqqgn"}},{"number":12,"title":"Batch 2a: Assessment to target (51 questions, 55 cards, 5 diagrams)","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/12","created_at":"2026-12-10T04:55:39Z","updated_at":"2026-12-10T04:59:04Z","closed_at":"2026-12-10T04:59:04Z","merged_at":"2026-12-10T04:59:04Z","head":{"ref":"claude/project-thread-ptqqgn"}},{"number":11,"title":"docs: research agent merges its own research-only PRs","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/11","created_at":"2026-12-10T04:49:40Z","updated_at":"2026-12-10T04:50:34Z","closed_at":"2026-12-10T04:50:34Z","merged_at":"2026-12-10T04:50:34Z","head":{"ref":"claude/project-thread-s8gpsu"}},{"number":9,"title":"docs: add research agent (procedure + gap queue)","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/9","created_at":"2026-12-10T04:45:29Z","updated_at":"2026-12-10T04:49:04Z","closed_at":"2026-12-10T04:49:04Z","merged_at":"2026-12-10T04:49:04Z","head":{"ref":"claude/project-thread-s8gpsu"}},{"number":10,"title":"Batch 1: study notes, labelled diagrams, weighted exam, review misses","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/10","created_at":"2026-12-10T04:46:16Z","updated_at":"2026-12-10T04:47:52Z","closed_at":"2026-12-10T04:47:52Z","merged_at":"2026-12-10T04:47:52Z","head":{"ref":"claude/project-thread-ptqqgn"}},{"number":7,"title":"content: source all 26 Kinesiology items","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/7","created_at":"2026-12-10T04:20:33Z","updated_at":"2026-12-10T04:26:54Z","closed_at":"2026-12-10T04:26:54Z","merged_at":"2026-12-10T04:26:54Z","head":{"ref":"content/kin-sources"}},{"number":6,"title":"content: source all 26 Pathology items","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/6","created_at":"2026-12-10T04:18:33Z","updated_at":"2026-12-10T04:26:54Z","closed_at":"2026-12-10T04:26:54Z","merged_at":"2026-12-10T04:26:54Z","head":{"ref":"content/path-sources"}},{"number":5,"title":"content: source all 25 Professional practice items","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/5","created_at":"2026-12-10T04:16:32Z","updated_at":"2026-12-10T04:26:54Z","closed_at":"2026-12-10T04:26:54Z","merged_at":"2026-12-10T04:26:54Z","head":{"ref":"content/prac-sources"}},{"number":4,"title":"content: source 23 of 26 Benefits & effects items","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/4","created_at":"2026-12-10T04:11:58Z","updated_at":"2026-12-10T04:26:54Z","closed_at":"2026-12-10T04:26:54Z","merged_at":"2026-12-10T04:26:54Z","head":{"ref":"content/ben-sources"}},{"number":3,"title":"content: source all 24 Ethics items","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/3","created_at":"2026-12-10T04:08:32Z","updated_at":"2026-12-10T04:26:54Z","closed_at":"2026-12-10T04:26:54Z","merged_at":"2026-12-10T04:26:54Z","head":{"ref":"content/eth-sources"}},{"number":2,"title":"content: source all 24 Assessment items","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/2","created_at":"2026-12-10T04:04:21Z","updated_at":"2026-12-10T04:26:54Z","closed_at":"2026-12-10T04:26:54Z","merged_at":"2026-12-10T04:26:54Z","head":{"ref":"content/asmt-sources"}},{"number":8,"title":"content: source all 25 Anatomy & physiology items","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/8","created_at":"2026-12-10T04:22:05Z","updated_at":"2026-12-10T04:26:52Z","closed_at":"2026-12-10T04:26:52Z","merged_at":"2026-12-10T04:26:52Z","head":{"ref":"content/ap-sources"}},{"number":1,"title":"docs: Perplexity Projects setup and first Assessment source-check prompt","state":"closed","html_url":"https://github.com/shizrah/mblex-study-guide/pull/1","created_at":"2026-12-10T03:58:03Z","updated_at":"2026-12-10T04:25:13Z","closed_at":"2026-12-10T04:25:12Z","merged_at":"2026-12-10T04:25:12Z","head":{"ref":"docs/perplexity-projects"}}],"runs":[{"id":48477578030,"name":"Validate content","status":"in_progress","conclusion":null,"head_branch":"claude/project-thread-eftb2e","event":"pull_request","display_title":"app: add live agent dashboard","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48477578030","created_at":"2026-12-10T05:11:06Z","updated_at":"2026-12-10T05:11:08Z","run_started_at":"2026-12-10T05:11:06Z"},{"id":48477025057,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Merge pull request #14 from shizrah/claude/project-thread-s8gpsu","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48477025057","created_at":"2026-12-10T05:06:51Z","updated_at":"2026-12-10T05:07:00Z","run_started_at":"2026-12-10T05:06:51Z"},{"id":48476904643,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"claude/project-thread-s8gpsu","event":"pull_request","display_title":"docs: add agent team (writer, reviewer, illustrator, builder, freshness)","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48476904643","created_at":"2026-12-10T05:05:54Z","updated_at":"2026-12-10T05:06:07Z","run_started_at":"2026-12-10T05:05:54Z"},{"id":48476876263,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Merge pull request #13 from shizrah/claude/project-thread-ptqqgn","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48476876263","created_at":"2026-12-10T05:05:41Z","updated_at":"2026-12-10T05:05:49Z","run_started_at":"2026-12-10T05:05:41Z"},{"id":48476754217,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"claude/project-thread-s8gpsu","event":"pull_request","display_title":"docs: add agent team (writer, reviewer, illustrator, builder, freshness)","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48476754217","created_at":"2026-12-10T05:04:44Z","updated_at":"2026-12-10T05:05:04Z","run_started_at":"2026-12-10T05:04:44Z"},{"id":48476749896,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"claude/project-thread-ptqqgn","event":"pull_request","display_title":"content: Ethics to target (48 questions, 50 cards, 4 diagrams)","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48476749896","created_at":"2026-12-10T05:04:42Z","updated_at":"2026-12-10T05:04:52Z","run_started_at":"2026-12-10T05:04:42Z"},{"id":48476043434,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Merge pull request #12 from shizrah/claude/project-thread-ptqqgn","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48476043434","created_at":"2026-12-10T04:59:07Z","updated_at":"2026-12-10T04:59:19Z","run_started_at":"2026-12-10T04:59:07Z"},{"id":48475930347,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"claude/project-thread-ptqqgn","event":"pull_request","display_title":"Batch 2a: Assessment to target (51 questions, 55 cards, 5 diagrams)","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48475930347","created_at":"2026-12-10T04:58:08Z","updated_at":"2026-12-10T04:58:24Z","run_started_at":"2026-12-10T04:58:08Z"},{"id":48475001913,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Merge pull request #11 from shizrah/claude/project-thread-s8gpsu","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48475001913","created_at":"2026-12-10T04:50:37Z","updated_at":"2026-12-10T04:50:48Z","run_started_at":"2026-12-10T04:50:37Z"},{"id":48474884045,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"claude/project-thread-s8gpsu","event":"pull_request","display_title":"docs: research agent merges its own research-only PRs","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48474884045","created_at":"2026-12-10T04:49:43Z","updated_at":"2026-12-10T04:49:51Z","run_started_at":"2026-12-10T04:49:43Z"},{"id":48474809179,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Merge pull request #9 from shizrah/claude/project-thread-s8gpsu","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48474809179","created_at":"2026-12-10T04:49:07Z","updated_at":"2026-12-10T04:49:16Z","run_started_at":"2026-12-10T04:49:07Z"},{"id":48474716743,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"claude/project-thread-s8gpsu","event":"pull_request","display_title":"docs: add research agent (procedure + gap queue)","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48474716743","created_at":"2026-12-10T04:48:21Z","updated_at":"2026-12-10T04:48:36Z","run_started_at":"2026-12-10T04:48:21Z"},{"id":48474662442,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Merge pull request #10 from shizrah/claude/project-thread-ptqqgn","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48474662442","created_at":"2026-12-10T04:47:54Z","updated_at":"2026-12-10T04:48:02Z","run_started_at":"2026-12-10T04:47:54Z"},{"id":48474467065,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"claude/project-thread-ptqqgn","event":"pull_request","display_title":"Batch 1: study notes, labelled diagrams, weighted exam, review misses","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48474467065","created_at":"2026-12-10T04:46:19Z","updated_at":"2026-12-10T04:46:28Z","run_started_at":"2026-12-10T04:46:19Z"},{"id":48474365265,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"claude/project-thread-s8gpsu","event":"pull_request","display_title":"docs: add research agent (procedure + gap queue)","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48474365265","created_at":"2026-12-10T04:45:32Z","updated_at":"2026-12-10T04:45:41Z","run_started_at":"2026-12-10T04:45:32Z"},{"id":48472017299,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Merge pull request #8 from shizrah/content/ap-sources","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48472017299","created_at":"2026-12-10T04:26:55Z","updated_at":"2026-12-10T04:27:05Z","run_started_at":"2026-12-10T04:26:55Z"},{"id":48471957246,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"content/ap-sources","event":"pull_request","display_title":"content: source all 25 Anatomy & physiology items","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48471957246","created_at":"2026-12-10T04:26:26Z","updated_at":"2026-12-10T04:26:43Z","run_started_at":"2026-12-10T04:26:26Z"},{"id":48471809489,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Merge pull request #1 from shizrah/docs/perplexity-projects","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48471809489","created_at":"2026-12-10T04:25:15Z","updated_at":"2026-12-10T04:25:29Z","run_started_at":"2026-12-10T04:25:15Z"},{"id":48471417952,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"content/ap-sources","event":"pull_request","display_title":"content: source all 25 Anatomy & physiology items","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48471417952","created_at":"2026-12-10T04:22:09Z","updated_at":"2026-12-10T04:22:16Z","run_started_at":"2026-12-10T04:22:09Z"},{"id":48471228728,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"content/kin-sources","event":"pull_request","display_title":"content: source all 26 Kinesiology items","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48471228728","created_at":"2026-12-10T04:20:37Z","updated_at":"2026-12-10T04:20:47Z","run_started_at":"2026-12-10T04:20:37Z"},{"id":48470982404,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"content/path-sources","event":"pull_request","display_title":"content: source all 26 Pathology items","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48470982404","created_at":"2026-12-10T04:18:37Z","updated_at":"2026-12-10T04:18:45Z","run_started_at":"2026-12-10T04:18:37Z"},{"id":48470725816,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"content/prac-sources","event":"pull_request","display_title":"content: source all 25 Professional practice items","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48470725816","created_at":"2026-12-10T04:16:35Z","updated_at":"2026-12-10T04:16:43Z","run_started_at":"2026-12-10T04:16:35Z"},{"id":48470138121,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"content/ben-sources","event":"pull_request","display_title":"content: source 23 of 26 Benefits & effects items","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48470138121","created_at":"2026-12-10T04:12:01Z","updated_at":"2026-12-10T04:12:12Z","run_started_at":"2026-12-10T04:12:01Z"},{"id":48469707272,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"content/eth-sources","event":"pull_request","display_title":"content: source all 24 Ethics items","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48469707272","created_at":"2026-12-10T04:08:35Z","updated_at":"2026-12-10T04:08:43Z","run_started_at":"2026-12-10T04:08:35Z"},{"id":48469168165,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"content/asmt-sources","event":"pull_request","display_title":"content: source all 24 Assessment items","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48469168165","created_at":"2026-12-10T04:04:25Z","updated_at":"2026-12-10T04:04:34Z","run_started_at":"2026-12-10T04:04:25Z"},{"id":48468361407,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"docs/perplexity-projects","event":"pull_request","display_title":"docs: Perplexity Projects setup and first Assessment source-check prompt","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48468361407","created_at":"2026-12-10T03:58:06Z","updated_at":"2026-12-10T03:58:15Z","run_started_at":"2026-12-10T03:58:06Z"},{"id":48467844652,"name":"Validate content","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Initial commit: MBLEx study guide v0.1.0","html_url":"https://github.com/shizrah/mblex-study-guide/actions/runs/48467844652","created_at":"2026-12-10T03:53:56Z","updated_at":"2026-12-10T03:54:07Z","run_started_at":"2026-12-10T03:53:56Z"}],"site":[{"id":48476905939,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Merge pull request #4 from shizrah/update-mblex-batch2b","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/48476905939","created_at":"2026-12-10T05:05:55Z","updated_at":"2026-12-10T05:06:14Z","run_started_at":"2026-12-10T05:05:55Z"},{"id":48476068749,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Merge pull request #3 from shizrah/update-mblex-batch2a","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/48476068749","created_at":"2026-12-10T04:59:19Z","updated_at":"2026-12-10T04:59:36Z","run_started_at":"2026-12-10T04:59:19Z"},{"id":48474808574,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Merge pull request #2 from shizrah/update-mblex-batch1","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/48474808574","created_at":"2026-12-10T04:49:07Z","updated_at":"2026-12-10T04:49:32Z","run_started_at":"2026-12-10T04:49:07Z"},{"id":48472060742,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Merge pull request #1 from shizrah/add-mblex-study-guide","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/48472060742","created_at":"2026-12-10T04:27:16Z","updated_at":"2026-12-10T04:27:35Z","run_started_at":"2026-12-10T04:27:16Z"},{"id":47714958132,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Add email alerts panel to Sprouting Schedule dashboard (v1.1.0)","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/47714958132","created_at":"2026-12-06T23:14:04Z","updated_at":"2026-12-06T23:14:25Z","run_started_at":"2026-12-06T23:14:04Z"},{"id":47712651765,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Add No Yeast, No Flour, No Lactose Breads guide to Projects","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/47712651765","created_at":"2026-12-06T22:51:41Z","updated_at":"2026-12-06T22:51:58Z","run_started_at":"2026-12-06T22:51:41Z"},{"id":45636627736,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Remove Sprouting Schedule link from footer","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/45636627736","created_at":"2026-11-25T14:40:30Z","updated_at":"2026-11-25T14:40:52Z","run_started_at":"2026-11-25T14:40:30Z"},{"id":45635214064,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Link Sprouting Schedule dashboard in project card description","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/45635214064","created_at":"2026-11-25T14:32:41Z","updated_at":"2026-11-25T14:33:02Z","run_started_at":"2026-11-25T14:32:41Z"},{"id":45634534436,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Auto-save Sprouting Schedule progress in the browser","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/45634534436","created_at":"2026-11-25T14:29:00Z","updated_at":"2026-11-25T14:29:19Z","run_started_at":"2026-11-25T14:29:00Z"},{"id":45634002082,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"failure","head_branch":"main","event":"workflow_dispatch","display_title":"Deploy to GitHub Pages","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/45634002082","created_at":"2026-11-25T14:26:04Z","updated_at":"2026-11-25T14:26:18Z","run_started_at":"2026-11-25T14:26:04Z"},{"id":45633798306,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"failure","head_branch":"main","event":"push","display_title":"Add Sprouting Schedule link to footer","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/45633798306","created_at":"2026-11-25T14:24:57Z","updated_at":"2026-11-25T14:25:42Z","run_started_at":"2026-11-25T14:25:28Z"},{"id":45633467227,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Add Sprouting Schedule tracker to Projects","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/45633467227","created_at":"2026-11-25T14:23:10Z","updated_at":"2026-11-25T14:23:36Z","run_started_at":"2026-11-25T14:23:10Z"},{"id":45633421720,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Add Sprouting Schedule tracker to Projects","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/45633421720","created_at":"2026-11-25T14:22:55Z","updated_at":"2026-11-25T14:23:16Z","run_started_at":"2026-11-25T14:22:55Z"},{"id":45632130007,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"success","head_branch":"main","event":"push","display_title":"Redeploy GitHub Pages (previous deploy hit a transient artifact error)","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/45632130007","created_at":"2026-11-25T14:15:45Z","updated_at":"2026-11-25T14:16:02Z","run_started_at":"2026-11-25T14:15:45Z"},{"id":45631856576,"name":"Deploy to GitHub Pages","status":"completed","conclusion":"failure","head_branch":"main","event":"push","display_title":"Add Omnissa Horizon Inventory Export to Projects","html_url":"https://github.com/shizrah/shizrah_dev/actions/runs/45631856576","created_at":"2026-11-25T14:14:17Z","updated_at":"2026-11-25T14:14:30Z","run_started_at":"2026-11-25T14:14:17Z"}],"content":{"at":null,"targets":{"asmt":{"questions":51,"flashcards":55,"topics":[["intake-and-health-history","Intake forms, health history and client interview"],["informed-consent-process","Informed consent before and during treatment"],["postural-assessment","Postural assessment and common deviations"],["rom-testing","Active, passive and resisted range-of-motion testing"],["gait-assessment","Gait observation"],["palpation-assessment","Palpation findings and what they suggest"],["soap-documentation","SOAP notes and treatment documentation"],["treatment-planning-goals","Treatment plans, goals and reassessment"],["medication-considerations","Common medications and massage adjustments"],["positioning-and-bolstering","Positioning and bolstering, including pregnancy"]]},"eth":{"questions":48,"flashcards":50,"topics":[["boundaries","Professional boundaries: physical, emotional, financial, informational"],["transference-countertransference","Transference, countertransference and the power differential"],["dual-relationships","Dual relationships"],["confidentiality-hipaa","Confidentiality, HIPAA and records"],["sexual-misconduct","Sexual misconduct rules and reporting"],["scope-of-practice","Scope of practice and referral"],["licensure-and-boards","Licensure, state boards and the Model Practice Act"],["advertising-ethics","Advertising and representation of credentials"],["mandatory-reporting","Mandatory reporting of abuse"],["ethical-decision-making","Ethical decision-making models"]]},"ben":{"questions":45,"flashcards":55,"topics":[["swedish-strokes","Swedish strokes and their effects"],["physiological-effects","Physiological effects of massage by body system"],["psychological-effects","Psychological effects: stress, anxiety, mood"],["hydrotherapy-heat-cold","Heat, cold and contrast hydrotherapy"],["lymphatic-drainage","Manual lymphatic drainage basics"],["myofascial-trigger-point","Myofascial release and trigger point therapy"],["sports-massage","Pre-event, post-event and maintenance sports massage"],["stretching-techniques","Stretching methods: PNF, MET, active isolated"],["special-populations","Massage for pregnancy, older adults, infants and oncology clients"],["research-evidence","What research shows about massage outcomes"]]},"prac":{"questions":45,"flashcards":50,"topics":[["body-mechanics","Therapist body mechanics and self-care"],["infection-control","Sanitation, disinfection and standard precautions"],["hand-hygiene","Hand hygiene"],["draping","Draping methods and rules"],["business-structures","Business structures, licences and insurance"],["employee-vs-contractor","Employee vs independent contractor"],["taxes-and-records","Taxes, bookkeeping and record retention"],["client-communication","Client communication and feedback during sessions"],["emergency-first-aid","Emergencies, first aid and CPR in practice"],["equipment-and-environment","Table, linens, lubricants and room setup"]]},"path":{"questions":42,"flashcards":80,"topics":[["contraindications-overview","Absolute vs local contraindications and cautions"],["endangerment-sites","Endangerment sites"],["cardiovascular-conditions","Cardiovascular conditions: DVT, hypertension, varicose veins"],["musculoskeletal-conditions","Musculoskeletal conditions: arthritis, tendinopathy, strains, sprains"],["nervous-system-conditions","Nervous system conditions: MS, Parkinson, neuropathy, stroke"],["skin-conditions","Skin conditions and infections"],["respiratory-conditions","Respiratory conditions: asthma, COPD, infections"],["endocrine-conditions","Diabetes and thyroid conditions"],["cancer-and-oncology","Cancer and oncology massage considerations"],["inflammation-and-healing","Inflammation and tissue healing"],["infectious-diseases","Contagious conditions and when to reschedule"],["pharmacology-basics","Medication classes and massage considerations"]]},"kin":{"questions":36,"flashcards":90,"topics":[["planes-and-axes","Planes of motion and axes"],["movement-terms","Movement terminology"],["joint-types","Synovial joint types"],["muscle-structure","Muscle structure and the sliding filament"],["contraction-types","Contraction types and muscle roles"],["shoulder-muscles","Shoulder girdle and rotator cuff muscles: origin, insertion, action"],["hip-muscles","Hip and gluteal muscles"],["thigh-and-leg-muscles","Thigh, leg and foot muscles"],["trunk-and-back-muscles","Trunk, back and abdominal muscles"],["neck-and-head-muscles","Neck, jaw and head muscles"],["forearm-and-hand-muscles","Arm, forearm and hand muscles"],["proprioceptors","Proprioceptors: muscle spindles and Golgi tendon organs"]]},"ap":{"questions":33,"flashcards":70,"topics":[["anatomical-terms","Anatomical position, directional terms, regions"],["tissues","Tissue types"],["skeletal-system","Skeletal system: major bones and landmarks"],["integumentary-system","Skin layers and receptors"],["nervous-system","Nervous system organisation and reflexes"],["cardiovascular-system","Heart and circulation"],["lymphatic-immune-system","Lymphatic and immune system"],["respiratory-system","Respiratory system"],["digestive-urinary-system","Digestive and urinary systems"],["endocrine-system","Endocrine system and hormones"],["fascia-and-connective-tissue","Fascia and connective tissue"],["energetic-anatomy","Traditional energetic concepts: meridians, chakras"]]}},"diagrams":16,"areas":{"asmt":{"q":51,"c":55,"mix":{"draft":106}},"eth":{"q":48,"c":50,"mix":{"draft":98}},"ben":{"q":8,"c":12,"mix":{"draft":18,"needs-source":2}},"prac":{"q":8,"c":11,"mix":{"draft":19}},"path":{"q":9,"c":12,"mix":{"draft":21}},"kin":{"q":10,"c":12,"mix":{"draft":22}},"ap":{"q":8,"c":11,"mix":{"draft":19}}}}}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let REG;try{REG=JSON.parse($('registry').textContent)}catch(e){REG=null}
+let SNAP=null;try{SNAP=JSON.parse($('snap').textContent)}catch(e){}
+const AREAS=[['asmt','Assessment'],['eth','Ethics'],['ben','Benefits'],['prac','Practice'],['path','Pathology'],['kin','Kinesiology'],['ap','Anatomy']];
+const API='https://api.github.com/repos/';
+const S={mode:'live',pulls:[],runs:[],site:[],content:null,checked:null,rate:{rem:null,reset:null},paused:0,cycle:0,next:0,err:''};
+const etag={};const seen=new Set();let firstDone=false;let range=6;
+try{range=+localStorage.getItem('agdash-range')||6}catch(e){}
+const raw=p=>'https://raw.githubusercontent.com/'+REG.repo+'/main/'+p;
+
+/* ---------- time helpers ---------- */
+const T=s=>s?new Date(s).getTime():0;
+const NOW=()=>S.mode==='snap'&&SNAP?T(SNAP.taken):Date.now();
+const rel=t=>{const d=(Date.now()-t)/1000;if(d<45)return'just now';if(d<3600)return Math.round(d/60)+' min ago';if(d<86400)return Math.round(d/3600)+' h ago';return Math.round(d/86400)+' d ago'};
+const clock=t=>{const d=new Date(t),n=new Date();const hm=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});return d.toDateString()===n.toDateString()?hm:d.toLocaleDateString([],{month:'short',day:'numeric'})+' '+hm};
+function nextRun(s){const n=new Date();for(let i=0;i<40;i++){const d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+i,s.hourUTC||0,s.minuteUTC||0));if(d>n&&(s.monthDayUTC?d.getUTCDate()===s.monthDayUTC:d.getUTCDay()===s.weekdayUTC))return d.getTime()}return 0}
+
+/* ---------- who did it: branch -> agent ---------- */
+const rx=(p,v)=>{try{return v!=null&&p?String(v).match(new RegExp(p)):null}catch(e){return null}};
+function agentOf(branch,repo,title){
+  if(!branch)return null;
+  for(const a of REG.agents)if((a.repo||'main')===repo&&!a.perBranch&&rx(a.title,title))return{id:a.id,name:a.name,color:a.color,def:a};
+  for(const a of REG.agents){
+    if((a.repo||'main')!==repo)continue;
+    const m=rx(a.match,branch);
+    if(!m)continue;
+    if(a.perBranch){const nm=(a.branches&&a.branches[branch])||m[1]||branch.split('/').pop();return{id:a.id+':'+branch,name:nm,color:a.color,def:a,group:a.name}}
+    return{id:a.id,name:a.name,color:a.color,def:a}
+  }
+  return{id:'other',name:'Other branches',color:'#868e96',def:{does:'Branches no registry rule matches.'}}
+}
+const fromTitle=t=>{const m=String(t||'').match(/from [^/\s]+\/(\S+)/);return m?m[1]:null};
+const prNum=t=>{const m=String(t||'').match(/pull request #(\d+)/i);return m?+m[1]:0};
+const prAgent=p=>agentOf(p.head&&p.head.ref,'main',p.title);
+
+/* ---------- normalise GitHub data into activity items ---------- */
+function items(){
+  const out=[];
+  for(const p of S.pulls){
+    const ag=prAgent(p);if(!ag)continue;
+    out.push({k:'pr'+p.number+'o',t:T(p.created_at),ag,kind:'open',text:'Opened PR #'+p.number+': '+p.title,url:p.html_url});
+    if(p.merged_at)out.push({k:'pr'+p.number+'m',t:T(p.merged_at),ag,kind:'merge',text:'Merged PR #'+p.number+': '+p.title,url:p.html_url});
+    else if(p.closed_at)out.push({k:'pr'+p.number+'c',t:T(p.closed_at),ag,kind:'close',text:'Closed PR #'+p.number+' without merging',url:p.html_url});
+  }
+  for(const r of S.runs){
+    let br=r.head_branch,ti=r.display_title;
+    if(br==='main'){const pr=S.pulls.find(p=>p.number===prNum(ti));br=pr?pr.head.ref:(fromTitle(ti)||'main');if(pr)ti=pr.title}
+    const ag=br==='main'?{id:'hub',name:'main',color:'#10223a',def:{}}:agentOf(br,'main',ti);
+    const done=r.status==='completed';const res=done?r.conclusion:'running';
+    out.push({k:'ci'+r.id+(done?'d':'r'),t:done?T(r.updated_at):T(r.run_started_at||r.created_at),start:T(r.run_started_at||r.created_at),ag,kind:'ci',res,main:r.head_branch==='main',
+      text:'Check '+(done?(r.conclusion==='success'?'passed':r.conclusion):'running')+(r.head_branch==='main'?' on main':'')+': '+r.display_title,url:r.html_url});
+  }
+  for(const r of S.site){
+    if(REG.site.workflow&&r.name!==REG.site.workflow)continue;
+    const ag=agentOf(fromTitle(r.display_title),'site')||{id:'publisher',name:'Site publisher',color:'#f08c00',def:{}};
+    const done=r.status==='completed';const res=done?r.conclusion:'running';
+    out.push({k:'dp'+r.id+(done?'d':'r'),t:done?T(r.updated_at):T(r.run_started_at||r.created_at),start:T(r.run_started_at||r.created_at),ag,kind:'deploy',res,
+      text:'Live site deploy '+(done?(r.conclusion==='success'?'finished':r.conclusion):'running')+': '+r.display_title,url:r.html_url});
+  }
+  return out.sort((a,b)=>b.t-a.t);
+}
+
+/* ---------- agent nodes and their status ---------- */
+function nodes(list){
+  const map=new Map();const now=NOW();
+  for(const a of REG.agents)if(!a.perBranch)map.set(a.id,{id:a.id,name:a.name,color:a.color,def:a,last:0,ev:[]});
+  for(const it of list){if(!it.ag||it.ag.id==='hub')continue;if(!map.has(it.ag.id)){if(now-it.t>7*864e5)continue;map.set(it.ag.id,{...it.ag,last:0,ev:[]})}const n=map.get(it.ag.id);n.ev.push(it);n.last=Math.max(n.last,it.t)}
+  let arr=[...map.values()];
+  for(const n of arr){
+    const open=S.pulls.filter(p=>p.state==='open'&&prAgent(p)?.id===n.id);
+    const running=n.ev.filter(e=>e.res==='running');
+    if(running.length){n.st='run';n.stTxt=running[0].kind==='deploy'?'Deploying':'Check running';n.src='live'}
+    else if(open.length){n.st='pr';n.stTxt=open.length>1?open.length+' PRs open':'PR #'+open[0].number+' open';n.src='live'}
+    else if(n.last&&now-n.last<15*6e4){n.st='run';n.stTxt='Active';n.src='inf'}
+    else{n.st='idle';n.stTxt=n.last?'Idle':'No activity yet';n.src=n.last?'inf':''}
+    n.working=n.st==='run'||(n.st==='pr'&&now-n.last<15*6e4);
+    n.evid=n.last?'Last: '+(n.ev[0]?n.ev[0].text:'')+' ('+rel(n.last)+')':'';
+    if(n.def&&n.def.schedule){const t=nextRun(n.def.schedule);if(t){n.next=t;n.sched='Next run '+new Date(t).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}}
+  }
+  const fixed=arr.filter(n=>!n.def.perBranch),dyn=arr.filter(n=>n.def.perBranch).sort((a,b)=>b.last-a.last).slice(0,7);
+  arr=[...fixed,...dyn].filter(n=>n.last||n.def.schedule).sort((a,b)=>(b.working-a.working)||(b.last-a.last));
+  return arr.slice(0,12);
+}
+
+/* ---------- network picture ---------- */
+let NODES=[],PATHS={},HUBPOS=null;const svg=$('net');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drawNet(){
+  const W=svg.clientWidth;if(!W)return;
+  let narrow=W<560,want=Math.max(340,NODES.length*(narrow?40:44)+30);if(Math.abs($('netbox').clientHeight-want)>2)$('netbox').style.height=want+'px';const H=svg.clientHeight;
+  const pw=Math.min(narrow?150:230,W*0.42),ph=narrow?40:46,n=Math.max(NODES.length,1);
+  const gap=Math.min(ph+12,(H-10)/n),y0=(H-gap*n)/2+gap/2;
+  const hub={x:pw+(W-pw)*(narrow?0.38:0.42),y:H/2},ci={x:hub.x,y:narrow?H*0.16:H*0.17},site={x:W-(narrow?42:90),y:H/2};HUBPOS=hub;
+  const R=narrow?24:34,running=S.runs.some(r=>r.status!=='completed'),deploying=S.site.some(r=>r.status!=='completed');
+  const lastCI=S.runs.find(r=>r.status==='completed'),lastDp=S.site.find(r=>r.status==='completed');
+  const col=c=>c==='success'?'var(--ok)':c?'var(--bad)':'var(--mut)';
+  PATHS={};let wires='',pills='';
+  NODES.forEach((nd,i)=>{
+    const y=y0+i*gap,x=8;nd.pos={x:x+pw,y};
+    const d=`M${x+pw},${y} C${(x+pw+hub.x)/2},${y} ${(x+pw+hub.x)/2},${hub.y} ${hub.x-R},${hub.y}`;PATHS[nd.id+'>hub']=d;
+    wires+=`<path d="${d}" fill="none" stroke="${esc(nd.color)}" stroke-opacity="${nd.working?0.9:0.35}" stroke-width="${nd.working?2.5:1.5}" ${nd.st==='pr'?'stroke-dasharray="5 5"':''}/>`;
+    const hot=nd.working;
+    pills+=`<g>${hot?`<rect class="pulsep" x="${x}" y="${y-ph/2+4}" width="${pw}" height="${ph-8}" rx="${(ph-8)/2}" fill="none" stroke="var(--hot)" stroke-width="2"/>`:''}
+      <rect x="${x}" y="${y-ph/2+4}" width="${pw}" height="${ph-8}" rx="${(ph-8)/2}" fill="var(--pill)" stroke="${hot?'var(--hot)':esc(nd.color)}" stroke-width="${hot?2.5:1.5}"/>
+      <circle cx="${x+16}" cy="${y}" r="6" fill="${esc(nd.color)}"/>
+      <text x="${x+30}" y="${y-(narrow?2:3)}" font-size="${narrow?12:14}" font-weight="600" fill="var(--ink)">${esc(trunc(nd.name,narrow?15:24))}</text>
+      <text x="${x+30}" y="${y+(narrow?11:13)}" font-size="${narrow?10.5:12}" fill="${hot?'var(--hot)':'var(--mut)'}">${esc(trunc(nd.stTxt==='No activity yet'&&nd.next?'Next run '+new Date(nd.next).toLocaleDateString([],nd.next-Date.now()>6*864e5?{month:'short',day:'numeric'}:{weekday:'short'})+' '+new Date(nd.next).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):nd.stTxt+(nd.last&&!hot?' · '+rel(nd.last):''),narrow?20:32))}</text></g>`;
+  });
+  PATHS['hub>ci']=`M${hub.x},${hub.y-R} L${ci.x},${ci.y+R*0.7}`;
+  PATHS['hub>site']=`M${hub.x+R},${hub.y} L${site.x-R*0.85},${site.y}`;
+  const svc=(p,r,label,sub,on,stroke)=>`${on?`<circle class="pulse" cx="${p.x}" cy="${p.y}" r="${r}" fill="none" stroke="var(--hot)" stroke-width="2"/>`:''}<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="var(--pill)" stroke="${on?'var(--hot)':stroke}" stroke-width="3"/>
+    <text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="${narrow?11:13}" font-weight="600" fill="var(--ink)">${label}</text>
+    <text x="${p.x}" y="${p.y+r+16}" text-anchor="middle" font-size="${narrow?10.5:12}" fill="var(--skyink)">${esc(sub)}</text>`;
+  svg.innerHTML=`<g>${wires}<path d="${PATHS['hub>ci']}" stroke="var(--skyink)" stroke-opacity=".45" stroke-width="1.5"/><path d="${PATHS['hub>site']}" stroke="var(--skyink)" stroke-opacity=".45" stroke-width="1.5"/></g>${pills}
+    ${svc(ci,R*0.7,'CI',running?'checking':lastCI?'last '+(lastCI.conclusion==='success'?'passed':lastCI.conclusion):'',running,col(lastCI&&lastCI.conclusion))}
+    ${svc(site,R*0.85,'Site',deploying?'deploying':lastDp?(narrow?'':'deployed ')+rel(T(lastDp.updated_at)):'',deploying,col(lastDp&&lastDp.conclusion))}
+    <circle id="hubglow" cx="${hub.x}" cy="${hub.y}" r="${R}" fill="var(--hot)" opacity="0"/>
+    <circle cx="${hub.x}" cy="${hub.y}" r="${R}" fill="var(--ink)"/><text x="${hub.x}" y="${hub.y+5}" text-anchor="middle" font-size="${narrow?12:15}" font-weight="600" fill="var(--bg)">main</text>
+    <text x="${hub.x}" y="${hub.y+R+16}" text-anchor="middle" font-size="${narrow?10.5:12}" fill="var(--skyink)">repo</text><g id="fx"></g>`;
+}
+const trunc=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+function spark(key,color,after){
+  const d=PATHS[key];const fx=$('fx');if(!d||!fx){after&&after();return}
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',6);c.setAttribute('fill',color);c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',2);fx.appendChild(c);
+  const L=p.getTotalLength();const dur=reduce?1:1100;const t0=performance.now();
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-(-2*k+2)**2/2;const pt=p.getPointAtLength(L*e);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);
+    if(k<1)requestAnimationFrame(step);else{c.remove();after&&after()}};requestAnimationFrame(step);
+}
+function glow(color){const g=$('hubglow');if(!g||!g.animate||reduce)return;g.setAttribute('fill',color);g.animate([{opacity:.8,transform:'scale(1)'},{opacity:0,transform:'scale(1.8)'}],{duration:900});g.style.transformBox='fill-box';g.style.transformOrigin='center'}
+function animate(it){
+  const id=it.ag&&it.ag.id,col=it.res==='failure'?'#e03131':it.kind==='merge'?'#2f9e44':(it.ag&&it.ag.color)||'#ff7a1a';
+  if(it.kind==='open'||it.kind==='merge')spark(id+'>hub',col,()=>{glow(col);if(it.kind==='merge')spark('hub>ci','#2f9e44')});
+  else if(it.kind==='ci')(id==='hub'?f=>f():f=>spark(id+'>hub',col,f))(()=>spark('hub>ci',it.res==='running'?'#ff7a1a':it.res==='success'?'#2f9e44':'#e03131'));
+  else if(it.kind==='deploy')spark('hub>site',it.res==='running'?'#ff7a1a':'#2f9e44');
+}
+new ResizeObserver(()=>drawNet()).observe(svg);
+
+/* ---------- timeline ---------- */
+const tl=$('tl');
+function drawTL(list){
+  const W=tl.clientWidth;if(!W)return;
+  const rows=[...NODES.map(n=>({id:n.id,name:n.name,color:n.color})),{id:'ci',name:'CI checks',color:'#10223a'},{id:'site',name:'Live site',color:'#f08c00'}];
+  const lw=W<520?84:150,rh=26,H=Math.max(200,rows.length*rh+40);tl.parentNode.style.height=H+'px';
+  const t1=Date.now(),t0=t1-range*36e5,x=t=>lw+(W-lw-10)*Math.max(0,Math.min(1,(t-t0)/(t1-t0)));
+  let g='';const idx={};rows.forEach((r,i)=>{idx[r.id]=i;const y=10+i*rh;g+=`<rect x="0" y="${y}" width="${W}" height="${rh}" fill="${i%2?'var(--soft)':'transparent'}"/><text x="6" y="${y+17}" font-size="${W<520?11:13}" fill="var(--ink)">${esc(trunc(r.name,W<520?11:20))}</text>`});
+  const ticks=W<520?3:6;for(let i=0;i<=ticks;i++){const t=t0+(t1-t0)*i/ticks,xx=x(t);g+=`<line x1="${xx}" x2="${xx}" y1="10" y2="${10+rows.length*rh}" stroke="var(--line)"/><text x="${xx}" y="${rows.length*rh+28}" font-size="11" text-anchor="${i===0?'start':i===ticks?'end':'middle'}" fill="var(--mut)">${esc(range>24?new Date(t).toLocaleDateString([],{weekday:'short',day:'numeric'}):new Date(t).toLocaleTimeString([],{hour:'numeric'}))}</text>`}
+  for(const p of S.pulls){const ag=prAgent(p);const i=idx[ag&&ag.id];if(i==null)continue;const a=T(p.created_at),b=T(p.merged_at||p.closed_at)||t1;if(b<t0)continue;const y=10+i*rh+rh/2;
+    g+=`<line x1="${x(a)}" x2="${Math.max(x(b),x(a)+3)}" y1="${y}" y2="${y}" stroke="${esc(ag.color)}" stroke-width="7" stroke-linecap="round" opacity=".75"><title>${esc('PR #'+p.number+': '+p.title)}</title></line>${p.merged_at?`<circle cx="${x(b)}" cy="${y}" r="5" fill="var(--ok)" stroke="var(--bg)" stroke-width="1.5"/>`:''}`}
+  for(const it of list){if(it.kind!=='ci'&&it.kind!=='deploy')continue;if(it.k.endsWith('r')&&it.res!=='running')continue;if(it.t<t0)continue;const i=idx[it.kind==='ci'?'ci':'site'];const y=10+i*rh;const c=it.res==='running'?'#ff7a1a':it.res==='success'?'#2f9e44':'#e03131';
+    g+=`<rect x="${x(it.t)-1.5}" y="${y+5}" width="3" height="${rh-10}" fill="${c}"><title>${esc(it.text+' · '+clock(it.t))}</title></rect>`}
+  g+=`<line x1="${x(t1)}" x2="${x(t1)}" y1="6" y2="${10+rows.length*rh}" stroke="var(--hot)" stroke-width="2"/>`;
+  tl.innerHTML=g;
+}
+new ResizeObserver(()=>render(false)).observe(tl);
+$('ranges').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;range=+b.dataset.h;try{localStorage.setItem('agdash-range',range)}catch(_){}render(false)});
+
+/* ---------- progress ---------- */
+function drawProg(){
+  const C=S.content;if(!C){return}
+  let q=0,c=0,tq=0,tc=0,mix={reviewed:0,draft:0,'needs-source':0};let rows='';
+  for(const [id,name] of AREAS){const a=C.areas[id];if(!a)continue;const t=C.targets[id]||{};q+=a.q;c+=a.c;tq+=t.questions||0;tc+=t.flashcards||0;for(const k in mix)mix[k]+=a.mix[k]||0;
+    const pq=t.questions?Math.min(100,a.q/t.questions*100):0,pc=t.flashcards?Math.min(100,a.c/t.flashcards*100):0;
+    rows+=`<div class="ar"><span>${esc(name)}</span><div><div class="bar" title="questions"><i style="width:${pq}%;background:#1c7ed6"></i></div><div class="bar" style="margin-top:3px;height:6px" title="flashcards"><i style="width:${pc}%;background:#4fb3e8"></i></div></div><span class="n">${a.q}/${t.questions||'?'}<br><small>${a.c}/${t.flashcards||'?'}</small></span></div>`}
+  const all=mix.reviewed+mix.draft+mix['needs-source']||1,w=k=>(mix[k]/all*100).toFixed(1);
+  $('prog').innerHTML=`<div class="tot"><div><b>${q}<small style="font-size:16px">/${tq}</small></b><span>questions</span></div><div><b>${c}<small style="font-size:16px">/${tc}</small></b><span>flashcards</span></div><div><b>${C.diagrams}<small style="font-size:16px">/36</small></b><span>diagrams</span></div></div>
+   ${rows}<p class="mix" style="margin-top:14px">Darker bar questions, lighter bar flashcards.</p>
+   <div class="bar" style="height:12px;margin-top:10px"><i style="width:${w('reviewed')}%;background:#2f9e44"></i><i style="width:${w('draft')}%;background:#4fb3e8"></i><i style="width:${w('needs-source')}%;background:#ff7a1a"></i></div>
+   <div class="mix"><span><i style="background:#2f9e44"></i>Reviewed ${mix.reviewed}</span><span><i style="background:#4fb3e8"></i>Draft, cited ${mix.draft}</span><span><i style="background:#ff7a1a"></i>Needs source ${mix['needs-source']}</span></div>
+   <p class="note">Counts from <code>data/areas/*.json</code> on main${C.at?', read '+esc(rel(C.at)):''}. Retired items are left out.</p>`;
+}
+
+/* ---------- render everything ---------- */
+function render(fresh){
+  if(!REG)return;
+  const list=items();NODES=nodes(list);
+  const working=NODES.filter(n=>n.working),open=S.pulls.filter(p=>p.state==='open');
+  const today=new Date();today.setHours(0,0,0,0);const merged=S.pulls.filter(p=>T(p.merged_at)>=today.getTime()).length;
+  const ciToday=S.runs.filter(r=>T(r.created_at)>=today.getTime()&&r.status==='completed'),fail=ciToday.filter(r=>r.conclusion!=='success').length;
+  const last=list.find(i=>i.ag&&i.ag.id!=='hub')||list[0];
+  if(working.length){$('headline').textContent=working.length+(working.length>1?' agents':' agent')+' working now';$('sub').textContent=working.map(n=>n.name+' ('+n.stTxt.toLowerCase()+')').join(', ')+'.'}
+  else{$('headline').textContent='Quiet right now';const r=NODES.filter(n=>n.next).sort((a,b)=>a.next-b.next)[0];$('sub').textContent=(last?'Last activity '+rel(last.t)+': '+last.text+'. ':'')+(r?'Next scheduled: '+r.name+', '+new Date(r.next).toLocaleString([],{weekday:'long',hour:'numeric',minute:'2-digit'})+'.':'')}
+  const tot=S.content?AREAS.reduce((s,[id])=>s+(S.content.areas[id]?S.content.areas[id].q:0),0):null,totc=S.content?AREAS.reduce((s,[id])=>s+(S.content.areas[id]?S.content.areas[id].c:0),0):null;
+  $('figs').innerHTML=[[working.length,'working now'],[open.length,'open pull requests'],[merged,'merged today'],[ciToday.length?ciToday.length-fail+'/'+ciToday.length:'0','checks passed today'],[tot==null?'…':tot+'/300','questions'],[totc==null?'…':totc+'/450','flashcards']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  drawNet();drawTL(list);drawProg();
+  $('feed').innerHTML=list.slice(0,40).map(i=>`<li class="${fresh&&!seen.has(i.k)&&firstDone?'new':''}"><time datetime="${new Date(i.t).toISOString()}">${esc(clock(i.t))}</time><div><span class="chip" style="background:${esc(i.ag?i.ag.color:'#868e96')}"></span><b>${esc(i.ag?i.ag.name:'')}</b> <a href="${esc(i.url)}">${esc(i.text)}</a></div></li>`).join('')||'<li><span></span><span class="note">No activity found yet.</span></li>';
+  $('agents').innerHTML=NODES.map(n=>`<tr><td><span class="chip" style="background:${esc(n.color)}"></span><b>${esc(n.name)}</b>${n.group?`<br><small class="note">${esc(n.group)}</small>`:''}</td><td><span class="st ${n.working?'run':n.st}">${esc(n.stTxt)}</span> ${n.src?`<span class="tag ${n.src}">${n.src==='live'?'Live':'Inferred'}</span>`:''}${n.sched?`<br><small>${esc(n.sched)}</small> <span class="tag sch">Scheduled</span>`:''}</td><td>${esc(n.evid)}</td><td>${esc(n.def.does||'')}</td></tr>`).join('');
+  for(const b of $('ranges').children)b.setAttribute('aria-pressed',+b.dataset.h===range);
+  if(fresh){const nw=list.filter(i=>!seen.has(i.k));list.forEach(i=>seen.add(i.k));
+    if(firstDone)nw.reverse().forEach((it,j)=>setTimeout(()=>animate(it),j*700));
+    else{const rp=list.filter(i=>Date.now()-i.t<3600e3).reverse().slice(-12);if(rp.length){$('replay').innerHTML='<span class="replay">Replaying the last hour</span>';rp.forEach((it,j)=>setTimeout(()=>animate(it),400+j*650));setTimeout(()=>$('replay').innerHTML='',600+rp.length*650+1200)}}
+    firstDone=true}
+  liveText();
+}
+
+/* ---------- fetching, within GitHub's anonymous rate limit ---------- */
+async function gh(path){
+  const r=await fetch(API+path,{cache:'no-cache',headers:{Accept:'application/vnd.github+json'}});
+  const rem=r.headers.get('x-ratelimit-remaining'),rs=r.headers.get('x-ratelimit-reset');
+  if(rem!=null){S.rate.rem=+rem;S.rate.reset=+rs*1000}
+  if((r.status===403||r.status===429)&&S.rate.rem===0){S.paused=S.rate.reset;throw new Error('rate')}
+  if(!r.ok)throw new Error('GitHub answered '+r.status+' for '+path);
+  const e=r.headers.get('etag'),changed=e?etag[path]!==e:true;if(e)etag[path]=e;return{data:await r.json(),changed};
+}
+async function loadContent(){
+  try{
+    const [tg,dg,...areas]=await Promise.all([raw('research/targets.json'),raw('data/diagrams.json'),...AREAS.map(a=>raw('data/areas/'+a[0]+'.json'))].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})));
+    const c={at:Date.now(),targets:tg.areas,diagrams:(dg.diagrams||[]).length,areas:{}};
+    AREAS.forEach(([id],i)=>{const a=areas[i],live=x=>(a[x]||[]).filter(o=>o.status!=='retired');const mix={};for(const o of [...live('questions'),...live('flashcards')])mix[o.status]=(mix[o.status]||0)+1;c.areas[id]={q:live('questions').length,c:live('flashcards').length,mix}});
+    S.content=c;
+  }catch(e){if(!S.content)S.err='Content counts could not be read.'}
+}
+async function cycle(force){
+  if(S.mode!=='live')return;
+  if(S.paused>Date.now()&&!force){schedule();return}
+  S.cycle++;S.err='';
+  try{
+    const runs=await gh(REG.repo+'/actions/runs?per_page=30');S.runs=runs.data.workflow_runs||[];
+    const active=S.runs.some(r=>r.status!=='completed'),recentMain=S.runs.some(r=>r.head_branch==='main'&&Date.now()-T(r.updated_at)<15*6e4);
+    if(force||runs.changed||S.cycle%3===1||active)S.pulls=(await gh(REG.repo+'/pulls?state=all&sort=updated&direction=desc&per_page=40')).data;
+    if(force||recentMain||S.cycle%4===1||S.site.some(r=>r.status!=='completed'))S.site=(await gh(REG.site.repo+'/actions/runs?per_page=15')).data.workflow_runs||[];
+    if(S.cycle%5===1||force)await loadContent();
+    S.checked=Date.now();render(true);
+  }catch(e){
+    if(!firstDone&&SNAP){useSnapshot();return}
+    if(!firstDone&&!SNAP){S.err='Could not reach GitHub from this page. Open the live dashboard on GitHub Pages instead.'}
+    else if(e.message!=='rate')S.err='Last check failed ('+e.message+'). Retrying.';
+    render(false);
+  }
+  showErr();schedule();
+}
+function schedule(){
+  clearTimeout(S.timer);let iv=75e3;
+  if(S.rate.rem!=null){const left=Math.max(60e3,S.rate.reset-Date.now()),budget=Math.max(1,S.rate.rem-4);iv=Math.max(iv,left/(budget/2.2))}
+  if(S.paused>Date.now())iv=S.paused-Date.now()+5e3;
+  iv=Math.min(iv,15*6e4);S.next=Date.now()+iv;
+  if(document.visibilityState==='visible')S.timer=setTimeout(()=>cycle(false),iv);
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.mode==='live'){if(Date.now()>=S.next)cycle(false);else schedule()}else clearTimeout(S.timer)});
+$('now').addEventListener('click',()=>{if(S.mode==='live')cycle(true)});
+function liveText(){
+  const d=$('dot'),t=$('livetxt');
+  if(S.mode==='snap'){d.className='dot snap';t.innerHTML='Snapshot from '+esc(clock(SNAP.taken))+'. This copy can\'t reach GitHub. <a href="'+esc(REG.liveUrl||'https://shizrah.github.io/shizrah_dev/mblex-study-guide/agents/')+'">Open the live dashboard</a>';$('now').hidden=true;return}
+  if(S.paused>Date.now()){d.className='dot pause';t.textContent='Paused until '+clock(S.paused)+' (GitHub\'s hourly limit for anonymous visitors)';return}
+  const s=Math.max(0,Math.round((S.next-Date.now())/1000));
+  t.textContent=S.checked?'Live · checked '+rel(S.checked)+' · next check in '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+(S.rate.rem!=null?' · '+S.rate.rem+' API calls left this hour':''):'Connecting';
+}
+setInterval(liveText,1000);setInterval(()=>{if(firstDone)render(false)},60e3);
+function showErr(){$('err').innerHTML=S.err?'<div class="err">'+esc(S.err)+'</div>':''}
+function useSnapshot(){S.mode='snap';S.pulls=SNAP.pulls||[];S.runs=SNAP.runs||[];S.site=SNAP.site||[];S.content=SNAP.content||null;S.err='';render(true);showErr()}
+
+const start=()=>fetch(raw('dashboard/agents.json'),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.agents)REG=Object.assign(REG,j)}).catch(()=>{}).finally(()=>cycle(true));
+if(REG)start();else fetch('agents.json').then(r=>r.json()).then(j=>{REG=j;start()}).catch(()=>{$('err').innerHTML='<div class="err">Agent registry missing.</div>'});
+}
+</script>
+</body>
+</html>
