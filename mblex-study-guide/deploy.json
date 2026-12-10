@@ -1,12 +1,21 @@
 {
- "commit": "7f0aa131cf0c7af9b2c6fec3c7fb9417f22aaefc",
- "short": "7f0aa13",
- "message": "app: installable offline site, flashcard read-aloud, search and stars (#83)",
- "builtAt": "2026-12-10T20:03:04Z",
+ "commit": "e03568a513ce238a7d421b8d007751ce8e4a1870",
+ "short": "e03568a",
+ "message": "app: spaced repetition, smart practice, readiness, day plan; option rationales",
+ "builtAt": "2026-12-10T20:09:18Z",
  "ciRunUrl": "",
  "changed": true,
- "guideKB": 4183,
+ "guideKB": 4302,
  "history": [
+  {
+   "commit": "e03568a513ce238a7d421b8d007751ce8e4a1870",
+   "short": "e03568a",
+   "message": "app: spaced repetition, smart practice, readiness, day plan; option rationales",
+   "builtAt": "2026-12-10T20:09:18Z",
+   "ciRunUrl": "",
+   "changed": true,
+   "guideKB": 4302
+  },
   {
    "commit": "7f0aa131cf0c7af9b2c6fec3c7fb9417f22aaefc",
    "short": "7f0aa13",
