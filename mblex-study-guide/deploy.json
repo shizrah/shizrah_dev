@@ -1,12 +1,21 @@
 {
- "commit": "2bfd8d77a1b791c18a0708b8399184ef5277ede1",
- "short": "2bfd8d7",
- "message": "ci: deploy the live site automatically after CI passes on main (#68)",
- "builtAt": "2026-12-10T17:39:53Z",
- "ciRunUrl": "manual deploy",
+ "commit": "feb5077ced34a75a267b1417317a4689f18af940",
+ "short": "feb5077",
+ "message": "app: add animated history replay to the agent dashboard (#70)",
+ "builtAt": "2026-12-10T17:54:58Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48608000027",
  "changed": true,
  "guideKB": 4128,
  "history": [
+  {
+   "commit": "feb5077ced34a75a267b1417317a4689f18af940",
+   "short": "feb5077",
+   "message": "app: add animated history replay to the agent dashboard (#70)",
+   "builtAt": "2026-12-10T17:54:58Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48608000027",
+   "changed": true,
+   "guideKB": 4128
+  },
   {
    "commit": "2bfd8d77a1b791c18a0708b8399184ef5277ede1",
    "short": "2bfd8d7",
