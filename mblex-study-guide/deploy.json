@@ -1,12 +1,21 @@
 {
- "commit": "deee7b6dfa80915a9026ebdfd24d86f7aa5e2324",
- "short": "deee7b6",
- "message": "app: switch on Google Drive sync (#77)",
- "builtAt": "2026-12-10T19:33:13Z",
+ "commit": "6a716ff1d3f98cd84fa50b0938147eab3f988774",
+ "short": "6a716ff",
+ "message": "app: add usage, coverage, controls and deploy-token panels to the agent dashboard (#81)",
+ "builtAt": "2026-12-10T20:01:45Z",
  "ciRunUrl": "",
  "changed": true,
- "guideKB": 4142,
+ "guideKB": 4144,
  "history": [
+  {
+   "commit": "6a716ff1d3f98cd84fa50b0938147eab3f988774",
+   "short": "6a716ff",
+   "message": "app: add usage, coverage, controls and deploy-token panels to the agent dashboard (#81)",
+   "builtAt": "2026-12-10T20:01:45Z",
+   "ciRunUrl": "",
+   "changed": true,
+   "guideKB": 4144
+  },
   {
    "commit": "deee7b6dfa80915a9026ebdfd24d86f7aa5e2324",
    "short": "deee7b6",
