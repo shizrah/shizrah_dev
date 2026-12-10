@@ -1,12 +1,21 @@
 {
- "commit": "e03568a513ce238a7d421b8d007751ce8e4a1870",
- "short": "e03568a",
- "message": "content: why-each-wrong-option rationales for all 322 questions (#86)",
- "builtAt": "2026-12-10T20:37:21Z",
- "ciRunUrl": "",
+ "commit": "6a8f3fc0fc21fa0df85e0657d4079f47ef855d0f",
+ "short": "6a8f3fc",
+ "message": "chore: record deploy token expiry (#87)",
+ "builtAt": "2026-12-10T20:43:09Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48642861710",
  "changed": true,
  "guideKB": 4302,
  "history": [
+  {
+   "commit": "6a8f3fc0fc21fa0df85e0657d4079f47ef855d0f",
+   "short": "6a8f3fc",
+   "message": "chore: record deploy token expiry (#87)",
+   "builtAt": "2026-12-10T20:43:09Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48642861710",
+   "changed": true,
+   "guideKB": 4302
+  },
   {
    "commit": "e03568a513ce238a7d421b8d007751ce8e4a1870",
    "short": "e03568a",
