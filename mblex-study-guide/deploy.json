@@ -1,12 +1,21 @@
 {
- "commit": "deee7b6dfa80915a9026ebdfd24d86f7aa5e2324",
- "short": "deee7b6",
- "message": "app: switch on Google Drive sync (#77)",
- "builtAt": "2026-12-10T19:33:13Z",
+ "commit": "decfb70e93f16e735e4142906c3b5562eef2b080",
+ "short": "decfb70",
+ "message": "review pass asmt/eth, reviewed badge, flag link, source link fixes",
+ "builtAt": "2026-12-10T20:02:13Z",
  "ciRunUrl": "",
  "changed": true,
- "guideKB": 4142,
+ "guideKB": 4153,
  "history": [
+  {
+   "commit": "decfb70e93f16e735e4142906c3b5562eef2b080",
+   "short": "decfb70",
+   "message": "review pass asmt/eth, reviewed badge, flag link, source link fixes",
+   "builtAt": "2026-12-10T20:02:13Z",
+   "ciRunUrl": "",
+   "changed": true,
+   "guideKB": 4153
+  },
   {
    "commit": "deee7b6dfa80915a9026ebdfd24d86f7aa5e2324",
    "short": "deee7b6",
