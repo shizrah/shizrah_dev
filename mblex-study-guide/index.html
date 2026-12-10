@@ -140,6 +140,26 @@ figure.dg>svg,figure.at-fig>svg{touch-action:pan-x pan-y}
 figure.zoomed>svg{touch-action:none;cursor:grab}
 figure.zoomed.panning>svg{cursor:grabbing}
 figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
+/* find it: tap the named structure on the bare diagram */
+.tq{margin:0 0 10px}
+.tqf{margin:-6px 0 16px;min-height:1.5em}
+.tqf p{margin:0 0 4px}
+.tq p{margin:0 0 4px}
+.tq-q{font-size:19px;font-weight:600}
+.tqf .why{margin-top:0}
+.dg.tap{padding-top:50px}
+.dg.tap>svg{cursor:crosshair}
+.dg.tap .lbl{visibility:hidden}
+.dg.tap .lbl.show{visibility:visible}
+.dg.tap .lbl.nol text{fill:#8c1d16}
+.dg .reg{fill:none;stroke:none;pointer-events:none}
+.dg.tap .tt{fill:transparent;stroke:none;pointer-events:all;outline:none}
+.dg.tap .tgt .tt{pointer-events:none}
+.dg.tap .tgt .tt.rg{pointer-events:all}
+.dg.tap .tt:focus-visible{stroke:#1d4ed8;stroke-width:3;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+.dg.tap .tt.on{fill-opacity:1;fill:color-mix(in srgb,var(--c,#1d7a46) 22%,transparent);stroke:var(--c,#1d7a46);stroke-width:4;stroke-dasharray:none;vector-effect:non-scaling-stroke}
+.dg.tap .tt.no{fill-opacity:1;fill:rgba(179,38,30,.12);stroke:#b3261e;stroke-width:3;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+@media(prefers-reduced-motion:no-preference){.dg.tap .tt.on{animation:tqin .5s cubic-bezier(.2,.7,.3,1)}@keyframes tqin{from{stroke-width:12;stroke-opacity:.2}}}
 </style>
 <style>
 /* Anatomy atlas (assets/js/atlas.js). Uses the main stylesheet's tokens: --ink, --mut, --line, --tile, --bg, --ok, --bad. */
@@ -297,7 +317,7 @@ const byId = {}; D.forEach(d => d.q.forEach(q => { byId[q.id] = [d, q]; }));
 // saved state (this browser only)
 const K = 'mblex-guide-v1';
 let S = {}; try { S = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { S = {}; }
-S.best = S.best || {}; S.kc = S.kc || {}; S.miss = S.miss || {}; S.mt = S.mt || {};
+S.best = S.best || {}; S.kc = S.kc || {}; S.miss = S.miss || {}; S.mt = S.mt || {}; S.tap = S.tap || {};
 if (S.known && !S.kcMigrated) { // v1 stored known cards by position; convert to card ids once
   D.forEach(d => (S.known[d.id] || []).forEach(i => { if (d.k[i]) S.kc[d.k[i].id] = 1; }));
   S.kcMigrated = 1;
@@ -315,7 +335,7 @@ const missCount = d => d ? d.q.filter(q => S.miss[q.id]).length : Object.keys(S.
 const record = (q, ok) => { if (ok) delete S.miss[q.id]; else S.miss[q.id] = 1; save(); if (!T && !MQ) tview(); };
 
 // diagrams: mode 'show' (labels visible), 'quiz' (tap to reveal), 'drag' (drag names onto markers),
-// 'hl' (one label marked, all text hidden). Diagrams with `steps` animate in 'show'/'anim' mode.
+// 'tap' (find it: "Tap the axilla" on the bare art), 'hl' (one label marked, all text hidden). Diagrams with `steps` animate in 'show'/'anim' mode.
 const fig = (id, mode, hl) => {
   const g = DG[id]; if (!g) return '';
   const an = g.steps && (mode === 'show' || mode === 'anim');
@@ -323,16 +343,67 @@ const fig = (id, mode, hl) => {
   if (an) raw = raw.replace(/class="an ([\w-]+)[^"]*"/, 'class="an $1 st1"');
   const n = (raw.match(/class="lbl"/g) || []).length;
   if (mode === 'quiz' || mode === 'drag') { let i = 0; raw = raw.replace(/<g class="lbl"/g, () => `<g class="lbl" tabindex="0" role="button" aria-label="Marker ${++i} of ${n}"`); }
-  const cls = { quiz: 'quiz', drag: 'quiz drag', hl: 'hlm' }[mode] || '';
+  const cls = { quiz: 'quiz', drag: 'quiz drag', tap: 'tap', hl: 'hlm' }[mode] || '';
   const ctl = an ? `<div class="anc"><button class="btn" data-an="prev" disabled>Back</button><button class="btn pri" data-an="play">Play</button><button class="btn" data-an="next">Next</button><span class="mut stp">Step 1 of ${g.steps.length}</span></div><p class="stc" aria-live="polite">${esc(g.steps[0])}</p>` : '';
   const tip = mode === 'quiz' ? ` · <span class="rv">0 of ${n} labels shown</span> · tap a marker to reveal it`
     : mode === 'drag' ? ` · <span class="rv">0 of ${n} placed</span> · drag each name onto its marker, or tap a name and then a marker` : '';
-  return `<figure class="dg ${cls}" data-dg="${id}"${hl ? ` data-hl="${esc(hl)}"` : ''}${an ? ' data-step="1"' : ''}>${raw}${ctl}
+  return (mode === 'tap' ? `<div class="tq" data-g="${id}"></div>` : '') + `<figure class="dg ${cls}" data-dg="${id}"${hl ? ` data-hl="${esc(hl)}"` : ''}${an ? ' data-step="1"' : ''}>${raw}${ctl}
   <figcaption>${mode === 'hl' ? '' : `<strong>${esc(g.title)}</strong>`}${tip}${mode === 'show' || mode === 'anim' ? ` · <span class="mut">${esc(g.credit)}</span>` : ''}</figcaption></figure>`
+    + (mode === 'tap' ? `<div class="tqf" data-g="${id}" aria-live="polite"></div>` : '')
     + (mode === 'drag' ? `<div class="bank" data-g="${id}">${sh([...raw.matchAll(/data-label="([^"]*)"/g)].map(m => m[1])).map(l => `<button class="chip" data-lab="${l}">${l}</button>`).join('')}</div>` : '');
 };
 const markHL = root => root.querySelectorAll('figure.hlm[data-hl]').forEach(f => f.querySelectorAll('.lbl').forEach(l => l.classList.toggle('hl', l.dataset.label === f.dataset.hl)));
 const reveal = (f, all) => { const ls = f.querySelectorAll('.lbl'); if (all !== undefined) ls.forEach(l => l.classList.toggle('show', all)); const n = f.querySelectorAll('.lbl.show').length; const r = f.querySelector('.rv'); if (r) r.textContent = `${n} of ${ls.length} labels shown`; };
+
+// find it ('tap' mode): "Tap the axilla" on the diagram itself, with every label hidden.
+// Hit areas follow the structure: an optional outline in the SVG (<path class="reg" data-for="Label">)
+// wins; otherwise the tap goes to the nearest label anchor (the structure end of its leader line, or
+// its dot) within reach. Keyboard: Tab to each spot, Enter to choose. Best score per diagram is saved.
+const TQ = {}, SVGNS = 'http://www.w3.org/2000/svg';
+const tapPt = (sv, el, x, y) => { const a = el.getScreenCTM(), b = sv.getScreenCTM(); return a && b ? new DOMPoint(x, y).matrixTransform(a).matrixTransform(b.inverse()) : { x, y }; };
+const tapInit = root => root.querySelectorAll('figure.tap').forEach(f => {
+  const sv = f.querySelector(':scope > svg'), vb = (sv.getAttribute('viewBox') || '0 0 100 100').split(/[\s,]+/).map(Number), size = Math.max(vb[2], vb[3]);
+  const regs = [...sv.querySelectorAll('.reg[data-for]')], tg = document.createElementNS(SVGNS, 'g'); tg.setAttribute('class', 'tgt');
+  const T = [...f.querySelectorAll('.lbl')].map((l, k, all) => {
+    const name = l.dataset.label, d = l.querySelector('.dot'), ln = l.querySelector('line, path, polyline'); let x = +d?.getAttribute('cx') || 0, y = +d?.getAttribute('cy') || 0;
+    if (ln?.getTotalLength) { const e = [0, ln.getTotalLength()].map(t => ln.getPointAtLength(t)); ({ x, y } = e.sort((p, q) => Math.hypot(q.x - x, q.y - y) - Math.hypot(p.x - x, p.y - y))[0]); }
+    let pt = tapPt(sv, l, x, y), el;
+    const reg = regs.find(r => r.dataset.for === name), a = reg?.getScreenCTM(), b = sv.getScreenCTM();
+    if (reg && a && b) { // copy the outline above the art, in root coordinates, so it takes taps and shows the answer on top
+      const m = b.inverse().multiply(a), bb = reg.getBBox(); el = reg.cloneNode(false); el.removeAttribute('class'); el.classList.add('rg');
+      el.setAttribute('transform', `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`); pt = new DOMPoint(bb.x + bb.width / 2, bb.y + bb.height / 2).matrixTransform(m);
+    } else { el = document.createElementNS(SVGNS, 'circle'); el.setAttribute('cx', pt.x); el.setAttribute('cy', pt.y); el.setAttribute('r', size * 0.028); }
+    tg.appendChild(el); el.classList.add('tt'); el.dataset.t = k; el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', `Spot ${k + 1} of ${all.length}`);
+    return { name, l, el, x: pt.x, y: pt.y };
+  });
+  sv.appendChild(tg);
+  const st = TQ[f.dataset.dg] = TQ[f.dataset.dg]?.order.length === T.length ? TQ[f.dataset.dg] : { order: sh(T.map((_, k) => k)), i: 0, right: 0 };
+  f._tq = { st, T, reach: size * (regs.length ? 0.04 : 0.09) }; tapShow(f);
+});
+const tapNear = (f, p) => { let best = -1, bd = f._tq.reach; f._tq.T.forEach((t, k) => { const dd = Math.hypot(t.x - p.x, t.y - p.y); if (dd < bd) { bd = dd; best = k; } }); return best; };
+const tapShow = f => {
+  const { st, T } = f._tq, n = T.length, top = f.parentElement.querySelector(`.tq[data-g="${f.dataset.dg}"]`), box = f.parentElement.querySelector(`.tqf[data-g="${f.dataset.dg}"]`);
+  T.forEach(t => { t.l.classList.remove('show', 'nol'); t.el.classList.remove('on', 'no'); });
+  if (st.i >= n) { const p = Math.round(st.right / n * 100), id = f.dataset.dg, best = S.tap[id];
+    if (!st.saved) { st.saved = 1; S.tap[id] = Math.max(best || 0, p); save(); }
+    top.innerHTML = `<p class="mut">Find it · all ${n} done</p>`;
+    box.innerHTML = `<p class="tq-q">You found ${st.right} of ${n} on the first try (${p}%).</p><div class="row"><span class="mut">Best so far ${S.tap[id]}%</span><button class="btn pri" data-tq="again">Try again</button></div>`; return; }
+  const t = T[st.order[st.i]], w = st.wrong >= 0 ? T[st.wrong] : null;
+  if (st.ans) { t.l.classList.add('show'); t.el.classList.add('on'); }
+  if (w && !st.ans) { w.l.classList.add('show', 'nol'); w.el.classList.add('no'); }
+  const msg = st.ans ? `<div class="why"><strong>${st.ok ? 'Correct.' : 'Here it is.'}</strong> The ${esc(t.name)} is outlined on the diagram.</div><div class="row"><span class="sp"></span><button class="btn pri" data-tq="next">${st.i + 1 < n ? 'Next' : 'See score'}</button></div>`
+    : st.wrong === undefined ? '' : `<p class="mut">${w ? `Not that one: that's the ${esc(w.name)}.` : "That spot isn't one of the labelled structures."} Try again, or <button class="lnk" data-tq="show">show me</button>.</p>`;
+  top.innerHTML = `<p class="mut">Find it · ${st.i + 1} of ${n} · ${st.right} right${S.tap[f.dataset.dg] !== undefined ? ` · best ${S.tap[f.dataset.dg]}%` : ''}</p><p class="tq-q">Tap the <strong>${esc(t.name)}</strong></p>`;
+  box.innerHTML = msg;
+};
+const tapPick = (f, k) => { const st = f._tq?.st; if (!st || st.ans || st.i >= f._tq.T.length) return;
+  if (k === st.order[st.i]) { st.ans = 1; st.ok = !st.missed; if (st.ok) st.right++; } else { st.missed = 1; st.wrong = k; }
+  tapShow(f); if (st.ans) f.parentElement.querySelector(`.tqf[data-g="${f.dataset.dg}"] [data-tq=next]`)?.focus({ preventScroll: true }); };
+const tapAct = (b, f) => { const st = f._tq.st, a = b.dataset.tq;
+  if (a === 'show') { st.ans = 1; st.ok = false; }
+  if (a === 'next') { st.i++; st.ans = 0; st.missed = 0; delete st.wrong; delete st.ok; }
+  if (a === 'again') Object.assign(st, { order: sh(st.order), i: 0, right: 0, ans: 0, missed: 0, saved: 0, wrong: undefined, ok: undefined });
+  tapShow(f); if (a !== 'show') f.querySelector('.tt')?.focus({ preventScroll: true }); };
 
 // animated diagrams: step through with Back / Next, or Play to advance automatically
 const setStep = (f, k) => {
@@ -369,9 +440,14 @@ document.addEventListener('pointercancel', () => { if (drag?.g) drag.g.remove();
 document.addEventListener('keydown', e => { const l = e.target.closest?.('figure.quiz .lbl[tabindex]'); if (!l || !(e.key === 'Enter' || e.key === ' ')) return; e.preventDefault();
   const f = l.closest('figure'); if (f.classList.contains('drag')) { if (sel && figOf(sel) === f) { const c = sel; place(c, l); if (l.classList.contains('show')) { const next = f.closest('.pb, .test')?.querySelector(`.bank[data-g="${f.dataset.dg}"] .chip`); (next || l).focus(); } } else { const b = document.querySelector(`.bank[data-g="${f.dataset.dg}"] .chip`); if (b) b.focus(); } }
   else { l.classList.toggle('show'); reveal(f); } });
+document.addEventListener('keydown', e => { const t = e.target.closest?.('figure.tap .tt'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tapPick(t.closest('figure'), +t.dataset.t); } });
 document.addEventListener('keydown', e => { const c = e.target.closest?.('.chip'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); document.querySelectorAll('.chip[aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false')); sel = c; c.setAttribute('aria-pressed', 'true'); figOf(c)?.querySelector('.lbl:not(.show)')?.focus(); } });
 
 document.addEventListener('click', e => {
+  const tb = e.target.closest('.tqf [data-tq]');
+  if (tb) { const bx = tb.closest('.tqf'), f = bx.parentElement.querySelector(`figure.tap[data-dg="${bx.dataset.g}"]`); if (f?._tq) tapAct(tb, f); return; }
+  const tf = e.target.closest('figure.tap');
+  if (tf?._tq && e.target.closest('svg')) { const sv = tf.querySelector(':scope > svg'), r = e.target.closest('.tt.rg'), p = zPt(sv, e.clientX, e.clientY); if (r || p) tapPick(tf, r ? +r.dataset.t : tapNear(tf, p)); return; }
   const ab = e.target.closest('figure [data-an]');
   if (ab) { const f = ab.closest('figure'), a = ab.dataset.an, n = DG[f.dataset.dg].steps.length;
     if (a === 'play') { if (f._t) { stopPlay(f); return; } if (+f.dataset.step >= n) setStep(f, 1); ab.textContent = 'Pause';
@@ -489,8 +565,8 @@ const body = () => {
   }
   if (tab === 'diagrams') {
     if (!d.g.length) return '<p class="mut">Diagrams for this area are coming in a later batch.</p>';
-    const modes = g => (g.steps ? [['anim', 'Watch']] : []).concat([['quiz', 'Tap to reveal'], ['drag', 'Drag labels']]);
-    return `<p class="mut">Animated diagrams play step by step. For label practice, pick <em>Tap to reveal</em> (name each marker, then tap to check) or <em>Drag labels</em> (drop each name on its marker).</p>${d.g.map(g => { const m = dgMode[g.id] || (g.steps ? 'anim' : 'quiz');
+    const modes = g => (g.steps ? [['anim', 'Watch']] : []).concat([['quiz', 'Tap to reveal'], ['drag', 'Drag labels']], (g.svg.match(/class="lbl"/g) || []).length > 1 ? [['tap', 'Find it']] : []);
+    return `<p class="mut">Animated diagrams play step by step. For label practice, pick <em>Tap to reveal</em> (name each marker, then tap to check), <em>Drag labels</em> (drop each name on its marker) or <em>Find it</em> (tap the named structure on the bare diagram).</p>${d.g.map(g => { const m = dgMode[g.id] || (g.steps ? 'anim' : 'quiz');
       return `<div class="row dgm">${modes(g).map(([k, l]) => `<button class="btn" data-a="dgm" data-g="${g.id}" data-m="${k}" aria-pressed="${m === k}">${l}</button>`).join('')}</div>${fig(g.id, m)}${m === 'quiz' ? `<div class="row"><button class="btn" data-a="showall" data-g="${g.id}">Show all labels</button><button class="btn" data-a="hideall" data-g="${g.id}">Hide all labels</button></div>` : ''}`; }).join('<hr>')}`;
   }
   if (tab === 'match') return matchHTML(d);
@@ -510,14 +586,14 @@ const panel = () => {
   const d = D[cur], p = $('panel'); p.style.setProperty('--c', d.c);
   p.innerHTML = `<div class="ph">${svg(d)}<div class="pt"><h2>${d.n}</h2><div class="meta">${d.w}% of the exam, about ${d.w} of 100 questions · ${pl(d.t.length, 'topic')} · ${pl(d.g.length, 'diagram')} · ${pl(d.k.length, 'flashcard')} · ${pl(d.q.length, 'quiz question')}</div>
   <div class="tabs">${TABS.map(([t, l]) => `<button class="btn" data-t="${t}" aria-pressed="${tab === t}">${l}</button>`).join('')}</div></div></div><div class="pb">${body()}</div>`;
-  markHL(p);
+  markHL(p); tapInit(p);
 };
 const pick = i => { cur = i; startDeck(); startQuiz(); startMatch(); nav(); panel(); };
 $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { pick(+b.dataset.i); if (innerWidth <= 860) $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('panel').addEventListener('click', e => {
   const d = D[cur], b = e.target.closest('button'); if (!b) return;
   if (b.dataset.t) { tab = b.dataset.t; if (tab === 'quiz' && qz.misses) startQuiz(); panel(); return; }
-  if (b.closest('figure') || b.classList.contains('chip')) return;
+  if (b.closest('figure, .tqf') || b.classList.contains('chip')) return;
   if (b.dataset.ml !== undefined || b.dataset.mr !== undefined) {
     if (MT.end || MT.bad) return;
     if (b.dataset.ml !== undefined) MT.sl = +b.dataset.ml; else MT.sr = +b.dataset.mr;
