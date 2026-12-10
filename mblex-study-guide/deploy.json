@@ -1,12 +1,21 @@
 {
- "commit": "b9d10d50e64f78aca4cd6bfd0ba75b54e31ab503",
- "short": "b9d10d5",
- "message": "fix: put the diagram zoom bar above the picture so it can't hide a marker (#88)",
- "builtAt": "2026-12-10T21:00:51Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48646194192",
+ "commit": "e9014673e6850a4aa902575806953d4b53abf753",
+ "short": "e901467",
+ "message": "review: owner-checked image questions asmt-q041, eth-q048 (#89)",
+ "builtAt": "2026-12-10T21:14:31Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48648786299",
  "changed": true,
  "guideKB": 4302,
  "history": [
+  {
+   "commit": "e9014673e6850a4aa902575806953d4b53abf753",
+   "short": "e901467",
+   "message": "review: owner-checked image questions asmt-q041, eth-q048 (#89)",
+   "builtAt": "2026-12-10T21:14:31Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48648786299",
+   "changed": true,
+   "guideKB": 4302
+  },
   {
    "commit": "b9d10d50e64f78aca4cd6bfd0ba75b54e31ab503",
    "short": "b9d10d5",
