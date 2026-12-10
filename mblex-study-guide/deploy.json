@@ -1,12 +1,21 @@
 {
- "commit": "6a8f3fc0fc21fa0df85e0657d4079f47ef855d0f",
- "short": "6a8f3fc",
- "message": "chore: record deploy token expiry (#87)",
- "builtAt": "2026-12-10T20:43:09Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48642861710",
+ "commit": "b9d10d50e64f78aca4cd6bfd0ba75b54e31ab503",
+ "short": "b9d10d5",
+ "message": "fix: put the diagram zoom bar above the picture so it can't hide a marker (#88)",
+ "builtAt": "2026-12-10T21:00:51Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48646194192",
  "changed": true,
  "guideKB": 4302,
  "history": [
+  {
+   "commit": "b9d10d50e64f78aca4cd6bfd0ba75b54e31ab503",
+   "short": "b9d10d5",
+   "message": "fix: put the diagram zoom bar above the picture so it can't hide a marker (#88)",
+   "builtAt": "2026-12-10T21:00:51Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48646194192",
+   "changed": true,
+   "guideKB": 4302
+  },
   {
    "commit": "6a8f3fc0fc21fa0df85e0657d4079f47ef855d0f",
    "short": "6a8f3fc",
