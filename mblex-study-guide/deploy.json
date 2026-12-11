@@ -1,12 +1,21 @@
 {
- "commit": "cc4084570fe486d18a372f3f55cc7b09c9eb030a",
- "short": "cc40845",
- "message": "docs: end sprint, shift agents to review and polish (#104)",
- "builtAt": "2026-12-11T19:05:59Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48854132704",
+ "commit": "5bc6b65830b41a9c9ca725cef3644c9fa5d0df31",
+ "short": "5bc6b65",
+ "message": "app: faster live site (pictures as separate files) (#105)",
+ "builtAt": "2026-12-11T23:42:26Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48899769885",
  "changed": true,
- "guideKB": 5054,
+ "guideKB": 2780,
  "history": [
+  {
+   "commit": "5bc6b65830b41a9c9ca725cef3644c9fa5d0df31",
+   "short": "5bc6b65",
+   "message": "app: faster live site (pictures as separate files) (#105)",
+   "builtAt": "2026-12-11T23:42:26Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48899769885",
+   "changed": true,
+   "guideKB": 2780
+  },
   {
    "commit": "cc4084570fe486d18a372f3f55cc7b09c9eb030a",
    "short": "cc40845",
