@@ -1,12 +1,21 @@
 {
- "commit": "45592bf553e8b1465845544eb12d51249a1428fa",
- "short": "45592bf",
- "message": "docs: reserve diagrams for 3D realism upgrades (#101)",
- "builtAt": "2026-12-11T18:43:14Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48850123127",
+ "commit": "4261e0b9a27db630e943b02d5a62f7a2462c42cd",
+ "short": "4261e0b",
+ "message": "diagram: realistic 3D lymph flow and movements; new major organs diagram (#103)",
+ "builtAt": "2026-12-11T18:59:25Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48853041950",
  "changed": true,
- "guideKB": 4451,
+ "guideKB": 5054,
  "history": [
+  {
+   "commit": "4261e0b9a27db630e943b02d5a62f7a2462c42cd",
+   "short": "4261e0b",
+   "message": "diagram: realistic 3D lymph flow and movements; new major organs diagram (#103)",
+   "builtAt": "2026-12-11T18:59:25Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48853041950",
+   "changed": true,
+   "guideKB": 5054
+  },
   {
    "commit": "45592bf553e8b1465845544eb12d51249a1428fa",
    "short": "45592bf",
