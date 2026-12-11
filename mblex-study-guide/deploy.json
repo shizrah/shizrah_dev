@@ -1,12 +1,21 @@
 {
- "commit": "7c8aa9dab00cf3f27d0d86a7f96fe27858141c12",
- "short": "7c8aa9d",
- "message": "app: realistic 3D-rendered nerve plates with nerve-shaped hotspots (#98)",
- "builtAt": "2026-12-11T13:50:00Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48795618938",
+ "commit": "df75435359541d5f87110273b8960b79005c4486",
+ "short": "df75435",
+ "message": "app: six views, collapsible notes, Today as hub, one progress view (#97)",
+ "builtAt": "2026-12-11T13:57:35Z",
+ "ciRunUrl": "",
  "changed": true,
- "guideKB": 4427,
+ "guideKB": 4442,
  "history": [
+  {
+   "commit": "df75435359541d5f87110273b8960b79005c4486",
+   "short": "df75435",
+   "message": "app: six views, collapsible notes, Today as hub, one progress view (#97)",
+   "builtAt": "2026-12-11T13:57:35Z",
+   "ciRunUrl": "",
+   "changed": true,
+   "guideKB": 4442
+  },
   {
    "commit": "7c8aa9dab00cf3f27d0d86a7f96fe27858141c12",
    "short": "7c8aa9d",
@@ -15,15 +24,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48795618938",
    "changed": true,
    "guideKB": 4427
-  },
-  {
-   "commit": "df75435359541d5f87110273b8960b79005c4486",
-   "short": "df75435",
-   "message": "app: six views, collapsible notes, Today as hub, one progress view (#97)",
-   "builtAt": "2026-12-11T13:49:33Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48795626152",
-   "changed": true,
-   "guideKB": 4442
   },
   {
    "commit": "85b0b13ab39a6e7572714dbdaab9ac956ebfe807",
