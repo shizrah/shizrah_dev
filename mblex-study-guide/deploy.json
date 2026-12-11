@@ -1,12 +1,21 @@
 {
- "commit": "5b5f68c9a15d28ad4a5a57cc40f5476b16522d3a",
- "short": "5b5f68c",
- "message": "content: asmt posture/ROM and eth transference depth (47 items) (#92)",
- "builtAt": "2026-12-11T10:14:31Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48761422787",
+ "commit": "74a04f2b278b8fd50da98f7e8013cf8318a740b4",
+ "short": "74a04f2",
+ "message": "app: play/pause for animated diagrams and a reduce-motion toggle (#93)",
+ "builtAt": "2026-12-11T11:18:17Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48771504139",
  "changed": true,
- "guideKB": 4319,
+ "guideKB": 4322,
  "history": [
+  {
+   "commit": "74a04f2b278b8fd50da98f7e8013cf8318a740b4",
+   "short": "74a04f2",
+   "message": "app: play/pause for animated diagrams and a reduce-motion toggle (#93)",
+   "builtAt": "2026-12-11T11:18:17Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48771504139",
+   "changed": true,
+   "guideKB": 4322
+  },
   {
    "commit": "5b5f68c9a15d28ad4a5a57cc40f5476b16522d3a",
    "short": "5b5f68c",
