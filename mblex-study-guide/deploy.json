@@ -1,12 +1,21 @@
 {
- "commit": "4261e0b9a27db630e943b02d5a62f7a2462c42cd",
- "short": "4261e0b",
- "message": "diagram: realistic 3D lymph flow and movements; new major organs diagram (#103)",
- "builtAt": "2026-12-11T18:59:25Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48853041950",
+ "commit": "cc4084570fe486d18a372f3f55cc7b09c9eb030a",
+ "short": "cc40845",
+ "message": "docs: end sprint, shift agents to review and polish (#104)",
+ "builtAt": "2026-12-11T19:05:59Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48854132704",
  "changed": true,
  "guideKB": 5054,
  "history": [
+  {
+   "commit": "cc4084570fe486d18a372f3f55cc7b09c9eb030a",
+   "short": "cc40845",
+   "message": "docs: end sprint, shift agents to review and polish (#104)",
+   "builtAt": "2026-12-11T19:05:59Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48854132704",
+   "changed": true,
+   "guideKB": 5054
+  },
   {
    "commit": "4261e0b9a27db630e943b02d5a62f7a2462c42cd",
    "short": "4261e0b",
