@@ -1,12 +1,21 @@
 {
- "commit": "74a04f2b278b8fd50da98f7e8013cf8318a740b4",
- "short": "74a04f2",
- "message": "app: play/pause for animated diagrams and a reduce-motion toggle (#93)",
- "builtAt": "2026-12-11T11:18:17Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48771504139",
+ "commit": "85b0b13ab39a6e7572714dbdaab9ac956ebfe807",
+ "short": "85b0b13",
+ "message": "app: realistic 3D-rendered skeleton plates with bone-shaped hotspots (#96)",
+ "builtAt": "2026-12-11T13:00:41Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48787510599",
  "changed": true,
- "guideKB": 4322,
+ "guideKB": 4389,
  "history": [
+  {
+   "commit": "85b0b13ab39a6e7572714dbdaab9ac956ebfe807",
+   "short": "85b0b13",
+   "message": "app: realistic 3D-rendered skeleton plates with bone-shaped hotspots (#96)",
+   "builtAt": "2026-12-11T13:00:41Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48787510599",
+   "changed": true,
+   "guideKB": 4389
+  },
   {
    "commit": "74a04f2b278b8fd50da98f7e8013cf8318a740b4",
    "short": "74a04f2",
