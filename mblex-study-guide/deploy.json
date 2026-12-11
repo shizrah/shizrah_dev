@@ -1,12 +1,21 @@
 {
- "commit": "85b0b13ab39a6e7572714dbdaab9ac956ebfe807",
- "short": "85b0b13",
- "message": "app: realistic 3D-rendered skeleton plates with bone-shaped hotspots (#96)",
- "builtAt": "2026-12-11T13:00:41Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48787510599",
+ "commit": "df75435359541d5f87110273b8960b79005c4486",
+ "short": "df75435",
+ "message": "app: six views, collapsible notes, Today as hub, one progress view (#97)",
+ "builtAt": "2026-12-11T13:49:33Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48795626152",
  "changed": true,
- "guideKB": 4389,
+ "guideKB": 4442,
  "history": [
+  {
+   "commit": "df75435359541d5f87110273b8960b79005c4486",
+   "short": "df75435",
+   "message": "app: six views, collapsible notes, Today as hub, one progress view (#97)",
+   "builtAt": "2026-12-11T13:49:33Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48795626152",
+   "changed": true,
+   "guideKB": 4442
+  },
   {
    "commit": "85b0b13ab39a6e7572714dbdaab9ac956ebfe807",
    "short": "85b0b13",
