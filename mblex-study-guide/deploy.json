@@ -1,12 +1,21 @@
 {
- "commit": "e9014673e6850a4aa902575806953d4b53abf753",
- "short": "e901467",
- "message": "review: owner-checked image questions asmt-q041, eth-q048 (#89)",
- "builtAt": "2026-12-10T21:14:31Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48648786299",
+ "commit": "c400cbe3ee023bdf5b7e903e5384b23fe2caa307",
+ "short": "c400cbe",
+ "message": "research: Gait observation; Dual relationships; Palpation findings and what they suggest (#91)",
+ "builtAt": "2026-12-11T00:29:40Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48681818816",
  "changed": true,
  "guideKB": 4302,
  "history": [
+  {
+   "commit": "c400cbe3ee023bdf5b7e903e5384b23fe2caa307",
+   "short": "c400cbe",
+   "message": "research: Gait observation; Dual relationships; Palpation findings and what they suggest (#91)",
+   "builtAt": "2026-12-11T00:29:40Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48681818816",
+   "changed": true,
+   "guideKB": 4302
+  },
   {
    "commit": "e9014673e6850a4aa902575806953d4b53abf753",
    "short": "e901467",
