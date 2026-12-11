@@ -1,12 +1,21 @@
 {
- "commit": "c400cbe3ee023bdf5b7e903e5384b23fe2caa307",
- "short": "c400cbe",
- "message": "research: Gait observation; Dual relationships; Palpation findings and what they suggest (#91)",
- "builtAt": "2026-12-11T00:29:40Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48681818816",
+ "commit": "8d1a5680754a740a2bc9f02783d555fa1248428b",
+ "short": "8d1a568",
+ "message": "docs: move content sprint end to Dec 11, 2 PM ET (#90)",
+ "builtAt": "2026-12-11T10:14:06Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48761431981",
  "changed": true,
- "guideKB": 4302,
+ "guideKB": 4319,
  "history": [
+  {
+   "commit": "8d1a5680754a740a2bc9f02783d555fa1248428b",
+   "short": "8d1a568",
+   "message": "docs: move content sprint end to Dec 11, 2 PM ET (#90)",
+   "builtAt": "2026-12-11T10:14:06Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48761431981",
+   "changed": true,
+   "guideKB": 4319
+  },
   {
    "commit": "c400cbe3ee023bdf5b7e903e5384b23fe2caa307",
    "short": "c400cbe",
