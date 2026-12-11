@@ -1,12 +1,21 @@
 {
- "commit": "df75435359541d5f87110273b8960b79005c4486",
- "short": "df75435",
- "message": "app: six views, collapsible notes, Today as hub, one progress view (#97)",
- "builtAt": "2026-12-11T13:57:35Z",
- "ciRunUrl": "",
+ "commit": "1029d4d3fe611709fe7bd00014fe073bd724d214",
+ "short": "1029d4d",
+ "message": "fix: deploy skips a commit the live site already includes (#99)",
+ "builtAt": "2026-12-11T14:07:36Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48798704372",
  "changed": true,
  "guideKB": 4442,
  "history": [
+  {
+   "commit": "1029d4d3fe611709fe7bd00014fe073bd724d214",
+   "short": "1029d4d",
+   "message": "fix: deploy skips a commit the live site already includes (#99)",
+   "builtAt": "2026-12-11T14:07:36Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48798704372",
+   "changed": true,
+   "guideKB": 4442
+  },
   {
    "commit": "df75435359541d5f87110273b8960b79005c4486",
    "short": "df75435",
