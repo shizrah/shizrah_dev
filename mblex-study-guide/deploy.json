@@ -1,12 +1,21 @@
 {
- "commit": "725a1ac9c55c473b8bc38a9f3ab1480deb0170c6",
- "short": "725a1ac",
- "message": "app: reset progress button, atlas filter fixes, plan and readiness fixes (#100)",
- "builtAt": "2026-12-11T16:52:43Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48829623680",
+ "commit": "45592bf553e8b1465845544eb12d51249a1428fa",
+ "short": "45592bf",
+ "message": "docs: reserve diagrams for 3D realism upgrades (#101)",
+ "builtAt": "2026-12-11T18:43:14Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48850123127",
  "changed": true,
  "guideKB": 4451,
  "history": [
+  {
+   "commit": "45592bf553e8b1465845544eb12d51249a1428fa",
+   "short": "45592bf",
+   "message": "docs: reserve diagrams for 3D realism upgrades (#101)",
+   "builtAt": "2026-12-11T18:43:14Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48850123127",
+   "changed": true,
+   "guideKB": 4451
+  },
   {
    "commit": "725a1ac9c55c473b8bc38a9f3ab1480deb0170c6",
    "short": "725a1ac",
