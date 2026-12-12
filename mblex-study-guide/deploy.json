@@ -1,12 +1,21 @@
 {
- "commit": "4725f1bdc7dc5206111ce442148f411e98a5df9b",
- "short": "4725f1b",
- "message": "research: kin OpenStax replacement sources; ap OpenStax replacement sources (batch 1) (#106)",
- "builtAt": "2026-12-12T05:28:30Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48936223848",
+ "commit": "132ca6a0e5244eaf161ae655a9f1fed6a8f1b637",
+ "short": "132ca6a",
+ "message": "diagram: contraindication triage; heat vs cold (#110)",
+ "builtAt": "2026-12-12T07:01:59Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48944525196",
  "changed": true,
- "guideKB": 2783,
+ "guideKB": 2914,
  "history": [
+  {
+   "commit": "132ca6a0e5244eaf161ae655a9f1fed6a8f1b637",
+   "short": "132ca6a",
+   "message": "diagram: contraindication triage; heat vs cold (#110)",
+   "builtAt": "2026-12-12T07:01:59Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48944525196",
+   "changed": true,
+   "guideKB": 2914
+  },
   {
    "commit": "4725f1bdc7dc5206111ce442148f411e98a5df9b",
    "short": "4725f1b",
