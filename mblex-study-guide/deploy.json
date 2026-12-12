@@ -1,12 +1,21 @@
 {
- "commit": "132ca6a0e5244eaf161ae655a9f1fed6a8f1b637",
- "short": "132ca6a",
- "message": "diagram: contraindication triage; heat vs cold (#110)",
- "builtAt": "2026-12-12T07:01:59Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48944525196",
+ "commit": "0ecdb8a1cf016a851e01aa3aecad5f60753cef38",
+ "short": "0ecdb8a",
+ "message": "app: fix Practice view inconsistencies; add 20 missing option rationales (#111)",
+ "builtAt": "2026-12-12T07:10:55Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48945374517",
  "changed": true,
- "guideKB": 2914,
+ "guideKB": 2924,
  "history": [
+  {
+   "commit": "0ecdb8a1cf016a851e01aa3aecad5f60753cef38",
+   "short": "0ecdb8a",
+   "message": "app: fix Practice view inconsistencies; add 20 missing option rationales (#111)",
+   "builtAt": "2026-12-12T07:10:55Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48945374517",
+   "changed": true,
+   "guideKB": 2924
+  },
   {
    "commit": "132ca6a0e5244eaf161ae655a9f1fed6a8f1b637",
    "short": "132ca6a",
