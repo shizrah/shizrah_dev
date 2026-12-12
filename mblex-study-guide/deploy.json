@@ -1,12 +1,21 @@
 {
- "commit": "da1dea225b7c282db380fdf36a05ed1c3ab03ca8",
- "short": "da1dea2",
- "message": "docs: record the Sonnet switch line for writer, digest and freshness tasks (#120)",
- "builtAt": "2026-12-12T21:24:18Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49027848672",
+ "commit": "14ccde1767e3f3bc5b13ad4856e34319f8016590",
+ "short": "14ccde1",
+ "message": "agents: gate every run, thin the schedule, skip idle work (#121)",
+ "builtAt": "2026-12-12T22:51:45Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49036513207",
  "changed": true,
  "guideKB": 3145,
  "history": [
+  {
+   "commit": "14ccde1767e3f3bc5b13ad4856e34319f8016590",
+   "short": "14ccde1",
+   "message": "agents: gate every run, thin the schedule, skip idle work (#121)",
+   "builtAt": "2026-12-12T22:51:45Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49036513207",
+   "changed": true,
+   "guideKB": 3145
+  },
   {
    "commit": "da1dea225b7c282db380fdf36a05ed1c3ab03ca8",
    "short": "da1dea2",
@@ -265,15 +274,6 @@
    "message": "chore: record deploy token expiry (#87)",
    "builtAt": "2026-12-10T20:43:09Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48642861710",
-   "changed": true,
-   "guideKB": 4302
-  },
-  {
-   "commit": "e03568a513ce238a7d421b8d007751ce8e4a1870",
-   "short": "e03568a",
-   "message": "content: why-each-wrong-option rationales for all 322 questions (#86)",
-   "builtAt": "2026-12-10T20:37:21Z",
-   "ciRunUrl": "",
    "changed": true,
    "guideKB": 4302
   }
