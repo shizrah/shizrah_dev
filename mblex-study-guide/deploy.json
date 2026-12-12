@@ -1,12 +1,21 @@
 {
- "commit": "b2281df601cf8b5c8c313c426bf90a1c6a8ec182",
- "short": "b2281df",
- "message": "fix: site-health fetches live pictures; record author on migrated items (#114)",
- "builtAt": "2026-12-12T17:30:47Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49003955057",
+ "commit": "2204d7559a45807d894f366ded15a9ed42be8483",
+ "short": "2204d75",
+ "message": "agents: add auditor agent and 12-hour site audit workflow (#115)",
+ "builtAt": "2026-12-12T17:46:56Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49005597402",
  "changed": true,
  "guideKB": 3018,
  "history": [
+  {
+   "commit": "2204d7559a45807d894f366ded15a9ed42be8483",
+   "short": "2204d75",
+   "message": "agents: add auditor agent and 12-hour site audit workflow (#115)",
+   "builtAt": "2026-12-12T17:46:56Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49005597402",
+   "changed": true,
+   "guideKB": 3018
+  },
   {
    "commit": "b2281df601cf8b5c8c313c426bf90a1c6a8ec182",
    "short": "b2281df",
@@ -265,15 +274,6 @@
    "message": "app: add animated history replay to the agent dashboard (#70)",
    "builtAt": "2026-12-10T17:54:58Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48608000027",
-   "changed": true,
-   "guideKB": 4128
-  },
-  {
-   "commit": "2bfd8d77a1b791c18a0708b8399184ef5277ede1",
-   "short": "2bfd8d7",
-   "message": "ci: deploy the live site automatically after CI passes on main (#68)",
-   "builtAt": "2026-12-10T17:39:53Z",
-   "ciRunUrl": "manual deploy",
    "changed": true,
    "guideKB": 4128
   }
