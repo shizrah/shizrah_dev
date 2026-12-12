@@ -1,12 +1,21 @@
 {
- "commit": "13a115ecb839683133262472d1af2b1c86873b30",
- "short": "13a115e",
- "message": "review: path 60 items (#109)",
- "builtAt": "2026-12-12T04:26:34Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48930535240",
+ "commit": "4725f1bdc7dc5206111ce442148f411e98a5df9b",
+ "short": "4725f1b",
+ "message": "research: kin OpenStax replacement sources; ap OpenStax replacement sources (batch 1) (#106)",
+ "builtAt": "2026-12-12T05:28:30Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48936223848",
  "changed": true,
  "guideKB": 2783,
  "history": [
+  {
+   "commit": "4725f1bdc7dc5206111ce442148f411e98a5df9b",
+   "short": "4725f1b",
+   "message": "research: kin OpenStax replacement sources; ap OpenStax replacement sources (batch 1) (#106)",
+   "builtAt": "2026-12-12T05:28:30Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48936223848",
+   "changed": true,
+   "guideKB": 2783
+  },
   {
    "commit": "13a115ecb839683133262472d1af2b1c86873b30",
    "short": "13a115e",
