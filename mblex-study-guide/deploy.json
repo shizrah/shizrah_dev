@@ -1,12 +1,21 @@
 {
- "commit": "0ecdb8a1cf016a851e01aa3aecad5f60753cef38",
- "short": "0ecdb8a",
- "message": "app: fix Practice view inconsistencies; add 20 missing option rationales (#111)",
- "builtAt": "2026-12-12T07:10:55Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48945374517",
+ "commit": "dee45e6fe43559277cb72bf28e10a73b4275fdd9",
+ "short": "dee45e6",
+ "message": "app: per-area due-today flashcard counts and deck (#112)",
+ "builtAt": "2026-12-12T08:38:29Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48953106852",
  "changed": true,
- "guideKB": 2924,
+ "guideKB": 2925,
  "history": [
+  {
+   "commit": "dee45e6fe43559277cb72bf28e10a73b4275fdd9",
+   "short": "dee45e6",
+   "message": "app: per-area due-today flashcard counts and deck (#112)",
+   "builtAt": "2026-12-12T08:38:29Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48953106852",
+   "changed": true,
+   "guideKB": 2925
+  },
   {
    "commit": "0ecdb8a1cf016a851e01aa3aecad5f60753cef38",
    "short": "0ecdb8a",
