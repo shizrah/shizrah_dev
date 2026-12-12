@@ -1,12 +1,21 @@
 {
- "commit": "fb7feca73a2e82e5d12ba490bb08d126bc5bae8c",
- "short": "fb7feca",
- "message": "ci: Bump the actions group across 1 directory with 4 updates (#74)",
- "builtAt": "2026-12-12T17:27:46Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49003667501",
+ "commit": "b2281df601cf8b5c8c313c426bf90a1c6a8ec182",
+ "short": "b2281df",
+ "message": "fix: site-health fetches live pictures; record author on migrated items (#114)",
+ "builtAt": "2026-12-12T17:30:47Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49003955057",
  "changed": true,
- "guideKB": 3016,
+ "guideKB": 3018,
  "history": [
+  {
+   "commit": "b2281df601cf8b5c8c313c426bf90a1c6a8ec182",
+   "short": "b2281df",
+   "message": "fix: site-health fetches live pictures; record author on migrated items (#114)",
+   "builtAt": "2026-12-12T17:30:47Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49003955057",
+   "changed": true,
+   "guideKB": 3018
+  },
   {
    "commit": "fb7feca73a2e82e5d12ba490bb08d126bc5bae8c",
    "short": "fb7feca",
