@@ -1,12 +1,21 @@
 {
- "commit": "9f1e7e992e76e6a9fe1736d2198c3ef2e2cafbdd",
- "short": "9f1e7e9",
- "message": "content: coverage sprint, all 7 areas at target (#116)",
- "builtAt": "2026-12-12T21:12:37Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026633533",
+ "commit": "b4a64c8a37491daf7e500724ec43502a8704f38c",
+ "short": "b4a64c8",
+ "message": "agents: batch reviewer Perplexity checks, enforce the 6-run daily cap, record models (#119)",
+ "builtAt": "2026-12-12T21:14:01Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026790775",
  "changed": true,
  "guideKB": 3145,
  "history": [
+  {
+   "commit": "b4a64c8a37491daf7e500724ec43502a8704f38c",
+   "short": "b4a64c8",
+   "message": "agents: batch reviewer Perplexity checks, enforce the 6-run daily cap, record models (#119)",
+   "builtAt": "2026-12-12T21:14:01Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026790775",
+   "changed": true,
+   "guideKB": 3145
+  },
   {
    "commit": "9f1e7e992e76e6a9fe1736d2198c3ef2e2cafbdd",
    "short": "9f1e7e9",
@@ -267,15 +276,6 @@
    "ciRunUrl": "",
    "changed": true,
    "guideKB": 4183
-  },
-  {
-   "commit": "6a716ff1d3f98cd84fa50b0938147eab3f988774",
-   "short": "6a716ff",
-   "message": "app: add usage, coverage, controls and deploy-token panels to the agent dashboard (#81)",
-   "builtAt": "2026-12-10T20:01:45Z",
-   "ciRunUrl": "",
-   "changed": true,
-   "guideKB": 4144
   }
  ]
 }
