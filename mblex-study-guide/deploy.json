@@ -1,12 +1,21 @@
 {
- "commit": "2204d7559a45807d894f366ded15a9ed42be8483",
- "short": "2204d75",
- "message": "agents: add auditor agent and 12-hour site audit workflow (#115)",
- "builtAt": "2026-12-12T17:46:56Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49005597402",
+ "commit": "4a56b82feb8e12eb5b2afe3392cae63b151ea55f",
+ "short": "4a56b82",
+ "message": "app: add time travel to the agent dashboard's live board (#118)",
+ "builtAt": "2026-12-12T21:07:09Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026086989",
  "changed": true,
  "guideKB": 3018,
  "history": [
+  {
+   "commit": "4a56b82feb8e12eb5b2afe3392cae63b151ea55f",
+   "short": "4a56b82",
+   "message": "app: add time travel to the agent dashboard's live board (#118)",
+   "builtAt": "2026-12-12T21:07:09Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026086989",
+   "changed": true,
+   "guideKB": 3018
+  },
   {
    "commit": "2204d7559a45807d894f366ded15a9ed42be8483",
    "short": "2204d75",
@@ -267,15 +276,6 @@
    "ciRunUrl": "",
    "changed": true,
    "guideKB": 4142
-  },
-  {
-   "commit": "feb5077ced34a75a267b1417317a4689f18af940",
-   "short": "feb5077",
-   "message": "app: add animated history replay to the agent dashboard (#70)",
-   "builtAt": "2026-12-10T17:54:58Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48608000027",
-   "changed": true,
-   "guideKB": 4128
   }
  ]
 }
