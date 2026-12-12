@@ -1,12 +1,21 @@
 {
- "commit": "dee45e6fe43559277cb72bf28e10a73b4275fdd9",
- "short": "dee45e6",
- "message": "app: per-area due-today flashcard counts and deck (#112)",
- "builtAt": "2026-12-12T08:38:29Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48953106852",
+ "commit": "38b5c094807b6bb14a5b8b0a246c8ed8860ea1b9",
+ "short": "38b5c09",
+ "message": "atlas: deep-muscle, pelvis and ossicle plates; noPlate reasons; 5 missing rationales (#113)",
+ "builtAt": "2026-12-12T17:20:33Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49002881407",
  "changed": true,
- "guideKB": 2925,
+ "guideKB": 2998,
  "history": [
+  {
+   "commit": "38b5c094807b6bb14a5b8b0a246c8ed8860ea1b9",
+   "short": "38b5c09",
+   "message": "atlas: deep-muscle, pelvis and ossicle plates; noPlate reasons; 5 missing rationales (#113)",
+   "builtAt": "2026-12-12T17:20:33Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49002881407",
+   "changed": true,
+   "guideKB": 2998
+  },
   {
    "commit": "dee45e6fe43559277cb72bf28e10a73b4275fdd9",
    "short": "dee45e6",
