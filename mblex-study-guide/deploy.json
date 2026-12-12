@@ -1,12 +1,21 @@
 {
- "commit": "4a56b82feb8e12eb5b2afe3392cae63b151ea55f",
- "short": "4a56b82",
- "message": "app: add time travel to the agent dashboard's live board (#118)",
- "builtAt": "2026-12-12T21:07:09Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026086989",
+ "commit": "9f1e7e992e76e6a9fe1736d2198c3ef2e2cafbdd",
+ "short": "9f1e7e9",
+ "message": "content: coverage sprint, all 7 areas at target (#116)",
+ "builtAt": "2026-12-12T21:12:37Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026633533",
  "changed": true,
- "guideKB": 3018,
+ "guideKB": 3145,
  "history": [
+  {
+   "commit": "9f1e7e992e76e6a9fe1736d2198c3ef2e2cafbdd",
+   "short": "9f1e7e9",
+   "message": "content: coverage sprint, all 7 areas at target (#116)",
+   "builtAt": "2026-12-12T21:12:37Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026633533",
+   "changed": true,
+   "guideKB": 3145
+  },
   {
    "commit": "4a56b82feb8e12eb5b2afe3392cae63b151ea55f",
    "short": "4a56b82",
@@ -267,15 +276,6 @@
    "ciRunUrl": "",
    "changed": true,
    "guideKB": 4144
-  },
-  {
-   "commit": "deee7b6dfa80915a9026ebdfd24d86f7aa5e2324",
-   "short": "deee7b6",
-   "message": "app: switch on Google Drive sync (#77)",
-   "builtAt": "2026-12-10T19:33:13Z",
-   "ciRunUrl": "",
-   "changed": true,
-   "guideKB": 4142
   }
  ]
 }
