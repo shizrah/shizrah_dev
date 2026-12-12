@@ -1,12 +1,21 @@
 {
- "commit": "38b5c094807b6bb14a5b8b0a246c8ed8860ea1b9",
- "short": "38b5c09",
- "message": "atlas: deep-muscle, pelvis and ossicle plates; noPlate reasons; 5 missing rationales (#113)",
- "builtAt": "2026-12-12T17:20:33Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49002881407",
+ "commit": "fb7feca73a2e82e5d12ba490bb08d126bc5bae8c",
+ "short": "fb7feca",
+ "message": "ci: Bump the actions group across 1 directory with 4 updates (#74)",
+ "builtAt": "2026-12-12T17:27:46Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49003667501",
  "changed": true,
- "guideKB": 2998,
+ "guideKB": 3016,
  "history": [
+  {
+   "commit": "fb7feca73a2e82e5d12ba490bb08d126bc5bae8c",
+   "short": "fb7feca",
+   "message": "ci: Bump the actions group across 1 directory with 4 updates (#74)",
+   "builtAt": "2026-12-12T17:27:46Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49003667501",
+   "changed": true,
+   "guideKB": 3016
+  },
   {
    "commit": "38b5c094807b6bb14a5b8b0a246c8ed8860ea1b9",
    "short": "38b5c09",
