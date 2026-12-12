@@ -1,12 +1,21 @@
 {
- "commit": "5bc6b65830b41a9c9ca725cef3644c9fa5d0df31",
- "short": "5bc6b65",
- "message": "app: faster live site (pictures as separate files) (#105)",
- "builtAt": "2026-12-11T23:42:26Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48899769885",
+ "commit": "13a115ecb839683133262472d1af2b1c86873b30",
+ "short": "13a115e",
+ "message": "review: path 60 items (#109)",
+ "builtAt": "2026-12-12T04:26:34Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48930535240",
  "changed": true,
- "guideKB": 2780,
+ "guideKB": 2783,
  "history": [
+  {
+   "commit": "13a115ecb839683133262472d1af2b1c86873b30",
+   "short": "13a115e",
+   "message": "review: path 60 items (#109)",
+   "builtAt": "2026-12-12T04:26:34Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48930535240",
+   "changed": true,
+   "guideKB": 2783
+  },
   {
    "commit": "5bc6b65830b41a9c9ca725cef3644c9fa5d0df31",
    "short": "5bc6b65",
