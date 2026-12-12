@@ -1,12 +1,21 @@
 {
- "commit": "b4a64c8a37491daf7e500724ec43502a8704f38c",
- "short": "b4a64c8",
- "message": "agents: batch reviewer Perplexity checks, enforce the 6-run daily cap, record models (#119)",
- "builtAt": "2026-12-12T21:14:01Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026790775",
+ "commit": "da1dea225b7c282db380fdf36a05ed1c3ab03ca8",
+ "short": "da1dea2",
+ "message": "docs: record the Sonnet switch line for writer, digest and freshness tasks (#120)",
+ "builtAt": "2026-12-12T21:24:18Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49027848672",
  "changed": true,
  "guideKB": 3145,
  "history": [
+  {
+   "commit": "da1dea225b7c282db380fdf36a05ed1c3ab03ca8",
+   "short": "da1dea2",
+   "message": "docs: record the Sonnet switch line for writer, digest and freshness tasks (#120)",
+   "builtAt": "2026-12-12T21:24:18Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49027848672",
+   "changed": true,
+   "guideKB": 3145
+  },
   {
    "commit": "b4a64c8a37491daf7e500724ec43502a8704f38c",
    "short": "b4a64c8",
@@ -267,15 +276,6 @@
    "ciRunUrl": "",
    "changed": true,
    "guideKB": 4302
-  },
-  {
-   "commit": "7f0aa131cf0c7af9b2c6fec3c7fb9417f22aaefc",
-   "short": "7f0aa13",
-   "message": "app: installable offline site, flashcard read-aloud, search and stars (#83)",
-   "builtAt": "2026-12-10T20:03:04Z",
-   "ciRunUrl": "",
-   "changed": true,
-   "guideKB": 4183
   }
  ]
 }
