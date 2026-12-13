@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="46dc42f210ba5310362edc9a8b844544f98a2724">
-<meta name="mblex-built" content="2026-12-13T14:52:22Z">
+<meta name="mblex-build" content="c796257f4de33922681a2a411e9cd2d1deb36de4">
+<meta name="mblex-built" content="2026-12-13T14:53:26Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
@@ -298,8 +298,8 @@ mark{background:light-dark(#ffe58a,#6b5600);color:inherit;border-radius:3px;padd
 .appbar-up .btn{--c:#fff}.appbar-up .btn.pri{background:#fff;color:#7d1f2b;border-color:#fff}
 .appbar-st{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0 0 12px}
 
-/* views: one section at a time (assets/js/views.js). A tab bar under the search on wide screens (not sticky: it would
-   cover controls as they scroll under it, and each view is short now), a fixed bottom bar on phones */
+/* views: one section at a time (assets/js/views.js). A tab bar under the search on wide screens, pinned to the top
+   while you scroll (Dec 13: everything else that sticks or scrolls into view sits below it, see --vbar), a fixed bottom bar on phones */
 .views{position:relative;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
 .views .wrap{display:flex;gap:4px;overflow-x:auto}
 .views a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 16px;font:700 16px "Source Sans 3",sans-serif;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent}
@@ -383,6 +383,34 @@ details.topic[open]{padding-bottom:18px}
   .find-hint{display:none}
   .ph svg{max-height:120px}
 }
+
+/* Dec 13 design pass */
+:root{--vbar:0px}
+@media(min-width:701px){
+  :root{--vbar:53px}
+  .views{position:sticky;top:0}
+  html{scroll-padding-top:calc(var(--vbar) + 16px)}
+  .bm-info{top:calc(var(--vbar) + 12px);max-height:calc(100vh - var(--vbar) - 24px)}
+}
+@media(min-width:861px){.nav{top:calc(var(--vbar) + 16px)}}
+/* Study: one-line area picker on phones */
+.nav-pick{display:none}
+@media(max-width:700px){
+  .nav{display:block}
+  .nav button{display:none}
+  .nav-pick{display:grid;gap:4px}
+  .nav-pick span{font-size:14px}
+  .nav-pick select{font:600 17px "Source Sans 3",sans-serif;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);border-left:6px solid var(--c);background:var(--bg);color:var(--ink);width:100%}
+  .nav-pick select:focus-visible{outline:3px solid #2b59c3;outline-offset:2px}
+}
+/* Today on phones: the work (due cards, weak-area practice) comes before the plan and readiness */
+@media(max-width:700px){
+  #today{display:flex;flex-direction:column}
+  #today>.td-work{order:-1;margin-top:16px}
+  .td-tiles>[aria-labelledby=td-weak]{order:1}
+  .td-tiles>[aria-labelledby=td-plan]{order:2}
+  .td-tiles>[aria-labelledby=td-ready]{order:3}
+}
 </style>
 <style>
 /* Anatomy atlas (assets/js/atlas.js). Uses the main stylesheet's tokens: --ink, --mut, --line, --tile, --bg, --ok, --bad. */
@@ -391,7 +419,7 @@ details.topic[open]{padding-bottom:18px}
 .at-filt label{display:grid;gap:2px}
 .at-filt input,.at-filt select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:min(320px,100%)}
 .at-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
-.at-stage{position:sticky;top:12px}
+.at-stage{position:sticky;top:calc(var(--vbar,0px) + 12px)}
 .at-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;color:#16181d}
 .at-fig svg{display:block;width:100%;height:auto;max-height:82vh}
 .at-fig figcaption{font-size:13px;color:#5a5f6b;padding:6px 4px 0}
@@ -448,6 +476,19 @@ details.topic[open]{padding-bottom:18px}
 @media(prefers-reduced-motion:no-preference){.at-fig.rgn .rg.on path{animation:atglow 1.6s ease-in-out infinite}@keyframes atglow{50%{fill:rgba(250,204,21,.38)}}}
 html.rm .at-fig.rgn .rg.on path{animation:none}
 @media(forced-colors:active){.at-fig.rgn .rg.on path,.at-fig.rgn .rg.hov path,.at-fig.rgn .rg:focus-visible path{stroke:Highlight;stroke-width:3px}}
+
+/* labelled control rows: Show (system), View (plate), Activity (mode) */
+.at-row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center}
+.at-lab{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.at-row .tabs{margin:0}
+.at-modes{padding-top:10px;border-top:1px solid var(--line)}
+.at-modes .btn[aria-pressed=true]{background:var(--hd);border-color:var(--hd);color:#fff}
+@media(max-width:700px){
+  .at-row{grid-template-columns:minmax(0,1fr);gap:4px}
+  /* plates and activities scroll sideways in one row instead of wrapping into five */
+  .at-views .tabs,.at-modes .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .at-views .btn,.at-modes .btn{flex:none}
+}
 </style>
 </head>
 <body>
@@ -887,7 +928,9 @@ let cur = 0, tab = 'notes', deck = [], ci = 0, fl = false, qz = null, cf = 'all'
 const dgMode = {};
 // cards due today come from the SM-2 schedule in study.js (null until it has loaded)
 const isDue = id => !!window.MBLEX_STUDY?.isDue?.(id), dueN = d => d.k.filter(k => isDue(k.id)).length;
-const nav = () => { $('nav').innerHTML = D.map((d, i) => { const n = dueN(d); return `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s}${n ? ` <span class="due">${n} due</span>` : ''}</span><span class="bar"><i style="width:${d.w * 5}%"></i><em>${d.w}%</em></span></button>`; }).join(''); };
+// phones get a one-line area picker (select) in place of the wrapped area buttons; both stay in the DOM and CSS shows one
+const navPick = () => `<label class="nav-pick" style="--c:${D[cur].c}"><span class="mut">Content area</span><select id="nav-sel">${D.map((d, i) => { const n = dueN(d); return `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(d.s)} (${d.w}%)${n ? ` · ${n} due` : ''}</option>`; }).join('')}</select></label>`;
+const nav = () => { $('nav').innerHTML = navPick() + D.map((d, i) => { const n = dueN(d); return `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s}${n ? ` <span class="due">${n} due</span>` : ''}</span><span class="bar"><i style="width:${d.w * 5}%"></i><em>${d.w}%</em></span></button>`; }).join(''); };
 const startDeck = () => { const d = D[cur]; deck = sh(d.k.map((_, i) => i).filter(i => cf === 'learning' ? !S.kc[d.k[i].id] : cf === 'due' ? isDue(d.k[i].id) : true)); ci = 0; fl = false; };
 const startQuiz = misses => { const d = D[cur]; qz = newQuiz(sh(d.q.filter(q => !misses || S.miss[q.id])).map(q => mkQ(d, q)), misses); };
 const TABS = [['notes', 'Study notes'], ['diagrams', 'Diagrams'], ['cards', 'Flashcards'], ['match', 'Match'], ['quiz', 'Quiz']];
@@ -949,6 +992,7 @@ const panel = () => {
 };
 const onRender = [];
 const pick = i => { cur = i; if (!D[i].t.some(t => openT.has(t.id)) && D[i].t[0]) openT.add(D[i].t[0].id); startDeck(); startQuiz(); startMatch(); nav(); panel(); };
+$('nav').addEventListener('change', e => { if (e.target.id === 'nav-sel') { pick(+e.target.value); $('nav-sel')?.focus(); } });
 $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { pick(+b.dataset.i); if (innerWidth <= 860) $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('panel').addEventListener('toggle', e => { const t = e.target; if (!t.matches?.('details.topic')) return; if (t.open) openT.add(t.dataset.t); else openT.delete(t.dataset.t);
   const m = $('panel').querySelector('.toc .mut'), d = D[cur]; if (m) m.textContent = m.textContent.replace(/\d+ open/, `${d.t.filter(x => openT.has(x.id)).length} open`); }, true);
@@ -1237,8 +1281,10 @@ const bar = () => {
     return `<option value="${v}"${v === grp ? ' selected' : ''}${quizzing && !here && v !== grp ? ' disabled' : ''}>${esc(l)} (${n})</option>`;
   };
   const og = (label, xs) => xs.length ? `<optgroup label="${esc(label)}">${xs.map(opt).join('')}</optgroup>` : '';
-  return `<div class="at-bar"><div class="tabs" aria-label="System">${sysBtns}</div><div class="tabs" aria-label="View">${pBtns}</div>
-  <div class="tabs" aria-label="Mode">${modes.map(([m, l]) => `<button class="btn" data-mode="${m}" aria-pressed="${mode === m}">${l}</button>`).join('')}</div>
+  // three labelled rows so filters (what to show) read differently from activities (what to do)
+  const row = (id, label, cls, btns) => `<div class="at-row${cls}"><span class="at-lab" id="at-lab-${id}">${label}</span><div class="tabs" role="group" aria-labelledby="at-lab-${id}">${btns}</div></div>`;
+  return `<div class="at-bar">${row('sys', 'Show', '', sysBtns)}${row('view', 'View', ' at-views', pBtns)}
+  ${row('mode', 'Activity', ' at-modes', modes.map(([m, l]) => `<button class="btn" data-mode="${m}" aria-pressed="${mode === m}">${l}</button>`).join(''))}
   <div class="at-filt"><label><span class="mut">Search</span><input type="search" id="at-q" value="${esc(q)}" placeholder="e.g. scapula, tarsal, landmark"></label>
   <label><span class="mut">Filter</span><select id="at-g">${opt(['', `All ${sys.label.toLowerCase()}`])}${og('Collections', (sys.filters || []).map(f => [f.id, f.name]))}${og('Groups', sys.groups.map(g => [g.id, g.name]))}</select></label></div></div>`;
 };
