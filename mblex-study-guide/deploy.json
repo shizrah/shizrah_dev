@@ -1,12 +1,21 @@
 {
- "commit": "8dfe68577ac58f7541e6bc6a387b3f8a95aa0b57",
- "short": "8dfe685",
- "message": "audit: 2026-12-13 eth rationales, option-length balance, 10 spot checks (#124)",
- "builtAt": "2026-12-13T14:40:23Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49122613153",
+ "commit": "16e702aec5477b85d2328d345694da7f3a079db5",
+ "short": "16e702a",
+ "message": "review: asmt 60 items (#123)",
+ "builtAt": "2026-12-13T14:41:03Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49122619360",
  "changed": true,
- "guideKB": 3151,
+ "guideKB": 3153,
  "history": [
+  {
+   "commit": "16e702aec5477b85d2328d345694da7f3a079db5",
+   "short": "16e702a",
+   "message": "review: asmt 60 items (#123)",
+   "builtAt": "2026-12-13T14:41:03Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49122619360",
+   "changed": true,
+   "guideKB": 3153
+  },
   {
    "commit": "8dfe68577ac58f7541e6bc6a387b3f8a95aa0b57",
    "short": "8dfe685",
@@ -265,15 +274,6 @@
    "message": "research: Gait observation; Dual relationships; Palpation findings and what they suggest (#91)",
    "builtAt": "2026-12-11T00:29:40Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48681818816",
-   "changed": true,
-   "guideKB": 4302
-  },
-  {
-   "commit": "e9014673e6850a4aa902575806953d4b53abf753",
-   "short": "e901467",
-   "message": "review: owner-checked image questions asmt-q041, eth-q048 (#89)",
-   "builtAt": "2026-12-10T21:14:31Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48648786299",
    "changed": true,
    "guideKB": 4302
   }
