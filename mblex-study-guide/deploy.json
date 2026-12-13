@@ -1,12 +1,21 @@
 {
- "commit": "16e702aec5477b85d2328d345694da7f3a079db5",
- "short": "16e702a",
- "message": "review: asmt 60 items (#123)",
- "builtAt": "2026-12-13T14:41:03Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49122619360",
+ "commit": "7e2902ed5df079d508eda0bde6690d9c387286d2",
+ "short": "7e2902e",
+ "message": "review: let reviewer merge rationale edits; soften asmt-q013 key (#125)",
+ "builtAt": "2026-12-13T14:45:43Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49123166739",
  "changed": true,
  "guideKB": 3153,
  "history": [
+  {
+   "commit": "7e2902ed5df079d508eda0bde6690d9c387286d2",
+   "short": "7e2902e",
+   "message": "review: let reviewer merge rationale edits; soften asmt-q013 key (#125)",
+   "builtAt": "2026-12-13T14:45:43Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49123166739",
+   "changed": true,
+   "guideKB": 3153
+  },
   {
    "commit": "16e702aec5477b85d2328d345694da7f3a079db5",
    "short": "16e702a",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48761431981",
    "changed": true,
    "guideKB": 4319
-  },
-  {
-   "commit": "c400cbe3ee023bdf5b7e903e5384b23fe2caa307",
-   "short": "c400cbe",
-   "message": "research: Gait observation; Dual relationships; Palpation findings and what they suggest (#91)",
-   "builtAt": "2026-12-11T00:29:40Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48681818816",
-   "changed": true,
-   "guideKB": 4302
   }
  ]
 }
