@@ -1,12 +1,21 @@
 {
- "commit": "f43321f43941752b22bfcc964cd4c2e7430b1519",
- "short": "f43321f",
- "message": "app: shrink header off Today, phone bar icons, keep search in reach, fix empty readiness bars (#122)",
- "builtAt": "2026-12-13T14:36:48Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49122259273",
+ "commit": "8dfe68577ac58f7541e6bc6a387b3f8a95aa0b57",
+ "short": "8dfe685",
+ "message": "audit: 2026-12-13 eth rationales, option-length balance, 10 spot checks (#124)",
+ "builtAt": "2026-12-13T14:40:23Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49122613153",
  "changed": true,
- "guideKB": 3148,
+ "guideKB": 3151,
  "history": [
+  {
+   "commit": "8dfe68577ac58f7541e6bc6a387b3f8a95aa0b57",
+   "short": "8dfe685",
+   "message": "audit: 2026-12-13 eth rationales, option-length balance, 10 spot checks (#124)",
+   "builtAt": "2026-12-13T14:40:23Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49122613153",
+   "changed": true,
+   "guideKB": 3151
+  },
   {
    "commit": "f43321f43941752b22bfcc964cd4c2e7430b1519",
    "short": "f43321f",
@@ -265,15 +274,6 @@
    "message": "review: owner-checked image questions asmt-q041, eth-q048 (#89)",
    "builtAt": "2026-12-10T21:14:31Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48648786299",
-   "changed": true,
-   "guideKB": 4302
-  },
-  {
-   "commit": "b9d10d50e64f78aca4cd6bfd0ba75b54e31ab503",
-   "short": "b9d10d5",
-   "message": "fix: put the diagram zoom bar above the picture so it can't hide a marker (#88)",
-   "builtAt": "2026-12-10T21:00:51Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48646194192",
    "changed": true,
    "guideKB": 4302
   }
