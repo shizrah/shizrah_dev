@@ -1,12 +1,21 @@
 {
- "commit": "7e2902ed5df079d508eda0bde6690d9c387286d2",
- "short": "7e2902e",
- "message": "review: let reviewer merge rationale edits; soften asmt-q013 key (#125)",
- "builtAt": "2026-12-13T14:45:43Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49123166739",
+ "commit": "46dc42f210ba5310362edc9a8b844544f98a2724",
+ "short": "46dc42f",
+ "message": "app: big play button and speeds for dashboard time travel (#126)",
+ "builtAt": "2026-12-13T14:52:48Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49123913163",
  "changed": true,
  "guideKB": 3153,
  "history": [
+  {
+   "commit": "46dc42f210ba5310362edc9a8b844544f98a2724",
+   "short": "46dc42f",
+   "message": "app: big play button and speeds for dashboard time travel (#126)",
+   "builtAt": "2026-12-13T14:52:48Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49123913163",
+   "changed": true,
+   "guideKB": 3153
+  },
   {
    "commit": "7e2902ed5df079d508eda0bde6690d9c387286d2",
    "short": "7e2902e",
@@ -265,15 +274,6 @@
    "message": "content: asmt posture/ROM and eth transference depth (47 items) (#92)",
    "builtAt": "2026-12-11T10:14:31Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48761422787",
-   "changed": true,
-   "guideKB": 4319
-  },
-  {
-   "commit": "8d1a5680754a740a2bc9f02783d555fa1248428b",
-   "short": "8d1a568",
-   "message": "docs: move content sprint end to Dec 11, 2 PM ET (#90)",
-   "builtAt": "2026-12-11T10:14:06Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48761431981",
    "changed": true,
    "guideKB": 4319
   }
