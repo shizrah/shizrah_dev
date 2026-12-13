@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="14ccde1767e3f3bc5b13ad4856e34319f8016590">
-<meta name="mblex-built" content="2026-12-12T22:51:15Z">
+<meta name="mblex-build" content="f43321f43941752b22bfcc964cd4c2e7430b1519">
+<meta name="mblex-built" content="2026-12-13T14:36:23Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
@@ -358,6 +358,31 @@ details.topic[open]{padding-bottom:18px}
 /* laptop: the area list stays in view under the bar while a long topic scrolls */
 @media(min-width:861px){.nav{position:sticky;top:16px}}
 .pb .btn small{font-weight:400;color:inherit;opacity:.85}
+
+/* UX pass (Dec 12 2026): less chrome above each view, icons on the phone bar, visible empty bars */
+.views .vi{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.big.na{font:700 19px/1.3 "Source Sans 3",sans-serif;color:var(--mut);margin:6px 0}
+.td-bars .track{background:var(--line)}
+@media(min-width:701px){
+  /* the intro and exam-fact tiles orient a first visit; on every view but Today the header shrinks to title + exam date */
+  html[data-on]:not([data-on=today]) .top{padding-top:18px;padding-bottom:18px}
+  html[data-on]:not([data-on=today]) .top h1{font-size:clamp(24px,2.6vw,32px)}
+  html[data-on]:not([data-on=today]) .top p,html[data-on]:not([data-on=today]) .top .stats{display:none}
+  html[data-on]:not([data-on=today]) .top .wrap{grid-template-columns:auto minmax(0,1fr);align-items:center}
+  html[data-on]:not([data-on=today]) .top .cd{grid-column:auto;justify-content:flex-end}
+}
+@media(max-width:700px){
+  .views a{flex-direction:column;gap:2px;font-size:12px;min-height:58px}
+  .views .vi{display:block}
+  /* search stays at the top of every view (views.js scrolls to it), so keep it to one row */
+  .find{padding-top:12px;padding-bottom:12px}
+  .find-l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .find-bar{flex-wrap:nowrap;gap:8px}
+  .find-bar input{flex:1 1 auto;min-width:0}
+  .find-bar .btn{flex:none;padding:8px 12px}
+  .find-hint{display:none}
+  .ph svg{max-height:120px}
+}
 </style>
 <style>
 /* Anatomy atlas (assets/js/atlas.js). Uses the main stylesheet's tokens: --ink, --mut, --line, --tile, --bg, --ok, --bad. */
@@ -443,12 +468,12 @@ html.rm .at-fig.rgn .rg.on path{animation:none}
 <section class="band find" aria-label="Search the guide"><div class="wrap" id="find"></div></section>
 
 <nav class="views" id="views" aria-label="Sections"><div class="wrap">
-  <a href="#/today" data-v="today">Today</a>
-  <a href="#/study" data-v="study">Study</a>
-  <a href="#/practice" data-v="practice">Practice</a>
-  <a href="#/atlas" data-v="atlas">Atlas</a>
-  <a href="#/progress" data-v="progress">Progress</a>
-  <a href="#/plan" data-v="plan">Plan</a>
+  <a href="#/today" data-v="today"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</a>
+  <a href="#/study" data-v="study"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>Study</a>
+  <a href="#/practice" data-v="practice"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/></svg>Practice</a>
+  <a href="#/atlas" data-v="atlas"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2.5"/><path d="M5 9h14M12 9v6M12 15l-3 7M12 15l3 7"/></svg>Atlas</a>
+  <a href="#/progress" data-v="progress"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
+  <a href="#/plan" data-v="plan"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan</a>
 </div></nav>
 
 <main id="main">
@@ -1586,7 +1611,7 @@ const notYet = r => r.N < 30 ? `Answer ${30 - r.N} more questions (or take a moc
   : `Your answers so far cover ${r.areas} of 7 areas. Answer at least ${MIN_PER} questions in ${MIN_AREAS - r.areas} more ${MIN_AREAS - r.areas === 1 ? 'area' : 'areas'} (or take a mock exam) for an estimate.`;
 const readyFull = r => {
   const est = r.ok ? `<p class="big">${r.est}%<small> likely range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track: even the low end of the range clears the 75% target.' : r.est >= TARGET ? 'Close: your estimate clears the 75% target, but the range still dips under it.' : `Not there yet: aim for ${TARGET}% across the weighted areas.`}</p>`
-    : `<p class="big">–</p><p class="mut">${notYet(r)}</p>`;
+    : `<p class="big na">No estimate yet</p><p class="mut">${notYet(r)}</p>`;
   return `<h3>Readiness estimate</h3>${est}
     <ul class="td-bars">${r.as.map(a => `<li style="--c:${a.d.c}"><span>${a.d.s}</span><span class="track"><i style="width:${a.raw === null ? 0 : Math.round(a.raw * 100)}%"></i><b style="left:${TARGET}%"></b></span><em>${a.raw === null ? 'not yet' : `${Math.round(a.raw * 100)}% of ${a.m}`}</em></li>`).join('')}</ul>
     <p class="mut">Weighted by the official outline (A&amp;P 11% up to Assessment 17%), using your last answer to each question. FSMTB doesn't publish a passing percentage, and these are original practice items, so treat 75% as a safety margin, not a guarantee.</p>
@@ -1595,7 +1620,7 @@ const readyFull = r => {
 const tiles = () => {
   const r = readiness(), it = todayItem(), weak = weakest().slice(0, 3);
   const short = r.ok ? `<p class="big">${r.est}%<small> range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track for the 75% target.' : r.est >= TARGET ? 'Close to the 75% target.' : `Aim for ${TARGET}% across the weighted areas.`}</p>`
-    : `<p class="big">–</p><p class="mut">${notYet(r)}</p>`;
+    : `<p class="big na">No estimate yet</p><p class="mut">${notYet(r)}</p>`;
   return `<div class="td-tiles">
   <section class="td" aria-labelledby="td-plan"><h3 id="td-plan">Today's plan</h3>${it ? `<p class="q">${it.title}</p><ul class="td-tasks">${it.tasks.map(s => `<li><span>${s}</span>${it.exam ? '' : act(it, s)}</li>`).join('')}</ul>${it.exam ? '' : `<label class="chk"><input type="checkbox" data-p="done" value="${it.date}"${P.done[it.date] ? ' checked' : ''}> Mark today done</label>`}` : `<p class="mut">${gen().length && T0() < examDate() ? 'Rest day. Clear any due flashcards if you feel like it.' : 'Set your exam date at the top of the page to build a plan.'}</p>`}<p><a href="#/plan" class="lnk">See the whole plan</a></p></section>
   <section class="td" aria-labelledby="td-ready"><h3 id="td-ready">Readiness</h3>${short}<p><a href="#/progress" class="lnk">Progress by area</a></p></section>
@@ -2402,10 +2427,11 @@ let cur = null;
 const calm = () => (window.MBLEX_APP?.calm ? window.MBLEX_APP.calm() : matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 // laptop: if the reader has scrolled past the bar, bring the new view's top back up to it.
-// phone (bar fixed at the bottom): always open the new view at its top, past the header and search.
-const main = document.getElementById('main');
+// phone (bar fixed at the bottom): open the new view at its top, past the header but with the
+// (compact) search bar still showing above it, so search stays one tap away on every view.
+const main = document.getElementById('main'), find = document.querySelector('.band.find') || main;
 const toTop = () => { const fixed = getComputedStyle(bar).position === 'fixed';
-  const y = fixed ? main.getBoundingClientRect().top + scrollY : bar.getBoundingClientRect().top + scrollY;
+  const y = fixed ? find.getBoundingClientRect().top + scrollY : bar.getBoundingClientRect().top + scrollY;
   if (fixed || scrollY > y) scrollTo({ top: y, behavior: 'auto' }); };
 
 const atlasProg = () => { const el = document.getElementById('atlas-prog'), A = window.MBLEX_ATLAS;
@@ -2416,7 +2442,7 @@ const show = (v, opts = {}) => {
   if (v !== cur) {
     VIEWS.forEach(n => { if (sec[n]) sec[n].hidden = n !== v; });
     bar.querySelectorAll('a[data-v]').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    cur = v;
+    cur = v; document.documentElement.dataset.on = v;
     if (opts.scroll !== false) toTop();
   }
   if (v === 'progress') atlasProg();

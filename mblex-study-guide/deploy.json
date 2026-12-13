@@ -1,12 +1,21 @@
 {
- "commit": "14ccde1767e3f3bc5b13ad4856e34319f8016590",
- "short": "14ccde1",
- "message": "agents: gate every run, thin the schedule, skip idle work (#121)",
- "builtAt": "2026-12-12T22:51:45Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49036513207",
+ "commit": "f43321f43941752b22bfcc964cd4c2e7430b1519",
+ "short": "f43321f",
+ "message": "app: shrink header off Today, phone bar icons, keep search in reach, fix empty readiness bars (#122)",
+ "builtAt": "2026-12-13T14:36:48Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49122259273",
  "changed": true,
- "guideKB": 3145,
+ "guideKB": 3148,
  "history": [
+  {
+   "commit": "f43321f43941752b22bfcc964cd4c2e7430b1519",
+   "short": "f43321f",
+   "message": "app: shrink header off Today, phone bar icons, keep search in reach, fix empty readiness bars (#122)",
+   "builtAt": "2026-12-13T14:36:48Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49122259273",
+   "changed": true,
+   "guideKB": 3148
+  },
   {
    "commit": "14ccde1767e3f3bc5b13ad4856e34319f8016590",
    "short": "14ccde1",
@@ -265,15 +274,6 @@
    "message": "fix: put the diagram zoom bar above the picture so it can't hide a marker (#88)",
    "builtAt": "2026-12-10T21:00:51Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48646194192",
-   "changed": true,
-   "guideKB": 4302
-  },
-  {
-   "commit": "6a8f3fc0fc21fa0df85e0657d4079f47ef855d0f",
-   "short": "6a8f3fc",
-   "message": "chore: record deploy token expiry (#87)",
-   "builtAt": "2026-12-10T20:43:09Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48642861710",
    "changed": true,
    "guideKB": 4302
   }
