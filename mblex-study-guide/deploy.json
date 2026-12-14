@@ -1,12 +1,21 @@
 {
- "commit": "435234ef0e40de3230a243221c21530d55215f90",
- "short": "435234e",
- "message": "app: stop phone layout jump, load Atlas and Plan when opened, back up progress (#141)",
- "builtAt": "2026-12-14T17:51:39Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49352438246",
+ "commit": "7be4aa028447404c14263c87454d4757cc4b99a4",
+ "short": "7be4aa0",
+ "message": "app: hide diagram Find it mode behind a FIND_IT switch (#142)",
+ "builtAt": "2026-12-14T18:16:54Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49355685430",
  "changed": true,
- "guideKB": 1042,
+ "guideKB": 1043,
  "history": [
+  {
+   "commit": "7be4aa028447404c14263c87454d4757cc4b99a4",
+   "short": "7be4aa0",
+   "message": "app: hide diagram Find it mode behind a FIND_IT switch (#142)",
+   "builtAt": "2026-12-14T18:16:54Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49355685430",
+   "changed": true,
+   "guideKB": 1043
+  },
   {
    "commit": "435234ef0e40de3230a243221c21530d55215f90",
    "short": "435234e",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48899769885",
    "changed": true,
    "guideKB": 2780
-  },
-  {
-   "commit": "cc4084570fe486d18a372f3f55cc7b09c9eb030a",
-   "short": "cc40845",
-   "message": "docs: end sprint, shift agents to review and polish (#104)",
-   "builtAt": "2026-12-11T19:05:59Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48854132704",
-   "changed": true,
-   "guideKB": 5054
   }
  ]
 }

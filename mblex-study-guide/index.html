@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="435234ef0e40de3230a243221c21530d55215f90">
-<meta name="mblex-built" content="2026-12-14T17:51:06Z">
+<meta name="mblex-build" content="7be4aa028447404c14263c87454d4757cc4b99a4">
+<meta name="mblex-built" content="2026-12-14T18:16:22Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
@@ -940,6 +940,10 @@ const markHL = root => root.querySelectorAll('figure.hlm[data-hl]').forEach(f =>
 const reveal = (f, all) => { const ls = f.querySelectorAll('.lbl'); if (all !== undefined) ls.forEach(l => l.classList.toggle('show', all)); const n = f.querySelectorAll('.lbl.show').length; const r = f.querySelector('.rv'); if (r) r.textContent = `${n} of ${ls.length} labels shown`; };
 
 // find it ('tap' mode): "Tap the axilla" on the diagram itself, with every label hidden.
+// Find it is switched off for now (Dec 14, 2026): the code, the diagrams' `reg` hit outlines and saved bests (S.tap) all stay.
+// To bring it back on every diagram set FIND_IT = true; for only some, list their ids in FIND_IT_ON, e.g. ['asmt-soap'].
+const FIND_IT = false, FIND_IT_ON = [];
+const findItOn = id => FIND_IT || FIND_IT_ON.includes(id);
 // Hit areas follow the structure: an optional outline in the SVG (<path class="reg" data-for="Label">)
 // wins; otherwise the tap goes to the nearest label anchor (the structure end of its leader line, or
 // its dot) within reach. Keyboard: Tab to each spot, Enter to choose. Best score per diagram is saved.
@@ -1189,8 +1193,8 @@ const body = () => {
   }
   if (tab === 'diagrams') {
     if (!d.g.length) return '<p class="mut">Diagrams for this area are coming in a later batch.</p>';
-    const modes = g => (g.steps ? [['anim', 'Watch']] : []).concat([['quiz', 'Tap to reveal'], ['drag', 'Drag labels']], (g.svg ? (g.svg.match(/class="lbl"/g) || []).length : g.nl) > 1 ? [['tap', 'Find it']] : []);
-    return `<p class="mut">Animated diagrams play step by step. For label practice, pick <em>Tap to reveal</em> (name each marker, then tap to check), <em>Drag labels</em> (drop each name on its marker) or <em>Find it</em> (tap the named structure on the bare diagram).</p>${d.g.map(g => { const m = dgMode[g.id] || (g.steps ? 'anim' : 'quiz');
+    const modes = g => (g.steps ? [['anim', 'Watch']] : []).concat([['quiz', 'Tap to reveal'], ['drag', 'Drag labels']], findItOn(g.id) && (g.svg ? (g.svg.match(/class="lbl"/g) || []).length : g.nl) > 1 ? [['tap', 'Find it']] : []);
+    return `<p class="mut">Animated diagrams play step by step. For label practice, pick <em>Tap to reveal</em> (name each marker, then tap to check)${d.g.some(g => findItOn(g.id)) ? ',' : ' or'} <em>Drag labels</em> (drop each name on its marker)${d.g.some(g => findItOn(g.id)) ? ' or <em>Find it</em> (tap the named structure on the bare diagram)' : ''}.</p>${d.g.map(g => { const m = (dgMode[g.id] === 'tap' && !findItOn(g.id) ? 0 : dgMode[g.id]) || (g.steps ? 'anim' : 'quiz');
       return `<div class="row dgm">${modes(g).map(([k, l]) => `<button class="btn" data-a="dgm" data-g="${g.id}" data-m="${k}" aria-pressed="${m === k}">${l}</button>`).join('')}</div>${fig(g.id, m)}${m === 'quiz' ? `<div class="row"><button class="btn" data-a="showall" data-g="${g.id}">Show all labels</button><button class="btn" data-a="hideall" data-g="${g.id}">Hide all labels</button></div>` : ''}`; }).join('<hr>')}`;
   }
   if (tab === 'match') return matchHTML(d);
