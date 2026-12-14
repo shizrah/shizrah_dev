@@ -1,12 +1,21 @@
 {
- "commit": "4a5527b8323141f66ca23251eb4642eeb450dca0",
- "short": "4a5527b",
- "message": "app: add About this guide disclaimer and footer note (#144)",
- "builtAt": "2026-12-14T20:44:20Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49387875490",
+ "commit": "ead104ec8c53754d41213a3713013a6419d728c9",
+ "short": "ead104e",
+ "message": "app: add a Sources list built from sources.json, linked from About and the footer (#145)",
+ "builtAt": "2026-12-14T21:12:03Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49392389342",
  "changed": true,
- "guideKB": 1047,
+ "guideKB": 1051,
  "history": [
+  {
+   "commit": "ead104ec8c53754d41213a3713013a6419d728c9",
+   "short": "ead104e",
+   "message": "app: add a Sources list built from sources.json, linked from About and the footer (#145)",
+   "builtAt": "2026-12-14T21:12:03Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49392389342",
+   "changed": true,
+   "guideKB": 1051
+  },
   {
    "commit": "4a5527b8323141f66ca23251eb4642eeb450dca0",
    "short": "4a5527b",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48944525196",
    "changed": true,
    "guideKB": 2914
-  },
-  {
-   "commit": "4725f1bdc7dc5206111ce442148f411e98a5df9b",
-   "short": "4725f1b",
-   "message": "research: kin OpenStax replacement sources; ap OpenStax replacement sources (batch 1) (#106)",
-   "builtAt": "2026-12-12T05:28:30Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48936223848",
-   "changed": true,
-   "guideKB": 2783
   }
  ]
 }
