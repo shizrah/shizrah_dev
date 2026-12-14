@@ -1,12 +1,21 @@
 {
- "commit": "7be4aa028447404c14263c87454d4757cc4b99a4",
- "short": "7be4aa0",
- "message": "app: hide diagram Find it mode behind a FIND_IT switch (#142)",
- "builtAt": "2026-12-14T18:16:54Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49355685430",
+ "commit": "d45129885afaf3bb20adb0b959ab67dc8790093d",
+ "short": "d451298",
+ "message": "app: clearer diagram label practice and bigger tap targets (#143)",
+ "builtAt": "2026-12-14T18:55:03Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49365479351",
  "changed": true,
- "guideKB": 1043,
+ "guideKB": 1044,
  "history": [
+  {
+   "commit": "d45129885afaf3bb20adb0b959ab67dc8790093d",
+   "short": "d451298",
+   "message": "app: clearer diagram label practice and bigger tap targets (#143)",
+   "builtAt": "2026-12-14T18:55:03Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49365479351",
+   "changed": true,
+   "guideKB": 1044
+  },
   {
    "commit": "7be4aa028447404c14263c87454d4757cc4b99a4",
    "short": "7be4aa0",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48930535240",
    "changed": true,
    "guideKB": 2783
-  },
-  {
-   "commit": "5bc6b65830b41a9c9ca725cef3644c9fa5d0df31",
-   "short": "5bc6b65",
-   "message": "app: faster live site (pictures as separate files) (#105)",
-   "builtAt": "2026-12-11T23:42:26Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48899769885",
-   "changed": true,
-   "guideKB": 2780
   }
  ]
 }
