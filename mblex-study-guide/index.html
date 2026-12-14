@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="572acc9cba671dbd3f2cedb1ce5675b7e1eb6d98">
-<meta name="mblex-built" content="2026-12-14T15:42:21Z">
+<meta name="mblex-build" content="5123e4e24cc43edc0915e5da38d87ec3957b63bf">
+<meta name="mblex-built" content="2026-12-14T16:17:02Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
@@ -241,7 +241,7 @@ figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
 .td-bars em{font-style:normal;color:var(--mut);white-space:nowrap}
 .chk{display:inline-flex;gap:6px;align-items:center;font-size:15px;min-height:32px;cursor:pointer}
 .chk input{width:18px;height:18px;accent-color:var(--hd)}
-.td select,.dp-set select,.dp-set input[type=time]{font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.td select,.dp-set select,.dp-set input[type=time],.dp-set input[type=date]{font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .td .btn small{font-weight:400;color:inherit;opacity:.85}
 .opt .on{display:block;margin-top:6px;font-size:15px;color:var(--ink)}
 .opt .on b{font-weight:700}
@@ -250,6 +250,11 @@ figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
 .dp-h{margin-bottom:6px}
 .dp-set{border:1px solid var(--line);border-radius:14px;padding:12px 16px 4px;margin:14px 0}
 .dp-set legend{font-weight:700;padding:0 6px}
+.dp-dates{background:var(--tile)}
+.dp-dates label{display:inline-flex;flex-direction:column;gap:4px}
+.dp-dates .row{align-items:flex-end}
+.dp-dates input[type=date]{min-height:40px;min-width:10.5em}
+.pd-err{color:var(--bad)}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .dp-wk{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 14px}
 .dp-wk summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
@@ -603,7 +608,8 @@ html.rm .at-fig.rgn .rg.on path{animation:none}
 
 <section class="band view" id="plan-band" data-view="plan" hidden><div class="wrap">
   <h2>Study plan to your exam</h2>
-  <p class="mut">About 6 to 8 hours a week. The phases and the day-by-day calendar below both fit the exam date you set at the top, and the current phase is highlighted.</p>
+  <p class="mut">About 6 to 8 hours a week. Pick the day you start and your exam date; the phases and the day-by-day calendar below are built to fit between them, and the current phase is highlighted.</p>
+  <div id="plan-dates"></div>
   <ol class="plan" id="plan"></ol>
   <div id="dayplan"></div>
 </div></section>
@@ -1147,23 +1153,33 @@ $('test').addEventListener('click', e => { const b = e.target.closest('button');
 });
 
 // plan
-// phases are written for the default exam date; stretch or squeeze them to fit the date the person set
+// phases are written for the default exam date; stretch or squeeze them to run from the plan start
+// (set on the Plan view, study.js) to the exam date the person set
+let planStart = null;
 const phases = () => {
-  const P = DATA.plan.phases, S0 = pd(P[0].start), E0 = pd(defaultExam), E = pd(S.exam || defaultExam);
-  const span0 = (E0 - S0) / 864e5, span = (E - S0) / 864e5;
-  if (span < 28) return P.map(p => ({ ...p, s: pd(p.start), e: pd(p.end) })); // too close to rescale: show the plan as written
-  const at = d => { const f = Math.min(1, (d - S0) / 864e5 / span0); return new Date(S0.getFullYear(), S0.getMonth(), S0.getDate() + Math.round(f * span)); };
-  return P.map((p, i) => { const s = at(pd(p.start)), last = i === P.length - 1, e = last ? E : new Date(at(new Date(pd(p.end).getTime() + 864e5)) - 864e5);
-    return { ...p, s, e, label: `${s.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} to ${last ? 'exam' : e.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}` }; });
+  const P = DATA.plan.phases, S0 = pd(P[0].start), E0 = pd(defaultExam), E = pd(S.exam || defaultExam), U = planStart ? pd(planStart) : S0;
+  const span0 = (E0 - S0) / 864e5, span = Math.round((E - U) / 864e5), dm = d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  if (span < 1) return [];
+  const last = P[P.length - 1];
+  if (span < 14) return [{ ...last, s: U, e: E, label: `${dm(U)} to exam` }]; // too short for phases: straight to timed review
+  const at = d => { const f = Math.min(1, (d - S0) / 864e5 / span0); return new Date(U.getFullYear(), U.getMonth(), U.getDate() + Math.round(f * span)); };
+  return P.map((p, i) => { const s = at(pd(p.start)), end = i === P.length - 1, e = end ? E : new Date(at(new Date(pd(p.end).getTime() + 864e5)) - 864e5);
+    return { ...p, s, e, label: `${dm(s)} to ${end ? 'exam' : dm(e)}` }; }).filter(p => p.s <= p.e);
 };
-const plan = () => { const t = today(); $('plan').innerHTML = phases().map(p => { const now = t >= p.s && t <= p.e; return `<li class="${now ? 'now' : ''}"><span class="d">${esc(p.label)}</span><div><strong>${esc(p.focus)}</strong><p>${esc(p.tasks)}</p></div></li>`; }).join(''); };
+const plan = () => { const t = today(), ph = phases(); $('plan').innerHTML = ph.length ? ph.map(p => { const now = t >= p.s && t <= p.e; return `<li class="${now ? 'now' : ''}"><span class="d">${esc(p.label)}</span><div><strong>${esc(p.focus)}</strong><p>${esc(p.tasks)}</p></div></li>`; }).join('') : ''; };
 
 pick(0); prog(); tview(); plan();
 
 // small API for the add-on scripts: search.js (open a result, quiz starred questions) and speech.js (read flashcards aloud)
 // also: Today, spaced repetition, smart practice and the day-by-day plan (study.js)
 window.MBLEX_APP = {
-  D, S, save, badge, flag, star, prog, esc, sh, mkQ, optsHTML, record, fig, markHL, today, pd, stats, saveStats, defaultExam, refresh: () => { prog(); nav(); if (tab === 'cards') panel(); },
+  D, S, save, badge, flag, star, prog, esc, sh, mkQ, optsHTML, record, fig, markHL, today, pd, stats, saveStats, defaultExam, phases,
+  setPlanStart: v => { planStart = v; plan(); },
+  // rebuilt from numbers so only a real yyyy-mm-dd date reaches S (and nothing from the input is stored as typed)
+  setExam: v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''), d = m && new Date(+m[1], +m[2] - 1, +m[3]);
+    const val = d && !isNaN(d) ? `${String(d.getFullYear()).padStart(4, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : '';
+    ex.value = val; S.exam = val || undefined; save(); cd(); plan(); },
+  refresh: () => { prog(); nav(); if (tab === 'cards') panel(); },
   onRender: f => { onRender.push(f); f(); },
   calm,
   go: ({ area, tab: t, card, topic }) => {
@@ -1507,8 +1523,9 @@ go();
  *   With nothing rated, it draws from every area. Today keeps a one-line shortcut.
  * - The readiness estimate weights your accuracy per area by the official outline weights.
  *   Answer history comes from app.js ('mblex-stats-v1').
- * - The day-by-day plan runs from the day you started it to your exam date and exports to
- *   a calendar file (.ics). Settings and ticked days are in 'mblex-plan-v1'.
+ * - The day-by-day plan runs from the start date you pick on the Plan view (today on first
+ *   visit) to your exam date and exports to a calendar file (.ics). The phase list (app.js
+ *   phases()) is scaled to the same two dates. Settings and ticked days are in 'mblex-plan-v1'.
  * All four keys are included in the optional Google Drive sync (assets/js/sync.js).
  */
 (() => {
@@ -1516,6 +1533,7 @@ const start = () => {
 const A = window.MBLEX_APP, box = document.getElementById('today'), dayBox = document.getElementById('dayplan');
 if (!A || !box) return;
 const { D, S, esc } = A;
+const datesBox = document.getElementById('plan-dates');
 const RK = 'mblex-srs-v1', PK = 'mblex-plan-v1', WK = 'mblex-weak-v1';
 const weakBox = document.getElementById('weak');
 const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
@@ -1648,8 +1666,8 @@ const spHTML = () => {
 // ---------- day-by-day plan ----------
 let P = read(PK); P.days = Array.isArray(P.days) && P.days.length === 7 ? P.days : [0, 1, 1, 1, 1, 1, 1]; // Sun..Sat, Sunday off by default
 P.at = P.at || '19:00'; P.min = P.min || 60; P.done = P.done || {}; if (P.rem === undefined) P.rem = 1;
-if (!P.start) P.start = T0();
-const saveP = () => write(PK, P);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(P.start || '')) P.start = T0();
+const saveP = () => { write(PK, P); A.setPlanStart?.(P.start); };
 saveP();
 const ORDER = ['ap', 'kin', 'path', 'ben', 'asmt', 'eth', 'prac']; // same order as the phase plan: sciences first, the 48% block last
 const examDate = () => S.exam || A.defaultExam;
@@ -1709,6 +1727,38 @@ const ics = () => {
 };
 
 const DAYN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+// start and exam dates at the top of the Plan view; the start must come before the exam, and no
+// more than two years before it (the plan is built one day at a time)
+const MAXBACK = 730;
+let dErr = '';
+const startOk = (st, ex) => !!st && st < ex && st >= ymd(add(A.pd(ex), -MAXBACK));
+const renderDates = () => {
+  if (!datesBox) return;
+  const ex = examDate(), set = !!S.exam, bad = P.start >= ex, n = gen().filter(x => !x.exam).length;
+  const keep = document.activeElement?.closest?.('#plan-dates') ? document.activeElement.dataset.pd : null;
+  datesBox.innerHTML = `<fieldset class="dp-set dp-dates"><legend>Your plan dates</legend>
+    <div class="row"><label class="mut">Start date <input type="date" data-pd="start" value="${esc(P.start)}" max="${esc(ymd(add(A.pd(ex), -1)))}" min="${esc(ymd(add(A.pd(ex), -MAXBACK)))}" aria-describedby="pd-msg"></label>
+    <label class="mut">Exam date <input type="date" data-pd="exam" value="${esc(S.exam || '')}" aria-describedby="pd-msg"></label>
+    <button class="btn" data-pd="today"${P.start === T0() ? ' disabled' : ''}>Start today</button></div>
+    <p class="mut" id="pd-msg" role="status">${dErr ? `<strong class="pd-err">${esc(dErr)}</strong> ` : ''}${bad ? `<strong class="pd-err">Your start date is on or after your exam date, so there is nothing to plan. Pick an earlier start or a later exam.</strong>`
+      : `${pl(n, 'study day')} from ${fmt(P.start, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })} to ${set ? 'your exam on' : 'a placeholder exam date of'} ${fmt(ex, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}.${set ? '' : ' Set your real exam date once you book it.'} Changing either date rebuilds the plan. Days you ticked as done stay ticked.`}</p>
+  </fieldset>`;
+  if (keep) datesBox.querySelector(`[data-pd="${keep}"]`)?.focus({ preventScroll: true });
+};
+const setStart = v => {
+  { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); v = m ? ymd(new Date(+m[1], +m[2] - 1, +m[3])) : ''; } // keep only a real date
+  if (!startOk(v, examDate())) {
+    dErr = !v ? 'Pick a start date.' : v >= examDate() ? `The start date has to be before your exam date (${fmt(examDate(), { month: 'short', day: 'numeric', year: 'numeric' })}).` : 'The start date can be at most two years before your exam.';
+    renderDates(); return;
+  }
+  dErr = ''; P.start = v; saveP(); renderAll();
+};
+const setExamD = v => {
+  { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); v = m ? ymd(new Date(+m[1], +m[2] - 1, +m[3])) : ''; }
+  if (v && v <= P.start) { dErr = `The exam date has to be after your start date (${fmt(P.start, { month: 'short', day: 'numeric', year: 'numeric' })}).`; renderDates(); return; }
+  dErr = ''; A.setExam(v); if (!startOk(P.start, examDate())) { P.start = T0() < examDate() ? T0() : P.start; saveP(); } renderAll();
+};
+const renderAll = () => { renderDates(); renderPlan(); render(); };
 const renderPlan = () => {
   if (!dayBox) return;
   const items = gen(), t = T0(), upcoming = items.filter(x => x.date >= t), past = items.filter(x => x.date < t && !x.exam);
@@ -1721,7 +1771,7 @@ const renderPlan = () => {
   <fieldset class="dp-set"><legend>Plan settings</legend>
     <div class="row"><span class="mut">Study on</span>${[1, 2, 3, 4, 5, 6, 0].map(i => `<label class="chk"><input type="checkbox" data-p="day" value="${i}"${P.days[i] ? ' checked' : ''}> ${DAYN[i]}</label>`).join('')}</div>
     <div class="row"><label class="mut">Reminder time <input type="time" data-p="at" value="${esc(P.at)}"></label><label class="mut">Session length <select data-p="min">${[30, 45, 60, 90, 120].map(n => `<option value="${n}"${n === P.min ? ' selected' : ''}>${n} min</option>`).join('')}</select></label><label class="chk"><input type="checkbox" data-p="rem"${P.rem ? ' checked' : ''}> Alert 10 min before</label></div>
-    <div class="row"><a class="btn pri" href="${blob}" download="mblex-study-plan.ics">Download calendar (.ics)</a><button class="btn" data-p="restart">Restart plan from today</button></div>
+    <div class="row"><a class="btn pri" href="${blob}" download="mblex-study-plan.ics">Download calendar (.ics)</a></div>
     <p class="mut">The file adds one event per study day at your reminder time, plus your exam day. Google Calendar: on a computer, open Settings, then Import &amp; export, and import the file into a calendar of its own (it may use that calendar's default notifications instead of the alert in the file). Apple Calendar and Outlook open the file directly. Re-download after changing the plan; events keep the same ids, so importing again updates them in most apps.</p>
   </fieldset>
   ${weeks.map((w, i) => `<details class="dp-wk"${i === 0 ? ' open' : ''}><summary>Week of ${fmt(w.mon, { month: 'short', day: 'numeric' })} · ${w.items.map(x => x.exam ? 'Exam' : x.title).filter((v, j, a) => a.indexOf(v) === j).join(', ')}</summary><ol class="dp">${w.items.map(x => `<li class="${x.date === t ? 'now' : ''}${x.exam ? ' ex' : ''}"><span class="d">${fmt(x.date)}</span><div><strong>${x.title}</strong><ul>${x.tasks.map(s => `<li>${s}</li>`).join('')}</ul></div>${x.exam ? '' : `<label class="chk"><input type="checkbox" data-p="done" value="${x.date}"${P.done[x.date] ? ' checked' : ''}> Done</label>`}</li>`).join('')}</ol></details>`).join('')}`;
@@ -1834,14 +1884,15 @@ const onPlan = e => { const el = e.target, p = el.dataset.p; if (!p) return;
   if (p === 'at' && el.value) P.at = el.value;
   if (p === 'min') P.min = +el.value;
   if (p === 'rem') P.rem = el.checked ? 1 : 0;
-  saveP(); renderPlan(); render(); };
+  saveP(); renderDates(); renderPlan(); render(); };
 document.addEventListener('change', e => { if (e.target.closest?.('#dayplan, #today') && e.target.dataset.p) onPlan(e); });
-dayBox?.addEventListener('click', e => { if (e.target.dataset?.p === 'restart') { P.start = T0(); saveP(); renderPlan(); render(); } });
-document.getElementById('exam')?.addEventListener('change', () => { renderPlan(); render(); });
+datesBox?.addEventListener('change', e => { const k = e.target.dataset?.pd; if (k === 'start') setStart(e.target.value); else if (k === 'exam') setExamD(e.target.value); });
+datesBox?.addEventListener('click', e => { if (e.target.dataset?.pd === 'today') { setStart(T0()); datesBox.querySelector('[data-pd=start]')?.focus({ preventScroll: true }); } });
+document.getElementById('exam')?.addEventListener('change', () => { dErr = ''; renderAll(); });
 ['mblex:answer', 'mblex:progress'].forEach(ev => document.addEventListener(ev, () => { render(); if (!SP) renderWeak(); }));
 
-render(); renderPlan(); renderWeak();
-window.MBLEX_STUDY = { sm2, gen, ics, readiness, weakest, focus, weak: goWeak,
+render(); renderDates(); renderPlan(); renderWeak();
+window.MBLEX_STUDY = { sm2, gen, ics, setStart, planStart: () => P.start, readiness, weakest, focus, weak: goWeak,
   rateCard: (id, q) => { rateId(id, q); A.prog(); if (!FS) render(); else renderReady(); },
   preview: (id, q) => ivl(sm2(R.c[id], q).i),
   isDue: id => !!R.c[id] && R.c[id].d <= T0() };

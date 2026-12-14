@@ -1,12 +1,21 @@
 {
- "commit": "572acc9cba671dbd3f2cedb1ce5675b7e1eb6d98",
- "short": "572acc9",
- "message": "app: weak-area practice on Practice with per-area confidence ratings (#134)",
- "builtAt": "2026-12-14T15:42:59Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49324562011",
+ "commit": "5123e4e24cc43edc0915e5da38d87ec3957b63bf",
+ "short": "5123e4e",
+ "message": "app: let users pick the plan start date (#135)",
+ "builtAt": "2026-12-14T16:17:38Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49332149658",
  "changed": true,
- "guideKB": 3170,
+ "guideKB": 3175,
  "history": [
+  {
+   "commit": "5123e4e24cc43edc0915e5da38d87ec3957b63bf",
+   "short": "5123e4e",
+   "message": "app: let users pick the plan start date (#135)",
+   "builtAt": "2026-12-14T16:17:38Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49332149658",
+   "changed": true,
+   "guideKB": 3175
+  },
   {
    "commit": "572acc9cba671dbd3f2cedb1ce5675b7e1eb6d98",
    "short": "572acc9",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48795618938",
    "changed": true,
    "guideKB": 4427
-  },
-  {
-   "commit": "85b0b13ab39a6e7572714dbdaab9ac956ebfe807",
-   "short": "85b0b13",
-   "message": "app: realistic 3D-rendered skeleton plates with bone-shaped hotspots (#96)",
-   "builtAt": "2026-12-11T13:00:41Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48787510599",
-   "changed": true,
-   "guideKB": 4389
   }
  ]
 }
