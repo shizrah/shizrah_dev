@@ -1,12 +1,21 @@
 {
- "commit": "159e5db631e30ca329cc0f57bc0563bbe5cc55a6",
- "short": "159e5db",
- "message": "app: move 3D-render credits from under pictures to the Sources list (#146)",
- "builtAt": "2026-12-14T21:31:46Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49397355799",
+ "commit": "1060d33021b91f6e33debca45f8c8b6c98a065ee",
+ "short": "1060d33",
+ "message": "app: unselect atlas parts and fix Filter counts (#147)",
+ "builtAt": "2026-12-14T22:14:30Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49405663028",
  "changed": true,
- "guideKB": 1051,
+ "guideKB": 1055,
  "history": [
+  {
+   "commit": "1060d33021b91f6e33debca45f8c8b6c98a065ee",
+   "short": "1060d33",
+   "message": "app: unselect atlas parts and fix Filter counts (#147)",
+   "builtAt": "2026-12-14T22:14:30Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49405663028",
+   "changed": true,
+   "guideKB": 1055
+  },
   {
    "commit": "159e5db631e30ca329cc0f57bc0563bbe5cc55a6",
    "short": "159e5db",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48953106852",
    "changed": true,
    "guideKB": 2925
-  },
-  {
-   "commit": "0ecdb8a1cf016a851e01aa3aecad5f60753cef38",
-   "short": "0ecdb8a",
-   "message": "app: fix Practice view inconsistencies; add 20 missing option rationales (#111)",
-   "builtAt": "2026-12-12T07:10:55Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48945374517",
-   "changed": true,
-   "guideKB": 2924
   }
  ]
 }
