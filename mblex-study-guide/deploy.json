@@ -1,12 +1,21 @@
 {
- "commit": "ead104ec8c53754d41213a3713013a6419d728c9",
- "short": "ead104e",
- "message": "app: add a Sources list built from sources.json, linked from About and the footer (#145)",
- "builtAt": "2026-12-14T21:12:03Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49392389342",
+ "commit": "159e5db631e30ca329cc0f57bc0563bbe5cc55a6",
+ "short": "159e5db",
+ "message": "app: move 3D-render credits from under pictures to the Sources list (#146)",
+ "builtAt": "2026-12-14T21:31:46Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49397355799",
  "changed": true,
  "guideKB": 1051,
  "history": [
+  {
+   "commit": "159e5db631e30ca329cc0f57bc0563bbe5cc55a6",
+   "short": "159e5db",
+   "message": "app: move 3D-render credits from under pictures to the Sources list (#146)",
+   "builtAt": "2026-12-14T21:31:46Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49397355799",
+   "changed": true,
+   "guideKB": 1051
+  },
   {
    "commit": "ead104ec8c53754d41213a3713013a6419d728c9",
    "short": "ead104e",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48945374517",
    "changed": true,
    "guideKB": 2924
-  },
-  {
-   "commit": "132ca6a0e5244eaf161ae655a9f1fed6a8f1b637",
-   "short": "132ca6a",
-   "message": "diagram: contraindication triage; heat vs cold (#110)",
-   "builtAt": "2026-12-12T07:01:59Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48944525196",
-   "changed": true,
-   "guideKB": 2914
   }
  ]
 }
