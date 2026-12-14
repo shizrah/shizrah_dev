@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="c796257f4de33922681a2a411e9cd2d1deb36de4">
-<meta name="mblex-built" content="2026-12-13T14:53:26Z">
+<meta name="mblex-build" content="572acc9cba671dbd3f2cedb1ce5675b7e1eb6d98">
+<meta name="mblex-built" content="2026-12-14T15:42:21Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
@@ -85,7 +85,11 @@ h3{font-size:21px;font-weight:700}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 .test{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg);margin-top:16px}
 .timer{font:800 22px Archivo,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-#practice-band.running .wrap>p{display:none} /* the intro hides while a test runs, so the question and Next fit on a phone */
+#practice-band.running .wrap>p{display:none}
+.pt-set{border:0;padding:0;margin:14px 0 0}.pt-set legend{font-weight:700;padding:0;margin-bottom:6px}
+.pt-opts,.pt-ar{display:flex;flex-wrap:wrap;gap:6px 18px}.pt-ar .chk input{accent-color:var(--c)}.pt-ar .chk{min-width:12em}
+.chk .pt-num{width:5.5em;height:auto;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;min-height:36px}
+.pt>.chk{margin-top:14px}.pt-sum{margin:14px 0 0} /* the intro hides while a test runs, so the question and Next fit on a phone */
 .prog{display:grid;gap:12px;margin-top:16px}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 14px;align-items:center}
 .pr .nm{font-weight:600;font-size:15px}
@@ -222,7 +226,7 @@ figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
 .reset .rs-confirm ul{margin:6px 0 10px;padding-left:20px}
 .btn.bad{background:var(--bad);border-color:var(--bad);color:light-dark(#fff,#16181d)}
 /* Today: due flashcards (SM-2), readiness, weak-area practice; day-by-day plan (assets/js/study.js) */
-.td-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.td-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .td{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
 .td h3{margin-bottom:10px}
 .td ul{margin:0 0 10px;padding-left:20px}
@@ -403,13 +407,42 @@ details.topic[open]{padding-bottom:18px}
   .nav-pick select{font:600 17px "Source Sans 3",sans-serif;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);border-left:6px solid var(--c);background:var(--bg);color:var(--ink);width:100%}
   .nav-pick select:focus-visible{outline:3px solid #2b59c3;outline-offset:2px}
 }
-/* Today on phones: the work (due cards, weak-area practice) comes before the plan and readiness */
+/* Today on phones: the work (due cards, then the weak-area shortcut) comes before the plan and readiness */
 @media(max-width:700px){
   #today{display:flex;flex-direction:column}
-  #today>.td-work{order:-1;margin-top:16px}
-  .td-tiles>[aria-labelledby=td-weak]{order:1}
+  #today>.td-work{order:-2;margin-top:16px}
+  #today>.td-weak{order:-1}
   .td-tiles>[aria-labelledby=td-plan]{order:2}
   .td-tiles>[aria-labelledby=td-ready]{order:3}
+}
+/* weak-area practice (Practice view, #weak) and its one-line shortcut on Today */
+#weak{margin:20px 0}#weak:empty{display:none}
+#practice-band.running #weak{display:none}
+.wk h3{margin:0 0 6px}
+.wk-set{border:0;padding:0;margin:12px 0 0}.wk-set legend{font-weight:700;padding:0;margin-bottom:8px}.wk-set legend .mut{font-weight:400;font-size:15px;margin-left:6px}
+.wk-list{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.wk-list li{display:grid;grid-template-columns:minmax(9em,1.2fr) auto minmax(8em,1fr);gap:4px 14px;align-items:center;padding:6px 10px;border-radius:12px;border-left:5px solid var(--c)}
+.wk-list li.on{background:color-mix(in srgb,var(--c) 10%,transparent)}
+.wk-list .nm{font-weight:600}.wk-list .nm .mut{font-weight:400;font-size:14px}
+.wk-r{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.wk-r label{position:relative;cursor:pointer}
+.wk-r input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.wk-r span{display:grid;place-items:center;width:44px;height:44px;font-weight:600;border-left:1px solid var(--line)}
+.wk-r label:first-child span{border-left:0}
+.wk-r input:checked+span{background:var(--c);color:#fff}
+.wk-r input:focus-visible+span{outline:3px solid #2b59c3;outline-offset:-3px}
+.wk-sc{font-style:normal;color:var(--mut);font-size:14px}.wk-lab{color:var(--ink);font-weight:600}
+.wk-flag{grid-column:1/-1;margin:2px 0 4px;font-size:14px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,#c0392b 10%,transparent)}
+.wk-flag.ok{background:color-mix(in srgb,#2e8b57 12%,transparent)}
+.wk-sum{margin:14px 0 0}
+.wk select{font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.td-weak{margin-top:16px;padding:12px 20px}
+.td-weak p{margin:0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.td-weak-go{display:inline-flex;gap:14px;align-items:center}
+@media(max-width:700px){
+  .wk-list li{grid-template-columns:minmax(0,1fr) auto;padding:8px 8px}
+  .wk-list .wk-r{grid-row:2;grid-column:1/-1;justify-self:start}
+  .wk-r span{width:48px}
 }
 </style>
 <style>
@@ -520,7 +553,7 @@ html.rm .at-fig.rgn .rg.on path{animation:none}
 <main id="main">
 <section class="band alt view" id="today-band" data-view="today"><div class="wrap">
   <h2>Today</h2>
-  <p class="mut">Your daily stack: what the plan says to do today, flashcards that are due (spaced repetition) and practice aimed at your weakest areas.</p>
+  <p class="mut">Your daily stack: what the plan says to do today, flashcards that are due (spaced repetition) and a shortcut to practice in your weakest areas.</p>
   <div id="today"><p class="mut">Loading…</p></div>
 </div></section>
 
@@ -531,9 +564,9 @@ html.rm .at-fig.rgn .rg.on path{animation:none}
 </div></section>
 
 <section class="band alt view" id="practice-band" data-view="practice" hidden><div class="wrap">
-  <h2>Full mock exam</h2>
-  <p>100 questions in 110 minutes, drawn by FSMTB's area weights, at the real pace of 66 seconds a question. Like the MBLEx, you answer in order and can't go back. You get a report by content area, an answer review that explains every option, and an updated readiness estimate.</p>
-  <p class="mut">For shorter sessions, use smart practice on the Today page or the Quiz tab of any area under Study.</p>
+  <h2>Practice exams</h2>
+  <p>The full mock exam is 100 questions in 110 minutes, drawn by FSMTB's area weights, at the real pace of 66 seconds a question. Like the MBLEx, you answer in order and can't go back. For a shorter sitting, the partial exam below lets you choose the length and which content areas to target. Both give a report by content area, an answer review that explains every option, and an updated readiness estimate. Weak-area practice, first below, is untimed drilling with feedback after every question, aimed at the areas you rate weakest.</p>
+  <div id="weak" aria-labelledby="wk-h" role="region"></div>
   <div id="test"></div>
 </div></section>
 
@@ -823,6 +856,12 @@ document.addEventListener('pointercancel', () => { if (drag?.g) drag.g.remove();
 document.addEventListener('keydown', e => { const l = e.target.closest?.('figure.quiz .lbl[tabindex]'); if (!l || !(e.key === 'Enter' || e.key === ' ')) return; e.preventDefault();
   const f = l.closest('figure'); if (f.classList.contains('drag')) { if (sel && figOf(sel) === f) { const c = sel; place(c, l); if (l.classList.contains('show')) { const next = f.closest('.pb, .test')?.querySelector(`.bank[data-g="${f.dataset.dg}"] .chip`); (next || l).focus(); } } else { const b = document.querySelector(`.bank[data-g="${f.dataset.dg}"] .chip`); if (b) b.focus(); } }
   else { l.classList.toggle('show'); reveal(f); } });
+// Find it by keyboard: focusing a spot scrolls it just under the sticky tab bar, which can leave the mode buttons and the
+// "Tap the ..." prompt half hidden behind the bar. Bring them back into view when the focused spot still fits on screen.
+document.addEventListener('focusin', e => { const t = e.target.closest?.('figure.tap .tt'); if (!t) return;
+  requestAnimationFrame(() => { const f = t.closest('figure'), row = f.parentElement?.querySelector(`.row.dgm:has([data-g="${f.dataset.dg}"])`); if (!row) return;
+    const bar = $('views'), top = bar && getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().bottom : 0, r = row.getBoundingClientRect(), tr = t.getBoundingClientRect(), d = r.top - top - 8;
+    if (d < 0 && r.bottom > 0 && tr.bottom - d < innerHeight) scrollBy({ top: d, behavior: 'instant' }); }); });
 document.addEventListener('keydown', e => { const t = e.target.closest?.('figure.tap .tt'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tapPick(t.closest('figure'), +t.dataset.t); } });
 document.addEventListener('keydown', e => { const c = e.target.closest?.('.chip'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); document.querySelectorAll('.chip[aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false')); sel = c; c.setAttribute('aria-pressed', 'true'); figOf(c)?.querySelector('.lbl:not(.show)')?.focus(); } });
 
@@ -1039,25 +1078,52 @@ let T = null, tick = null, MQ = null;
 const PER = 66; // seconds per question: 110 min / 100 questions
 const bank = () => D.reduce((s, d) => s + d.q.length, 0);
 const weighted = () => sh(D.flatMap(d => sh(d.q).slice(0, d.w).map(q => mkQ(d, q))));
+// partial exam: a chosen length from chosen areas, split by outline weight (largest share still owed goes next)
+const PL = [10, 25, 50, 75];
+const ptSet = () => { const p = S.pt = S.pt || {}; if (!Array.isArray(p.a)) p.a = D.map(d => d.id); p.a = p.a.filter(id => D.some(d => d.id === id && d.q.length)); p.n = Math.round(Number(p.n)); if (!(p.n > 0)) p.n = 25; p.tm = p.tm === 0 ? 0 : 1; return p; };
+const ptAlloc = (ids, n) => { const ds = D.filter(d => ids.includes(d.id) && d.q.length), W = ds.reduce((s, d) => s + d.w, 0), got = new Map(ds.map(d => [d, 0]));
+  n = Math.min(n, ds.reduce((s, d) => s + d.q.length, 0));
+  for (let i = 0; i < n; i++) { let best = null, bv = -Infinity; ds.forEach(d => { if (got.get(d) >= d.q.length) return; const v = d.w / W * (i + 1) - got.get(d); if (v > bv) { bv = v; best = d; } }); got.set(best, got.get(best) + 1); }
+  return ds.map(d => [d, got.get(d)]).filter(x => x[1]); };
+const ptQs = p => sh(ptAlloc(p.a, p.n).flatMap(([d, k]) => sh(d.q).slice(0, k).map(q => mkQ(d, q))));
+const ptSum = () => { const p = ptSet(), al = ptAlloc(p.a, p.n), n = al.reduce((s, x) => s + x[1], 0);
+  if (!n) return '<strong>Pick at least one area.</strong>';
+  return `<strong>${pl(n, 'question')}${p.tm ? ` · ${Math.max(1, Math.round(n * PER / 60))} minutes` : ' · untimed'}</strong>${n < p.n ? ` (the areas you picked have ${n} so far)` : ''}: ${al.map(([d, k]) => `${k} ${d.s}`).join(', ')}`; };
+const ptHTML = () => { const p = ptSet(), cust = !PL.includes(p.n);
+  return `<div class="test pt" id="pt"><p><strong>Partial exam</strong></p><p class="mut">A shorter test from the areas you pick. With more than one area, questions are split by FSMTB's exam weights. Same report and answer review as the full exam.</p>
+  <fieldset class="pt-set"><legend>Length</legend><div class="pt-opts">${PL.map(k => `<label class="chk"><input type="radio" name="pt-n" data-pt="n" value="${k}"${p.n === k ? ' checked' : ''}> ${k}</label>`).join('')}<label class="chk">Other <input type="number" class="pt-num" data-pt="nc" min="1" max="${bank()}" inputmode="numeric" value="${cust ? Number(p.n) : ''}" aria-label="Other number of questions"></label></div></fieldset>
+  <fieldset class="pt-set"><legend>Content areas</legend><div class="pt-ar">${D.map(d => `<label class="chk" style="--c:${d.c}"><input type="checkbox" data-pt="a" value="${d.id}"${p.a.includes(d.id) ? ' checked' : ''}${d.q.length ? '' : ' disabled'}> ${d.s} <span class="mut">${d.w}% · ${d.q.length}</span></label>`).join('')}</div>
+  <div class="row"><button class="btn" data-a="ptall">All areas</button><button class="btn" data-a="ptnone">Clear</button><button class="btn" data-a="ptweak">My weak areas</button></div></fieldset>
+  <label class="chk"><input type="checkbox" data-pt="tm"${p.tm ? ' checked' : ''}> Timed at exam pace (66 seconds a question)</label>
+  <p class="pt-sum" aria-live="polite">${ptSum()}</p>
+  <div class="row"><button class="btn pri" data-a="pstart"${p.a.length ? '' : ' disabled'}>Start partial exam</button></div></div>`; };
+const ptSync = () => { const el = $('pt'); if (!el) return; const p = ptSet(); el.querySelector('.pt-sum').innerHTML = ptSum(); el.querySelector('[data-a=pstart]').disabled = !p.a.length;
+  el.querySelectorAll('[data-pt=a]').forEach(c => { c.checked = p.a.includes(c.value); }); };
 const tview = () => {
   const el = $('test'); $('practice-band')?.classList.toggle('running', !!(T && !T.done));
   if (MQ) { el.innerHTML = `<div class="test" style="--c:${MQ.qs[Math.min(MQ.i, MQ.qs.length - 1)]?.d.c || 'var(--ink)'}">${quizHTML(MQ, null)}${MQ.i >= MQ.qs.length || !MQ.qs.length ? '<div class="row"><button class="btn" data-a="mdone">Done</button></div>' : ''}</div>`; markHL(el); return; }
   if (!T) { const n = bank(), w = D.reduce((s, d) => s + Math.min(d.w, d.q.length), 0), m = missCount();
-    el.innerHTML = `<div class="test"><p><strong>Full exam: ${w} questions · ${Math.round(w * PER / 60)} minutes</strong></p><p class="mut">${w < 100 ? `Drawn by exam weight (up to 17 Assessment, 16 Ethics … 11 A&amp;P). The bank has ${n} questions so far, so this test is shorter than 100 until it grows.` : 'Drawn by exam weight: 17 Assessment, 16 Ethics, 15 Benefits, 15 Practice, 14 Pathology, 12 Kinesiology, 11 A&amp;P.'}</p><p class="mut">${S.last ? `Last attempt: ${S.last}` : 'Results show a rating per area, like the diagnostic report FSMTB sends after a failed attempt.'}</p><div class="row"><button class="btn pri" data-a="start">Start full exam</button><button class="btn" data-a="startall">Every question (${n})</button>${m ? `<button class="btn" data-a="mreview">Review misses (${m})</button>` : ''}</div></div>`; return; }
+    el.innerHTML = `<div class="test"><p><strong>Full exam: ${w} questions · ${Math.round(w * PER / 60)} minutes</strong></p><p class="mut">${w < 100 ? `Drawn by exam weight (up to 17 Assessment, 16 Ethics … 11 A&amp;P). The bank has ${n} questions so far, so this test is shorter than 100 until it grows.` : 'Drawn by exam weight: 17 Assessment, 16 Ethics, 15 Benefits, 15 Practice, 14 Pathology, 12 Kinesiology, 11 A&amp;P.'}</p><p class="mut">${S.last ? `Last attempt: ${S.last}` : 'Results show a rating per area, like the diagnostic report FSMTB sends after a failed attempt.'}</p><div class="row"><button class="btn pri" data-a="start">Start full exam</button><button class="btn" data-a="startall">Every question (${n})</button>${m ? `<button class="btn" data-a="mreview">Review misses (${m})</button>` : ''}</div></div>${ptHTML()}`; return; }
   if (T.done) { if (T.rev) { el.innerHTML = `<div class="test"><p class="q">Answer review</p><p class="mut">Every question from this test, with why each option is right or wrong.</p><ol class="rev">${T.qs.map((q, i) => `<li style="--c:${q.d.c}"><p class="mut">${q.d.s}${T.a[i] === undefined ? ' · not answered' : q.o[T.a[i]].ok ? ' · correct' : ' · missed'}</p>${q.dg ? fig(q.dg, 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${optsHTML(q, T.a[i] ?? -2)}</div><div class="why">${q.why}</div><div class="row">${star(q.id)}${flag(q, q.d.id)}</div></li>`).join('')}</ol><div class="row"><button class="btn pri" data-a="revclose">Back to results</button></div></div>`; return; }
     const per = D.map(d => { const qs = T.qs.filter(q => q.d === d); if (!qs.length) return ''; const r = T.qs.reduce((s, q, i) => s + (q.d === d && T.a[i] !== undefined && q.o[T.a[i]].ok ? 1 : 0), 0), p = Math.round(r / qs.length * 100); return `<li>${d.s}: ${r}/${qs.length}, ${p >= 75 ? 'Good' : p >= 60 ? 'Borderline' : 'Poor'}</li>`; }).join('');
-    el.innerHTML = `<div class="test"><p class="q">${T.score} of ${T.qs.length} correct (${Math.round(T.score / T.qs.length * 100)}%)${T.out ? ' · time ran out' : T.early ? ` · ended early with ${T.a.filter(x => x !== undefined).length} answered` : ''}</p><ul>${per}</ul><p class="mut">Good is 75% or more and Borderline 60 to 74% here; FSMTB doesn't publish its cut-offs. Unanswered questions count as wrong in this score. Every question you answered updates your readiness estimate (Today and Progress)${T.full && !T.early ? ', and this exam is added to your mock exam history' : T.full ? '. A full exam ended early is not added to your mock exam history' : ''}.</p><div class="row"><button class="btn pri" data-a="reset">Done</button><button class="btn" data-a="review">Review answers</button>${missCount() ? `<button class="btn" data-a="mreview">Review misses (${missCount()})</button>` : ''}</div></div>`; return; }
-  const q = T.qs[T.i], s = Math.max(0, T.end - Date.now()) / 1000 | 0;
-  el.innerHTML = `<div class="test" style="--c:${q.d.c}"><div class="row" style="margin:0 0 12px"><span class="mut">Question ${T.i + 1} of ${T.qs.length} · ${q.d.s}</span><span class="sp"></span><span class="timer" id="tm">${s / 60 | 0}:${String(s % 60).padStart(2, '0')}</span></div>${q.dg ? fig(q.dg, q.hl ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${q.o.map((o, j) => `<button class="opt${T.a[T.i] === j ? ' sel' : ''}" data-o="${j}">${o.t}</button>`).join('')}</div><div class="row">${T.quit ? '<span class="mut">End now? Unanswered questions count as wrong.</span><button class="btn" data-a="tquit">End and score</button><button class="btn" data-a="tkeep">Keep going</button>' : '<button class="btn" data-a="tend">End test</button>'}<span class="sp"></span><button class="btn pri" data-a="tnext"${T.a[T.i] === undefined ? ' disabled' : ''}>${T.i + 1 < T.qs.length ? 'Next' : 'Finish'}</button></div></div>`;
+    el.innerHTML = `<div class="test">${T.part ? `<p class="mut">Partial exam · ${T.part}</p>` : ''}<p class="q">${T.score} of ${T.qs.length} correct (${Math.round(T.score / T.qs.length * 100)}%)${T.out ? ' · time ran out' : T.early ? ` · ended early with ${T.a.filter(x => x !== undefined).length} answered` : ''}</p><ul>${per}</ul><p class="mut">Good is 75% or more and Borderline 60 to 74% here; FSMTB doesn't publish its cut-offs. Unanswered questions count as wrong in this score. Every question you answered updates your readiness estimate (Today and Progress)${T.full && !T.early ? ', and this exam is added to your mock exam history' : T.full ? '. A full exam ended early is not added to your mock exam history' : ''}.</p><div class="row"><button class="btn pri" data-a="reset">Done</button><button class="btn" data-a="review">Review answers</button>${missCount() ? `<button class="btn" data-a="mreview">Review misses (${missCount()})</button>` : ''}</div></div>`; return; }
+  const q = T.qs[T.i], s = T.nt ? 0 : Math.max(0, T.end - Date.now()) / 1000 | 0;
+  el.innerHTML = `<div class="test" style="--c:${q.d.c}"><div class="row" style="margin:0 0 12px"><span class="mut">Question ${T.i + 1} of ${T.qs.length} · ${q.d.s}</span><span class="sp"></span>${T.nt ? '<span class="mut">Untimed</span>' : `<span class="timer" id="tm">${s / 60 | 0}:${String(s % 60).padStart(2, '0')}</span>`}</div>${q.dg ? fig(q.dg, q.hl ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${q.o.map((o, j) => `<button class="opt${T.a[T.i] === j ? ' sel' : ''}" data-o="${j}">${o.t}</button>`).join('')}</div><div class="row">${T.quit ? '<span class="mut">End now? Unanswered questions count as wrong.</span><button class="btn" data-a="tquit">End and score</button><button class="btn" data-a="tkeep">Keep going</button>' : '<button class="btn" data-a="tend">End test</button>'}<span class="sp"></span><button class="btn pri" data-a="tnext"${T.a[T.i] === undefined ? ' disabled' : ''}>${T.i + 1 < T.qs.length ? 'Next' : 'Finish'}</button></div></div>`;
   markHL(el);
 };
 const finish = (out, early) => { clearInterval(tick); T.done = true; T.out = out; T.early = early; T.score = T.qs.reduce((s, q, i) => { const ok = T.a[i] !== undefined && q.o[T.a[i]].ok; if (T.a[i] !== undefined) record(q, ok); return s + (ok ? 1 : 0); }, 0); const t = today();
   if (T.full && !early) { const x = stats(), a = {}; T.qs.forEach((q, i) => { const r = a[q.d.id] = a[q.d.id] || [0, 0]; r[1]++; if (T.a[i] !== undefined && q.o[T.a[i]].ok) r[0]++; }); x.mocks[Date.now()] = { s: T.score, n: T.qs.length, a, out: out ? 1 : 0 }; saveStats(x); }
   document.dispatchEvent(new CustomEvent('mblex:progress')); S.last = `${T.score}/${T.qs.length} on ${t.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`; save(); prog(); tview(); };
-const begin = (qs, full) => { T = { qs, full, i: 0, a: [], end: Date.now() + qs.length * PER * 1000 }; tick = setInterval(() => { const s = Math.max(0, T.end - Date.now()) / 1000 | 0; const m = $('tm'); if (m) m.textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; if (s <= 0) finish(true); }, 1000); tview(); };
+const begin = (qs, full, o = {}) => { T = { qs, full, i: 0, a: [], end: Date.now() + qs.length * PER * 1000, nt: !!o.nt, part: o.part }; if (!T.nt) tick = setInterval(() => { const s = Math.max(0, T.end - Date.now()) / 1000 | 0; const m = $('tm'); if (m) m.textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; if (s <= 0) finish(true); }, 1000); tview(); };
 const keepInView = () => { const el = $('test'), r = el.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.5) el.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }); };
 const startList = (ids, label) => { MQ = newQuiz(sh(ids.filter(id => byId[id]).map(id => mkQ(...byId[id]))), true, label, ids); tview(); };
 const startMisses = () => { MQ = newQuiz(sh(Object.keys(S.miss).filter(id => byId[id]).map(id => mkQ(...byId[id]))), true); tview(); };
+$('test').addEventListener('change', e => { const t = e.target, k = t.dataset?.pt; if (!k || T || MQ) return; const p = ptSet();
+  if (k === 'n') { p.n = PL.find(x => String(x) === t.value) || 25; const c = $('pt').querySelector('.pt-num'); if (c) c.value = ''; }
+  if (k === 'nc') { const v = Math.round(+t.value); if (v > 0) { p.n = Math.min(v, bank()); t.value = p.n; $('pt').querySelectorAll('[data-pt=n]').forEach(r => { r.checked = r.value == p.n; }); } }
+  if (k === 'a') { const v = t.value; p.a = D.filter(d => d.id === v ? t.checked : p.a.includes(d.id)).map(d => d.id); }
+  if (k === 'tm') p.tm = t.checked ? 1 : 0;
+  save(); ptSync(); });
 $('test').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
   if (MQ) {
     if (b.dataset.o !== undefined && MQ.ans < 0) { MQ.ans = +b.dataset.o; const q = MQ.qs[MQ.i], ok = q.o[MQ.ans].ok; if (ok) MQ.right++; record(q, ok); }
@@ -1068,6 +1134,8 @@ $('test').addEventListener('click', e => { const b = e.target.closest('button');
     tview(); return;
   }
   if (a === 'start') { begin(weighted(), true); return; }
+  if (a === 'pstart') { const p = ptSet(), qs = ptQs(p); if (!qs.length) return; begin(qs, false, { nt: !p.tm, part: ptAlloc(p.a, p.n).map(x => x[0].s).join(', ') }); keepInView(); return; }
+  if (a === 'ptall' || a === 'ptnone' || a === 'ptweak') { const p = ptSet(); p.a = a === 'ptall' ? D.filter(d => d.q.length).map(d => d.id) : a === 'ptnone' || !window.MBLEX_STUDY?.focus ? [] : window.MBLEX_STUDY.focus(); save(); ptSync(); return; }
   if (a === 'review' || a === 'revclose') { T.rev = a === 'review'; tview(); $('test').scrollIntoView({ block: 'start' }); return; }
   if (a === 'startall') { begin(sh(D.flatMap(d => d.q.map(q => mkQ(d, q))))); return; }
   if (a === 'mreview') { T = null; startMisses(); return; }
@@ -1432,20 +1500,24 @@ go();
  * - Flashcards are scheduled with SM-2 (the SuperMemo 2 algorithm): each rating sets the
  *   card's next due date, so each day shows a short "due today" stack plus a few new cards.
  *   Saved in localStorage 'mblex-srs-v1'.
- * - Smart practice draws questions in proportion to each area's exam weight times how weak
- *   you are in it, so practice time goes where it moves the score most.
+ * - Weak-area practice (Practice view, #weak) lets you rate your confidence in each area
+ *   from 1 to 5 (saved in 'mblex-weak-v1'). Smart practice draws from the areas you rate
+ *   1 or 2, plus any your scores say are weak, in proportion to exam weight times weakness.
+ *   Your rating stands in for answers until you have some, then your scores take over.
+ *   With nothing rated, it draws from every area. Today keeps a one-line shortcut.
  * - The readiness estimate weights your accuracy per area by the official outline weights.
  *   Answer history comes from app.js ('mblex-stats-v1').
  * - The day-by-day plan runs from the day you started it to your exam date and exports to
  *   a calendar file (.ics). Settings and ticked days are in 'mblex-plan-v1'.
- * All three keys are included in the optional Google Drive sync (assets/js/sync.js).
+ * All four keys are included in the optional Google Drive sync (assets/js/sync.js).
  */
 (() => {
 const start = () => {
 const A = window.MBLEX_APP, box = document.getElementById('today'), dayBox = document.getElementById('dayplan');
 if (!A || !box) return;
 const { D, S, esc } = A;
-const RK = 'mblex-srs-v1', PK = 'mblex-plan-v1';
+const RK = 'mblex-srs-v1', PK = 'mblex-plan-v1', WK = 'mblex-weak-v1';
+const weakBox = document.getElementById('weak');
 const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1531,8 +1603,23 @@ const readiness = () => {
   const areas = as.filter(a => a.m >= MIN_PER).length, ok = N >= 30 && areas >= MIN_AREAS;
   return { as, N, areas, ok, est: Math.round(est), lo: Math.max(0, Math.round(est - half)), hi: Math.min(100, Math.round(est + half)), mocks };
 };
-const need = a => a.d.w * (1 - a.acc + 0.1) * (1 + 0.5 * (1 - Math.min(1, a.m / Math.max(1, a.total))));
+// self-ratings (1 very weak .. 5 strong): each rating is {v, t} so Drive sync keeps the latest one
+let W = read(WK); W.r = W.r || {}; if (![10, 20, 30].includes(W.n)) W.n = 20;
+const saveW = () => write(WK, W);
+const rated = id => W.r[id]?.v || 0;
+const RLAB = ['', 'Very weak', 'Weak', 'OK', 'Good', 'Strong'];
+const SELF = [0, 0.45, 0.55, 0.65, 0.75, 0.85], SW = 6, MIN_SHOW = 10; // a rating counts like 6 answers at that accuracy
+const focusAcc = a => { const r = rated(a.d.id); return r ? (a.ok + SELF[r] * SW) / (a.m + SW) : a.acc; };
+// where your rating and your score disagree, once there are enough answers to say so
+const mismatch = a => { const r = rated(a.d.id); if (!r || a.m < MIN_SHOW) return '';
+  if (r >= 4 && a.raw < 0.65) return 'low'; if (r <= 2 && a.raw >= 0.8) return 'high'; return ''; };
+const need = a => a.d.w * (1 - focusAcc(a) + 0.1) * (1 + 0.5 * (1 - Math.min(1, a.m / Math.max(1, a.total))));
 const weakest = () => areaStats().sort((a, b) => need(b) - need(a));
+// the areas weak-area practice draws from: rated 1 or 2, plus any your scores flag; none picked means every area
+const pool = () => { const as = weakest().filter(a => a.d.q.length), p = as.filter(a => (rated(a.d.id) && rated(a.d.id) <= 2) || mismatch(a) === 'low');
+  return { as: p.length ? p : as, picked: p.length > 0 }; };
+// for the partial exam's "My weak areas": your picks, or the 3 weakest when nothing is picked
+const focus = () => { const p = pool(); return (p.picked ? p.as : p.as.slice(0, 3)).map(a => a.d.id); };
 
 // ---------- smart practice ----------
 let SP = null;
@@ -1543,7 +1630,7 @@ const pickQs = (d, n) => { const st = A.stats().q, missed = [], unseen = [], see
 const startSP = areaId => {
   let qs;
   if (areaId) { const d = D.find(x => x.id === areaId); qs = pickQs(d, 10); }
-  else { const as = areaStats(), w = as.map(need), tot = w.reduce((s, x) => s + x, 0), n = 20;
+  else { const as = pool().as, w = as.map(need), tot = w.reduce((s, x) => s + x, 0), n = W.n;
     const raw = w.map(x => x / tot * n), alloc = raw.map(Math.floor); let left = n - alloc.reduce((s, x) => s + x, 0);
     raw.map((x, i) => [x - alloc[i], i]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, i]) => alloc[i]++);
     qs = A.sh(as.flatMap((a, i) => pickQs(a.d, alloc[i]))); }
@@ -1554,8 +1641,8 @@ const spHTML = () => {
   if (SP.i >= SP.qs.length) { const p = Math.round(SP.right / SP.qs.length * 100);
     return `<p class="q">${SP.right} of ${SP.qs.length} right (${p}%).</p><p class="mut">Your weak-area ranking and readiness estimate have been updated.</p><div class="row"><button class="btn pri" data-s="sp" data-area="${SP.area || ''}">Another round</button><button class="btn" data-s="spclose">Done</button></div>`; }
   const q = SP.qs[SP.i], a = SP.ans;
-  return `<div style="--c:${q.d.c}"><p class="mut">${SP.area ? `${q.d.s} practice` : 'Smart practice'} · question ${SP.i + 1} of ${SP.qs.length} · ${q.d.s} ${A.badge ? A.badge(q) : ''}</p>${q.dg ? A.fig(q.dg, q.hl && a < 0 ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${A.optsHTML(q, a)}</div>
-  ${a < 0 ? '' : `<div class="why"><strong>${q.o[a].ok ? 'Correct.' : 'Not quite.'}</strong> ${q.why}</div><div class="row">${A.star ? A.star(q.id) : ''}${A.flag ? A.flag(q, q.d.id) : ''}<span class="sp"></span><button class="btn pri" data-s="spnext">${SP.i + 1 < SP.qs.length ? 'Next question' : 'See score'}</button></div>`}</div>`;
+  return `<div style="--c:${q.d.c}"><p class="mut">${SP.area ? `${q.d.s} practice` : 'Weak-area practice'} · question ${SP.i + 1} of ${SP.qs.length} · ${q.d.s} ${A.badge ? A.badge(q) : ''}</p>${q.dg ? A.fig(q.dg, q.hl && a < 0 ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${A.optsHTML(q, a)}</div>
+  ${a < 0 ? `<div class="row"><span class="sp"></span><button class="btn sm" data-s="spclose">Stop this round</button></div>` : `<div class="why"><strong>${q.o[a].ok ? 'Correct.' : 'Not quite.'}</strong> ${q.why}</div><div class="row">${A.star ? A.star(q.id) : ''}${A.flag ? A.flag(q, q.d.id) : ''}<span class="sp"></span><button class="btn pri" data-s="spnext">${SP.i + 1 < SP.qs.length ? 'Next question' : 'See score'}</button></div>`}</div>`;
 };
 
 // ---------- day-by-day plan ----------
@@ -1664,24 +1751,51 @@ const readyFull = r => {
     <h3>Mock exams</h3>${r.mocks.length ? `<ul class="mk-hist">${r.mocks.slice(0, 6).map(m => `<li>${new Date(m.t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}: ${m.pct}% of ${m.n}</li>`).join('')}</ul>` : `<p class="mut">No mock exam yet. <a href="#/practice" class="lnk">Take one</a> for a full-length baseline.</p>`}`;
 };
 const tiles = () => {
-  const r = readiness(), it = todayItem(), weak = weakest().slice(0, 3);
+  const r = readiness(), it = todayItem();
   const short = r.ok ? `<p class="big">${r.est}%<small> range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track for the 75% target.' : r.est >= TARGET ? 'Close to the 75% target.' : `Aim for ${TARGET}% across the weighted areas.`}</p>`
     : `<p class="big na">No estimate yet</p><p class="mut">${notYet(r)}</p>`;
   return `<div class="td-tiles">
   <section class="td" aria-labelledby="td-plan"><h3 id="td-plan">Today's plan</h3>${it ? `<p class="q">${it.title}</p><ul class="td-tasks">${it.tasks.map(s => `<li><span>${s}</span>${it.exam ? '' : act(it, s)}</li>`).join('')}</ul>${it.exam ? '' : `<label class="chk"><input type="checkbox" data-p="done" value="${it.date}"${P.done[it.date] ? ' checked' : ''}> Mark today done</label>`}` : `<p class="mut">${gen().length && T0() < examDate() ? 'Rest day. Clear any due flashcards if you feel like it.' : 'Set your exam date at the top of the page to build a plan.'}</p>`}<p><a href="#/plan" class="lnk">See the whole plan</a></p></section>
   <section class="td" aria-labelledby="td-ready"><h3 id="td-ready">Readiness</h3>${short}<p><a href="#/progress" class="lnk">Progress by area</a></p></section>
-  <section class="td" aria-labelledby="td-weak"><h3 id="td-weak">Weak-area practice</h3><p class="mut">20 questions split by exam weight times weakness: missed questions first, then ones you haven't seen.</p>
-    <p>${r.N ? 'Focus on' : 'Starting with the most heavily weighted areas'}: ${weak.map(a => `<strong style="color:color-mix(in srgb,${a.d.c} 70%,var(--ink))">${a.d.s}</strong>`).join(', ')}</p>
-    <div class="row"><button class="btn pri" style="--c:var(--hd)" data-s="sp">Start smart practice</button></div>
-    <div class="row">${weak.map(a => `<button class="btn" style="--c:${a.d.c}" data-s="sp" data-area="${a.d.id}">10 ${a.d.s}</button>`).join('')}</div></section>
-  </div>`;
+  </div>${weakLine()}`;
 };
+// Today's one-line shortcut to weak-area practice on the Practice view
+const weakLine = () => { const p = pool(), r = readiness(), top = p.as.slice(0, 3).map(a => `<strong style="color:color-mix(in srgb,${a.d.c} 70%,var(--ink))">${a.d.s}</strong>`).join(', ');
+  return `<section class="td td-weak" aria-labelledby="td-weak"><h3 id="td-weak" class="vh">Weak-area practice</h3><p><span>${p.picked ? 'Your weak areas' : r.N ? 'Weakest right now' : 'Most heavily weighted'}: ${top}${p.as.length > 3 ? ` and ${p.as.length - 3} more` : ''}</span>
+    <span class="td-weak-go"><button class="btn pri sm" style="--c:var(--hd)" data-s="sp">Start ${W.n} questions</button><a href="#weak" class="lnk">${Object.keys(W.r).some(rated) ? 'Change ratings' : 'Rate your areas'}</a></span></p></section>`; };
 const readyBox = document.getElementById('ready');
 const renderReady = () => { if (readyBox) readyBox.innerHTML = readyFull(readiness()); };
 const render = () => {
-  const work = SP ? spHTML() : cardsHTML();
-  box.innerHTML = `${tiles()}<section class="td td-work" aria-labelledby="td-work"><h3 id="td-work">${SP ? 'Smart practice' : 'Flashcards due today'}</h3>${work}</section>`;
+  box.innerHTML = `${tiles()}<section class="td td-work" aria-labelledby="td-work"><h3 id="td-work">Flashcards due today</h3>${cardsHTML()}</section>`;
   A.markHL(box); renderReady();
+};
+// ---------- weak-area practice (Practice view) ----------
+const pickHTML = () => { const p = pool(), n = Math.min(W.n, p.as.reduce((s, a) => s + a.d.q.length, 0));
+  return p.picked ? `Next round: ${n} questions from ${p.as.map(a => a.d.s).join(', ')}${p.as.length > 1 ? `, most from ${p.as[0].d.s}` : ''}.`
+    : `Nothing rated 1 or 2 yet, so a round draws from every area, most from ${p.as.slice(0, 2).map(a => a.d.s).join(' and ')} (${readiness().N ? 'your weakest scores' : 'the most heavily weighted'}).`; };
+const weakHTML = () => {
+  if (SP) return `<div class="test wk" style="--c:var(--hd)"><h3 id="wk-h">Weak-area practice</h3>${spHTML()}</div>`;
+  const as = areaStats();
+  return `<div class="test wk"><h3 id="wk-h">Weak-area practice</h3>
+  <p class="mut">Rate how confident you feel in each area. A round draws from the areas you rate 1 or 2, weighted toward the weakest and by exam weight: missed questions first, then ones you haven't seen. Your rating counts until you've answered some questions, then your scores take over. Once an area has ${MIN_SHOW} answers, your score shows beside it.</p>
+  <fieldset class="wk-set"><legend>How confident are you? <span class="mut">1 very weak, 5 strong</span></legend><ul class="wk-list">${as.map(a => { const r = rated(a.d.id), mm = mismatch(a), sc = a.m >= MIN_SHOW ? `${Math.round(a.raw * 100)}% of ${a.m}` : a.m ? `${a.m} answered` : 'no answers yet';
+    return `<li style="--c:${a.d.c}"${r && r <= 2 ? ' class="on"' : ''}><span class="nm" id="wk-${a.d.id}">${a.d.s} <span class="mut">${a.d.w}%</span></span>
+    <span class="wk-r" role="radiogroup" aria-labelledby="wk-${a.d.id}">${[1, 2, 3, 4, 5].map(v => `<label title="${RLAB[v]}"><input type="radio" name="wk-${a.d.id}" data-wk="${a.d.id}" value="${v}"${r === v ? ' checked' : ''} aria-label="${v}, ${RLAB[v]}"><span aria-hidden="true">${v}</span></label>`).join('')}</span>
+    <em class="wk-sc">${r ? `<span class="wk-lab">${RLAB[r]}</span> · ` : ''}${sc}</em>
+    ${mm === 'low' ? `<p class="wk-flag">You rated ${a.d.s} ${RLAB[r].toLowerCase()}, but you're at ${Math.round(a.raw * 100)}%. It's included in your rounds until your score comes up.</p>` : mm === 'high' ? `<p class="wk-flag ok">You rated ${a.d.s} ${RLAB[r].toLowerCase()}, but you're at ${Math.round(a.raw * 100)}%. You may be stronger here than you think.</p>` : ''}</li>`; }).join('')}</ul></fieldset>
+  <p class="wk-sum" aria-live="polite">${pickHTML()}</p>
+  <div class="row"><button class="btn pri" style="--c:var(--hd)" data-s="sp">Practice my weak areas</button><label class="mut">Questions <select data-wk="n">${[10, 20, 30].map(n => `<option${n === W.n ? ' selected' : ''}>${n}</option>`).join('')}</select></label>${Object.keys(W.r).some(rated) ? '<button class="btn" data-s="wkclear">Clear ratings</button>' : ''}</div></div>`;
+};
+const renderWeak = () => { if (!weakBox) return; weakBox.innerHTML = weakHTML(); if (SP) A.markHL(weakBox); };
+const practiceBusy = () => document.getElementById('practice-band')?.classList.contains('running');
+// start a round (or just open the panel) on the Practice view; a running timed test is shown instead
+const goWeak = start => {
+  if (!weakBox) return;
+  if (practiceBusy()) { A.practice(); return; }
+  if (start) startSP(null);
+  renderWeak(); window.MBLEX_VIEWS?.reveal(weakBox);
+  weakBox.scrollIntoView({ block: 'start', behavior: A.calm && A.calm() ? 'auto' : 'smooth' });
+  weakBox.querySelector(start ? '.opt' : '[data-wk]')?.focus({ preventScroll: true });
 };
 const refocus = sel => box.querySelector(sel)?.focus({ preventScroll: true });
 box.addEventListener('click', e => {
@@ -1694,14 +1808,23 @@ box.addEventListener('click', e => {
   if (s === 'misses') { if (!A.misses()) A.practice(); return; } // a timed test is running: show it rather than do nothing
   if (s === 'flip') { FS.fl = !FS.fl; render(); refocus(FS.fl ? '[data-r="4"]' : '[data-s=flip]'); return; }
   if (s === 'close') { FS = null; render(); return; }
-  if (s === 'sp') { startSP(b.dataset.area || null); render(); box.querySelector('.td-work').scrollIntoView({ block: 'nearest' }); refocus('.td-work .opt'); return; }
-  if (s === 'spclose') { SP = null; render(); return; }
-  if (s === 'spnext') { SP.i++; SP.ans = -1; render(); refocus('.td-work .opt, .td-work [data-s=sp]'); return; }
-  if (b.dataset.o !== undefined && SP && SP.ans < 0) { SP.ans = +b.dataset.o; const q = SP.qs[SP.i], ok = q.o[SP.ans].ok; if (ok) SP.right++; A.record(q, ok); render(); refocus('[data-s=spnext]'); }
+  if (s === 'sp') { goWeak(true); return; }
 });
+weakBox?.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.closest('figure')) return;
+  const s = b.dataset.s, f = sel => weakBox.querySelector(sel)?.focus({ preventScroll: true });
+  if (s === 'sp') { startSP(b.dataset.area || null); renderWeak(); weakBox.scrollIntoView({ block: 'nearest' }); f('.opt'); return; }
+  if (s === 'spclose') { SP = null; renderWeak(); render(); f('[data-s=sp]'); return; }
+  if (s === 'spnext') { SP.i++; SP.ans = -1; renderWeak(); f('.opt, [data-s=sp]'); return; }
+  if (s === 'wkclear') { Object.keys(W.r).forEach(id => { W.r[id] = { v: 0, t: Date.now() }; }); saveW(); renderWeak(); render(); f('[data-s=sp]'); return; }
+  if (b.dataset.o !== undefined && SP && SP.ans < 0) { SP.ans = +b.dataset.o; const q = SP.qs[SP.i], ok = q.o[SP.ans].ok; if (ok) SP.right++; A.record(q, ok); renderWeak(); f('[data-s=spnext]'); }
+});
+weakBox?.addEventListener('change', e => { const t = e.target, k = t.dataset.wk; if (!k) return;
+  if (k === 'n') W.n = +t.value; else W.r[k] = { v: +t.value, t: Date.now() };
+  saveW(); renderWeak(); render(); weakBox.querySelector(k === 'n' ? '[data-wk=n]' : `[data-wk="${k}"]:checked`)?.focus({ preventScroll: true }); });
 box.addEventListener('change', e => { if (e.target.dataset.s === 'lim') { R.lim = +e.target.value; saveR(); render(); } });
 box.addEventListener('keydown', e => {
-  if (!FS || FS.i >= FS.q.length || SP || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('select, input')) return;
+  if (!FS || FS.i >= FS.q.length || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('select, input')) return;
   if (e.key === ' ' && e.target.dataset?.s !== 'flip') { e.preventDefault(); FS.fl = !FS.fl; render(); refocus(FS.fl ? '[data-r="4"]' : '[data-s=flip]'); }
   else if (FS.fl && '1234'.includes(e.key) && e.key) { rate([1, 3, 4, 5][+e.key - 1]); render(); refocus('[data-s=flip]'); }
 });
@@ -1715,11 +1838,11 @@ const onPlan = e => { const el = e.target, p = el.dataset.p; if (!p) return;
 document.addEventListener('change', e => { if (e.target.closest?.('#dayplan, #today') && e.target.dataset.p) onPlan(e); });
 dayBox?.addEventListener('click', e => { if (e.target.dataset?.p === 'restart') { P.start = T0(); saveP(); renderPlan(); render(); } });
 document.getElementById('exam')?.addEventListener('change', () => { renderPlan(); render(); });
-['mblex:answer', 'mblex:progress'].forEach(ev => document.addEventListener(ev, () => { if (!SP) render(); else { const w = box.querySelector('.td-tiles'); if (w) w.outerHTML = tiles(); renderReady(); } }));
+['mblex:answer', 'mblex:progress'].forEach(ev => document.addEventListener(ev, () => { render(); if (!SP) renderWeak(); }));
 
-render(); renderPlan();
-window.MBLEX_STUDY = { sm2, gen, ics, readiness, weakest,
-  rateCard: (id, q) => { rateId(id, q); A.prog(); if (!SP && !FS) render(); else renderReady(); },
+render(); renderPlan(); renderWeak();
+window.MBLEX_STUDY = { sm2, gen, ics, readiness, weakest, focus, weak: goWeak,
+  rateCard: (id, q) => { rateId(id, q); A.prog(); if (!FS) render(); else renderReady(); },
   preview: (id, q) => ivl(sm2(R.c[id], q).i),
   isDue: id => !!R.c[id] && R.c[id].d <= T0() };
 document.dispatchEvent(new Event('mblex:srs')); // app.js redraws the area list with due counts
@@ -1923,7 +2046,7 @@ const box = document.getElementById('sync');
 if (!box || !CFG.clientId) return; // not configured: stay hidden, nothing loads from Google
 
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const KEYS = { guide: 'mblex-guide-v1', atlas: 'mblex-atlas-v1', bodymap: 'mblex-bodymap-v1', stars: 'mblex-stars-v1', srs: 'mblex-srs-v1', stats: 'mblex-stats-v1', plan: 'mblex-plan-v1' };
+const KEYS = { guide: 'mblex-guide-v1', atlas: 'mblex-atlas-v1', bodymap: 'mblex-bodymap-v1', stars: 'mblex-stars-v1', srs: 'mblex-srs-v1', stats: 'mblex-stats-v1', plan: 'mblex-plan-v1', weak: 'mblex-weak-v1' };
 const MK = 'mblex-sync-v1'; // this device's sync record: file id, folder name, last synced copy
 const FILE = 'mblex-progress.json';
 const SCOPE = 'https://www.googleapis.com/auth/drive.file';
@@ -1946,8 +2069,8 @@ const merge3 = (base, a, b, path = []) => {
   if (same(a, b)) return a;
   if (same(a, base)) return b;
   if (same(b, base)) return a;
-  // a flashcard's schedule (srs.c.<id>) or a question's answer record (stats.q.<id>) is one unit: the more recent review wins whole
-  if (isObj(a) && isObj(b) && path.length === 3 && ((path[0] === 'srs' && path[1] === 'c') || (path[0] === 'stats' && path[1] === 'q'))) return (b.t || 0) > (a.t || 0) ? b : a;
+  // a flashcard's schedule (srs.c.<id>), a question's answer record (stats.q.<id>) or an area's self-rating (weak.r.<id>) is one unit: the more recent one wins whole
+  if (isObj(a) && isObj(b) && path.length === 3 && ((path[0] === 'srs' && path[1] === 'c') || (path[0] === 'stats' && path[1] === 'q') || (path[0] === 'weak' && path[1] === 'r'))) return (b.t || 0) > (a.t || 0) ? b : a;
   if (isObj(a) && isObj(b)) {
     const o = {}, bs = isObj(base) ? base : {};
     new Set([...Object.keys(a), ...Object.keys(b)]).forEach(k => {
@@ -2142,6 +2265,7 @@ window.MBLEX_SYNC = { merge3, afterReset }; // merge3 for tests
  * mock exam scores, matching and find-it bests, atlas and body map progress, and the
  * study plan's ticked days (the plan restarts from today).
  * Keeps: the exam date, study days, reminder time, session length, new cards a day,
+ * your weak-area confidence ratings,
  * device settings (motion, read-aloud) and, unless the box is ticked, starred items.
  *
  * Two steps (Reset progress, then Yes, reset) and no undo. With Google Drive sync on,

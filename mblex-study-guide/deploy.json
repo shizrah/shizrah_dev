@@ -1,12 +1,21 @@
 {
- "commit": "c796257f4de33922681a2a411e9cd2d1deb36de4",
- "short": "c796257",
- "message": "app: pin laptop tabs, label atlas controls, phone area picker, work-first Today on phones (#127)",
- "builtAt": "2026-12-13T14:53:49Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49123995687",
+ "commit": "572acc9cba671dbd3f2cedb1ce5675b7e1eb6d98",
+ "short": "572acc9",
+ "message": "app: weak-area practice on Practice with per-area confidence ratings (#134)",
+ "builtAt": "2026-12-14T15:42:59Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49324562011",
  "changed": true,
- "guideKB": 3156,
+ "guideKB": 3170,
  "history": [
+  {
+   "commit": "572acc9cba671dbd3f2cedb1ce5675b7e1eb6d98",
+   "short": "572acc9",
+   "message": "app: weak-area practice on Practice with per-area confidence ratings (#134)",
+   "builtAt": "2026-12-14T15:42:59Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49324562011",
+   "changed": true,
+   "guideKB": 3170
+  },
   {
    "commit": "c796257f4de33922681a2a411e9cd2d1deb36de4",
    "short": "c796257",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48787510599",
    "changed": true,
    "guideKB": 4389
-  },
-  {
-   "commit": "74a04f2b278b8fd50da98f7e8013cf8318a740b4",
-   "short": "74a04f2",
-   "message": "app: play/pause for animated diagrams and a reduce-motion toggle (#93)",
-   "builtAt": "2026-12-11T11:18:17Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48771504139",
-   "changed": true,
-   "guideKB": 4322
   }
  ]
 }
