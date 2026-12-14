@@ -1,12 +1,21 @@
 {
- "commit": "84062c15b43a8ec5043d59aa565bd10810598d3d",
- "short": "84062c1",
- "message": "app: reset dates and reset plan on the Plan view (#139)",
- "builtAt": "2026-12-14T17:26:32Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49347081618",
+ "commit": "f5162730ede3dc62c976c87dfb9037c9a5ae894b",
+ "short": "f516273",
+ "message": "app: let the user choose the plan start date instead of defaulting to today (#140)",
+ "builtAt": "2026-12-14T17:38:34Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49349697567",
  "changed": true,
- "guideKB": 1389,
+ "guideKB": 1390,
  "history": [
+  {
+   "commit": "f5162730ede3dc62c976c87dfb9037c9a5ae894b",
+   "short": "f516273",
+   "message": "app: let the user choose the plan start date instead of defaulting to today (#140)",
+   "builtAt": "2026-12-14T17:38:34Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49349697567",
+   "changed": true,
+   "guideKB": 1390
+  },
   {
    "commit": "84062c15b43a8ec5043d59aa565bd10810598d3d",
    "short": "84062c1",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48853041950",
    "changed": true,
    "guideKB": 5054
-  },
-  {
-   "commit": "45592bf553e8b1465845544eb12d51249a1428fa",
-   "short": "45592bf",
-   "message": "docs: reserve diagrams for 3D realism upgrades (#101)",
-   "builtAt": "2026-12-11T18:43:14Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48850123127",
-   "changed": true,
-   "guideKB": 4451
   }
  ]
 }
