@@ -1,12 +1,21 @@
 {
- "commit": "d45129885afaf3bb20adb0b959ab67dc8790093d",
- "short": "d451298",
- "message": "app: clearer diagram label practice and bigger tap targets (#143)",
- "builtAt": "2026-12-14T18:55:03Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49365479351",
+ "commit": "4a5527b8323141f66ca23251eb4642eeb450dca0",
+ "short": "4a5527b",
+ "message": "app: add About this guide disclaimer and footer note (#144)",
+ "builtAt": "2026-12-14T20:44:20Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49387875490",
  "changed": true,
- "guideKB": 1044,
+ "guideKB": 1047,
  "history": [
+  {
+   "commit": "4a5527b8323141f66ca23251eb4642eeb450dca0",
+   "short": "4a5527b",
+   "message": "app: add About this guide disclaimer and footer note (#144)",
+   "builtAt": "2026-12-14T20:44:20Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49387875490",
+   "changed": true,
+   "guideKB": 1047
+  },
   {
    "commit": "d45129885afaf3bb20adb0b959ab67dc8790093d",
    "short": "d451298",
@@ -265,15 +274,6 @@
    "message": "research: kin OpenStax replacement sources; ap OpenStax replacement sources (batch 1) (#106)",
    "builtAt": "2026-12-12T05:28:30Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48936223848",
-   "changed": true,
-   "guideKB": 2783
-  },
-  {
-   "commit": "13a115ecb839683133262472d1af2b1c86873b30",
-   "short": "13a115e",
-   "message": "review: path 60 items (#109)",
-   "builtAt": "2026-12-12T04:26:34Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48930535240",
    "changed": true,
    "guideKB": 2783
   }

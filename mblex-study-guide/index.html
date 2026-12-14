@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="d45129885afaf3bb20adb0b959ab67dc8790093d">
-<meta name="mblex-built" content="2026-12-14T18:54:27Z">
+<meta name="mblex-build" content="4a5527b8323141f66ca23251eb4642eeb450dca0">
+<meta name="mblex-built" content="2026-12-14T20:43:50Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
@@ -505,6 +505,17 @@ details.topic[open]{padding-bottom:18px}
 .savefail{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;background:color-mix(in srgb,var(--bad) 14%,var(--bg));border-bottom:2px solid var(--bad)}
 .savefail p,.nudge p{margin:0;flex:1 1 280px}
 .nudge{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--hd);border-radius:10px;background:var(--bg)}
+/* About this guide (disclaimer dialog) and the footer note */
+button.set-l{font:inherit;font-weight:600;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;cursor:pointer}
+.about{max-width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font-size:16px}
+.about::backdrop{background:rgba(0,0,0,.55)}
+.about h2{margin:0 0 10px;font-size:22px}
+.about p{margin:0 0 12px}
+.about form{display:flex;justify-content:flex-end;margin:6px 0 0}
+footer .disc{margin:0 0 10px}
+footer .disc strong{font-weight:600}
+footer .lnk{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;min-height:24px}
+footer .lnk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 </style>
 <style>
 /* Anatomy atlas (assets/js/atlas.js). Uses the main stylesheet's tokens: --ink, --mut, --line, --tile, --bg, --ok, --bad. */
@@ -597,8 +608,15 @@ html.rm .at-fig.rgn .rg.on path{animation:none}
     <div class="stat"><b>Pass/fail</b><span>no score shown</span></div>
     <div class="stat"><b>$265</b><span>per attempt</span></div>
   </div>
-  <div class="cd"><strong id="days">Set your exam date to start the countdown</strong><label for="exam">Exam date</label><input type="date" id="exam"><label class="rmt" title="Stops looping diagram animations, transitions and smooth scrolling on this device. Starts from your system setting."><input type="checkbox" id="rm"> Reduce motion</label><a href="#/settings" class="set-l" title="Google Drive sync and reset progress"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Sync &amp; reset</a></div>
+  <div class="cd"><strong id="days">Set your exam date to start the countdown</strong><label for="exam">Exam date</label><input type="date" id="exam"><label class="rmt" title="Stops looping diagram animations, transitions and smooth scrolling on this device. Starts from your system setting."><input type="checkbox" id="rm"> Reduce motion</label><button type="button" class="set-l ab-l" aria-haspopup="dialog" aria-controls="about"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>About</button><a href="#/settings" class="set-l" title="Google Drive sync and reset progress"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Sync &amp; reset</a></div>
 </div></header>
+<dialog id="about" class="about" aria-labelledby="about-h">
+  <h2 id="about-h">About this guide</h2>
+  <p>This is an independent study aid. It is not an official MBLEx study guide and is not affiliated with, endorsed by, or reviewed by the Federation of State Massage Therapy Boards (FSMTB) or any licensing board.</p>
+  <p>Content was compiled from publicly available, reputable sources, including the FSMTB MBLEx content outline, NCBI StatPearls, open-access textbooks, peer-reviewed research, government health agencies, and professional association materials. Each item lists its source. AI tools were used to research, draft, and check this material. Every item is cited, but errors may still exist, and exam content and state laws change.</p>
+  <p>Use this guide alongside official FSMTB materials and your school's curriculum. When something here conflicts with an official source, the official source is correct. Nothing here is medical or legal advice. Found a mistake? Use "Flag this item" to report it.</p>
+  <form method="dialog"><button class="btn pri" autofocus>Close</button></form>
+</dialog>
 
 <!-- the search bar is in the page from the start (assets/js/search.js wires it up), so nothing below it jumps when the script runs -->
 <section class="band find" aria-label="Search the guide"><div class="wrap" id="find"><div class="find-bar" role="search">
@@ -670,6 +688,7 @@ html.rm .at-fig.rgn .rg.on path{animation:none}
 
 <footer class="band alt"><div class="wrap">
   <div id="appbar"></div>
+  <p class="disc"><strong>Independent study aid, not affiliated with FSMTB. Built with AI assistance from cited, reputable sources. May contain errors. Always confirm with official materials.</strong> <button type="button" class="lnk ab-l" aria-haspopup="dialog" aria-controls="about">About this guide</button></p>
   Exam facts and weightings: <a href="https://fsmtb.org/wp-content/uploads/2026/09/MBLEx-Candidate-Handbook-2026.pdf">FSMTB MBLEx Candidate Handbook 2026</a> (effective Sept 17, 2026) and <a href="https://fsmtb.org/mblex-faqs/">FSMTB MBLEx FAQ</a>, checked Dec 10, 2026. Flashcards and questions are original practice material based on standard massage textbook content, not official FSMTB items. Illustrations and diagrams are original drawings unless a credit says otherwise. Check FSMTB for outline changes before your exam.
 </div></footer>
 
@@ -2656,6 +2675,21 @@ try {
   }
 } catch (e) {}
 render();
+})();
+</script>
+<script>
+/*
+ * About this guide: the disclaimer dialog (#about). Opened by the header "About" button and the
+ * footer "About this guide" link (both .ab-l). Native <dialog>: Esc and the Close button close it,
+ * focus returns to the button that opened it. A click on the backdrop also closes it.
+ */
+(() => {
+const d = document.getElementById('about');
+if (!d || typeof d.showModal !== 'function') return;
+let from = null;
+document.querySelectorAll('.ab-l').forEach(b => b.addEventListener('click', () => { from = b; d.showModal(); }));
+d.addEventListener('click', e => { if (e.target === d) d.close(); }); // the backdrop counts as the dialog itself
+d.addEventListener('close', () => { if (from) from.focus(); });
 })();
 </script>
 <script>
