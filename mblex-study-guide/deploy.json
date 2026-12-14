@@ -1,12 +1,21 @@
 {
- "commit": "d1f0f225aea4d34b318b60ad2a3cb3753d10b3ff",
- "short": "d1f0f22",
- "message": "app: count down to the picked exam date, not mid-April 2027 (#136)",
- "builtAt": "2026-12-14T16:30:29Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49334936804",
+ "commit": "a63a88c13224380855a55ad83c4e025e034b079a",
+ "short": "a63a88c",
+ "message": "app: fold the Progress tab into Study, Today, Practice and Atlas (#137)",
+ "builtAt": "2026-12-14T16:59:48Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49341291545",
  "changed": true,
- "guideKB": 3175,
+ "guideKB": 3181,
  "history": [
+  {
+   "commit": "a63a88c13224380855a55ad83c4e025e034b079a",
+   "short": "a63a88c",
+   "message": "app: fold the Progress tab into Study, Today, Practice and Atlas (#137)",
+   "builtAt": "2026-12-14T16:59:48Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49341291545",
+   "changed": true,
+   "guideKB": 3181
+  },
   {
    "commit": "d1f0f225aea4d34b318b60ad2a3cb3753d10b3ff",
    "short": "d1f0f22",
@@ -265,15 +274,6 @@
    "message": "fix: deploy skips a commit the live site already includes (#99)",
    "builtAt": "2026-12-11T14:07:36Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48798704372",
-   "changed": true,
-   "guideKB": 4442
-  },
-  {
-   "commit": "df75435359541d5f87110273b8960b79005c4486",
-   "short": "df75435",
-   "message": "app: six views, collapsible notes, Today as hub, one progress view (#97)",
-   "builtAt": "2026-12-11T13:57:35Z",
-   "ciRunUrl": "",
    "changed": true,
    "guideKB": 4442
   }

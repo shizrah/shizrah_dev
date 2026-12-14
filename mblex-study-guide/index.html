@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="d1f0f225aea4d34b318b60ad2a3cb3753d10b3ff">
-<meta name="mblex-built" content="2026-12-14T16:29:51Z">
+<meta name="mblex-build" content="a63a88c13224380855a55ad83c4e025e034b079a">
+<meta name="mblex-built" content="2026-12-14T16:59:18Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADlklEQVR4AexWWUhUURj+zpkxy4zSSM2m0UoaGxVarLSkjTJbHiJbDVqmiIogejB6SLOJCCKKsqLSiqLloaKkxVboRVsICsppoUVJzFEDSQstx9v5j3NlXK53pJnqocv5z/Kd/3zfN2fuPfdyeFw50dH9sszWHdvMcbezouKcIhQfhVNyCm7S8JBEq4Fsk3WWqzmoBIxlM4ZUkRQmwlclTHIKbtIgLZVYGsgeHDdTMbCbQjxSnfBby1gkaakm+FZzQkgzU075TVCDWOHIzzFZQ3kAmlYwxgZq5PkPFjvh4spyroAl+U+la2bS5mD4awZImzOwqK59+m+WtLn/6L1j/m9AdwfS9+/G2qsXsOJsHsTj2rqvy/IPSXzxkX0SU/PU3NStm2FOHCXnuqp0DYRbhsM0MgHDUpIRPzdNcsVMmgjL9CkSjxhhkZia16N3EAKDg5FsW46V5/LRJ7zrE13XgGQXVZ2zCmOWpIsekJixADSWg3bVrZ17cHzeUlS/+wBjYCDChse0y2g71DWgKIpc8exSAYZMGI/opLGInTENNJYT7nnZF1Va1hasv3EREVYLSh8/RdmTpwLVLroG1P/95fVbaPhah0W5e9HU0CgMXG1hZayl9ai5wQAyTveAOXG0x0zHrq4BIqJlPxsa8KLgBoIH9EdJ4V001n8juEPQX3A4bT6Kjp0ENxgQP2dmhxxPQNcAYy2/kHGOh6fO4uGJMyjOP+3J0aYfmWBFbOo0RI0bI/Hais+y1ap0DXgu/PKxDIXiJnO+fusJt+lPz9yEjOMHMXj0SLy59wDFedpmaaGugSOz05EdHY+a9x8pvzXqq2skfmDqHImpeZSrxrk1G9HU2CjntSpdA1oLfYX/uwZsOTZkHsv0SRCX1o5p7sCjm49QdK3IJ0Fc3TbgeOJA8fVinwRxaRoQB61Ta7IzfOo6G4JCQhBqGoT0XduRlLGwszSvMNLmTMFzdOMKNZlg7GFEQK+e6BsRDjqWYyenYFVeLiyTUrrBBJC2+CpGtwxAXMnLliAsZqjoAfTqNQQYUVtRCWol6GUlduA5N/5wHRX5tSK8Kpe32XF7Xy5eiPfBydUbUHTmPErEiXdl+y447j/wisOdVEvaPKfydSlzNdvc4B9rWLOykrTlY2gvf3WFuZTZ4h1a4XcHilJBWvZPjgLSkgaoYy93FBr49zhhwi6+Me4IrErEbxc3QZXkVBQ7aZCWG8cvAAAA//9rP/OVAAAABklEQVQDANrAp8QTa4hUAAAAAElFTkSuQmCC">
 <title>MBLEx study guide</title>
-<meta name="description" content="Interactive study guide for the MBLEx massage and bodywork licensing exam: seven weighted content areas, study notes, labelled diagrams with label quizzes, flashcards, quizzes, a timed practice test, progress tracking and a study plan.">
+<meta name="description" content="Interactive study guide for the MBLEx massage and bodywork licensing exam: seven weighted content areas, study notes, labelled diagrams with label quizzes, flashcards, quizzes, a timed practice test, progress tracking in every area and a study plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -347,13 +347,7 @@ details.topic[open]{padding-bottom:18px}
 .btn.sm{flex:none;min-height:36px;padding:4px 12px;font-size:14px}
 
 /* Progress view */
-.pg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:8px}
-.pg-col h3{margin:18px 0 6px}.pg-col h3:first-child{margin-top:0}
-.pg-col .td-bars{margin:12px 0}
-.mk-hist{margin:6px 0;padding-left:20px}
-#atlas .at-prog{display:none} /* shown on the Progress view instead */
 .at-sw{margin:14px 0 6px}
-@media(max-width:860px){.pg-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* phone area picker: every area visible as a wrapped chip instead of a sideways strip */
 @media(max-width:860px){
@@ -449,6 +443,40 @@ details.topic[open]{padding-bottom:18px}
   .wk-list .wk-r{grid-row:2;grid-column:1/-1;justify-self:start}
   .wk-r span{width:48px}
 }
+
+/* Dec 14 2026: the Progress view folded into the others */
+/* Study area list: exam weight beside the name, cards-learned bar under it */
+.nav .wt{font-weight:400;font-size:13px;color:var(--mut)}
+.nav .bar .track{flex:1;height:8px}
+@media(max-width:860px){.nav .bar .track{display:none}}
+/* the progress strip at the top of each area */
+.ps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px 24px;padding:14px 22px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--c) 6%,var(--bg))}
+.ps-i{display:grid;grid-template-columns:auto minmax(40px,1fr);gap:4px 10px;align-items:center;font-size:15px}
+.ps-k{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.ps .track{height:8px}
+.ps-v{grid-column:1/-1;color:var(--mut)}.ps-v b{color:var(--ink)}
+.ps-r .ps-v{grid-column:auto}
+.ps-r{grid-template-columns:auto minmax(0,1fr)}
+.ps-f{color:#a5281b}
+.ps .lnk{font-size:inherit;color:var(--ink);display:inline-block;min-height:24px}
+@media(max-width:600px){.ps{padding:12px 16px;gap:10px}}
+/* mock exam history on Practice */
+.mk{margin:8px 0 12px}
+.mk-hist{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px;max-width:520px;font-size:14px}
+.mk-hist li{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:10px;align-items:center;--c:var(--hd)}
+.mk-hist .track{height:8px}
+.mk-hist em{font-style:normal;color:var(--mut);white-space:nowrap}
+/* readiness by area on Today */
+.td-more{margin-top:6px}
+.td-more summary{cursor:pointer;font-weight:600;color:var(--hd);min-height:44px;display:flex;align-items:center}
+.td-more summary:focus-visible{outline:3px solid #2b59c3;outline-offset:2px}
+/* header link to Sync and reset */
+.set-l{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:600;min-height:44px;padding:0 4px;border-bottom:2px solid transparent}
+.set-l svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.set-l:hover,.set-l[aria-current=page]{border-bottom-color:#fff}
+.set-l:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#settings-band #sync,#settings-band #reset{max-width:720px}
+.mk-h{color:var(--ink)}
 </style>
 <style>
 /* Anatomy atlas (assets/js/atlas.js). Uses the main stylesheet's tokens: --ink, --mut, --line, --tile, --bg, --ok, --bad. */
@@ -541,7 +569,7 @@ html.rm .at-fig.rgn .rg.on path{animation:none}
     <div class="stat"><b>Pass/fail</b><span>no score shown</span></div>
     <div class="stat"><b>$265</b><span>per attempt</span></div>
   </div>
-  <div class="cd"><strong id="days"></strong><label for="exam">Exam date</label><input type="date" id="exam"><label class="rmt" title="Stops looping diagram animations, transitions and smooth scrolling on this device. Starts from your system setting."><input type="checkbox" id="rm"> Reduce motion</label></div>
+  <div class="cd"><strong id="days"></strong><label for="exam">Exam date</label><input type="date" id="exam"><label class="rmt" title="Stops looping diagram animations, transitions and smooth scrolling on this device. Starts from your system setting."><input type="checkbox" id="rm"> Reduce motion</label><a href="#/settings" class="set-l" title="Google Drive sync and reset progress"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Sync &amp; reset</a></div>
 </div></header>
 
 <section class="band find" aria-label="Search the guide"><div class="wrap" id="find"></div></section>
@@ -551,7 +579,6 @@ html.rm .at-fig.rgn .rg.on path{animation:none}
   <a href="#/study" data-v="study"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>Study</a>
   <a href="#/practice" data-v="practice"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/></svg>Practice</a>
   <a href="#/atlas" data-v="atlas"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2.5"/><path d="M5 9h14M12 9v6M12 15l-3 7M12 15l3 7"/></svg>Atlas</a>
-  <a href="#/progress" data-v="progress"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
   <a href="#/plan" data-v="plan"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan</a>
 </div></nav>
 
@@ -589,29 +616,20 @@ html.rm .at-fig.rgn .rg.on path{animation:none}
   </div>
 </div></section>
 
-<section class="band alt view" id="progress-band" data-view="progress" hidden><div class="wrap">
-  <h2>Your progress</h2>
-  <p class="mut" id="prog-note">Everything is saved in this browser only.</p>
-  <div class="pg-grid">
-    <div class="pg-col" id="ready"></div>
-    <div class="pg-col">
-      <h3>By content area</h3>
-      <p class="mut">Flashcards you rated Good or Easy the last time you saw them, and your best score on each area's quiz. A card counted here can still come due on Today, because spaced repetition brings learned cards back to keep them fresh.</p>
-      <div class="prog" id="prog"></div>
-      <h3>Anatomy atlas</h3>
-      <div class="prog" id="atlas-prog"></div>
-    </div>
-  </div>
-  <div id="sync"></div>
-  <div id="reset"></div>
-</div></section>
-
 <section class="band view" id="plan-band" data-view="plan" hidden><div class="wrap">
   <h2>Study plan to your exam</h2>
   <p class="mut">About 6 to 8 hours a week. Pick the day you start and your exam date; the phases and the day-by-day calendar below are built to fit between them, and the current phase is highlighted.</p>
   <div id="plan-dates"></div>
   <ol class="plan" id="plan"></ol>
   <div id="dayplan"></div>
+</div></section>
+
+<section class="band alt view" id="settings-band" data-view="settings" hidden><div class="wrap">
+  <h2>Sync and reset</h2>
+  <p class="mut" id="prog-note">Everything is saved in this browser only.</p>
+  <p class="mut">Your progress shows where you use it: each area's numbers at the top of that area in Study, readiness on Today, mock exam history on Practice and atlas progress on Atlas.</p>
+  <div id="sync"></div>
+  <div id="reset"></div>
 </div></section>
 </main>
 
@@ -977,8 +995,20 @@ const dgMode = {};
 // cards due today come from the SM-2 schedule in study.js (null until it has loaded)
 const isDue = id => !!window.MBLEX_STUDY?.isDue?.(id), dueN = d => d.k.filter(k => isDue(k.id)).length;
 // phones get a one-line area picker (select) in place of the wrapped area buttons; both stay in the DOM and CSS shows one
-const navPick = () => `<label class="nav-pick" style="--c:${D[cur].c}"><span class="mut">Content area</span><select id="nav-sel">${D.map((d, i) => { const n = dueN(d); return `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(d.s)} (${d.w}%)${n ? ` · ${n} due` : ''}</option>`; }).join('')}</select></label>`;
-const nav = () => { $('nav').innerHTML = navPick() + D.map((d, i) => { const n = dueN(d); return `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s}${n ? ` <span class="due">${n} due</span>` : ''}</span><span class="bar"><i style="width:${d.w * 5}%"></i><em>${d.w}%</em></span></button>`; }).join(''); };
+// progress per area: flashcards rated Good or Easy last time, and the last answer to each question (same rule as readiness)
+const learned = d => d.k.filter(c => S.kc[c.id]).length, pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const qStats = d => { const st = stats().q; let m = 0, ok = 0; d.q.forEach(q => { const r = st[q.id]; if (r) { m++; if (r.ok) ok++; } }); return { m, ok }; };
+const navPick = () => `<label class="nav-pick" style="--c:${D[cur].c}"><span class="mut">Content area</span><select id="nav-sel">${D.map((d, i) => { const n = dueN(d); return `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(d.s)} (${d.w}%) · ${pct(learned(d), d.k.length)}% learned${n ? ` · ${n} due` : ''}</option>`; }).join('')}</select></label>`;
+const nav = () => { $('nav').innerHTML = navPick() + D.map((d, i) => { const n = dueN(d), kp = pct(learned(d), d.k.length), q = qStats(d);
+  return `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s} <span class="wt">${d.w}%</span>${n ? ` <span class="due">${n} due</span>` : ''}</span><span class="bar"><span class="track"><i style="width:${kp}%"></i></span><em>${kp}% learned${q.m ? ` · ${pct(q.ok, q.m)}% right` : ''}</em></span></button>`; }).join(''); };
+// the progress strip at the top of each area: cards learned and due, question accuracy and misses, best quiz, self-rating
+const strip = d => { const N = x => esc(Math.round(Number(x)) || 0); // every number escaped: it is drawn as HTML
+  const k = learned(d), n = dueN(d), q = qStats(d), m = missCount(d), b = S.best[d.id], r = window.MBLEX_STUDY?.rating?.(d.id);
+  return `<div class="ps" role="group" aria-label="Your progress in ${d.n}">
+  <div class="ps-i"><span class="ps-k">Flashcards</span><span class="track" aria-hidden="true"><i style="width:${N(pct(k, d.k.length))}%"></i></span><span class="ps-v"><b>${N(k)}</b> of ${N(d.k.length)} learned${n ? ` · <button class="lnk" data-a="psdue">${N(n)} due today</button>` : ''}</span></div>
+  <div class="ps-i"><span class="ps-k">Questions</span><span class="track" aria-hidden="true"><i style="width:${q.m ? N(pct(q.ok, q.m)) : 0}%"></i></span><span class="ps-v">${q.m ? `<b>${N(pct(q.ok, q.m))}%</b> right · ${N(q.m)} of ${N(d.q.length)} answered` : 'None answered yet'}${b !== undefined ? ` · best quiz ${N(b)}%` : ''}${m ? ` · <button class="lnk" data-a="psmiss">${N(m)} to review</button>` : ''}</span></div>
+  ${r ? `<div class="ps-i ps-r"><span class="ps-k">Your rating</span><span class="ps-v">${r.v ? `<b>${esc(r.label)}</b> (${N(r.v)} of 5)` : 'Not rated'}${r.flag ? ` · <span class="ps-f">${esc(r.flag)}</span>` : ''} · <a href="#weak" class="lnk">${r.v ? 'Change' : 'Rate it'}</a></span></div>` : ''}</div>`; };
+const upStrip = () => { const w = $('panel').querySelector('.ps-w'); if (w) w.innerHTML = strip(D[cur]); };
 const startDeck = () => { const d = D[cur]; deck = sh(d.k.map((_, i) => i).filter(i => cf === 'learning' ? !S.kc[d.k[i].id] : cf === 'due' ? isDue(d.k[i].id) : true)); ci = 0; fl = false; };
 const startQuiz = misses => { const d = D[cur]; qz = newQuiz(sh(d.q.filter(q => !misses || S.miss[q.id])).map(q => mkQ(d, q)), misses); };
 const TABS = [['notes', 'Study notes'], ['diagrams', 'Diagrams'], ['cards', 'Flashcards'], ['match', 'Match'], ['quiz', 'Quiz']];
@@ -1035,11 +1065,12 @@ const body = () => {
 const panel = () => {
   const d = D[cur], p = $('panel'); p.style.setProperty('--c', d.c);
   p.innerHTML = `<div class="ph">${svg(d)}<div class="pt"><h2>${d.n}</h2><div class="meta">${d.w}% of the exam, about ${d.w} of 100 questions · ${pl(d.t.length, 'topic')} · ${pl(d.g.length, 'diagram')} · ${pl(d.k.length, 'flashcard')} · ${pl(d.q.length, 'quiz question')}</div>
-  <div class="tabs">${TABS.map(([t, l]) => `<button class="btn" data-t="${t}" aria-pressed="${tab === t}">${l}</button>`).join('')}</div></div></div><div class="pb">${body()}</div>`;
+  <div class="tabs">${TABS.map(([t, l]) => `<button class="btn" data-t="${t}" aria-pressed="${tab === t}">${l}</button>`).join('')}</div></div></div><div class="ps-w">${strip(d)}</div><div class="pb">${body()}</div>`;
   markHL(p); tapInit(p); onRender.forEach(f => f());
 };
 const onRender = [];
-const pick = i => { cur = i; if (!D[i].t.some(t => openT.has(t.id)) && D[i].t[0]) openT.add(D[i].t[0].id); startDeck(); startQuiz(); startMatch(); nav(); panel(); };
+const pick = i => { cur = Math.max(0, D.findIndex((_, j) => j === Number(i))); // a fresh index, not the select or button value
+  i = cur; if (!D[i].t.some(t => openT.has(t.id)) && D[i].t[0]) openT.add(D[i].t[0].id); startDeck(); startQuiz(); startMatch(); nav(); panel(); };
 $('nav').addEventListener('change', e => { if (e.target.id === 'nav-sel') { pick(+e.target.value); $('nav-sel')?.focus(); } });
 $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { pick(+b.dataset.i); if (innerWidth <= 860) $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('panel').addEventListener('toggle', e => { const t = e.target; if (!t.matches?.('details.topic')) return; if (t.open) openT.add(t.dataset.t); else openT.delete(t.dataset.t);
@@ -1061,6 +1092,8 @@ $('panel').addEventListener('click', e => {
   if (b.id === 'flip') { fl = !fl; panel(); $('flip').focus(); return; }
   if (b.dataset.o !== undefined && qz.ans < 0) { qz.ans = +b.dataset.o; const q = qz.qs[qz.i], ok = q.o[qz.ans].ok; if (ok) qz.right++; record(q, ok); panel(); return; }
   const a = b.dataset.a;
+  if (a === 'psdue') { tab = 'cards'; cf = 'due'; startDeck(); panel(); $('panel').querySelector('.pb')?.scrollIntoView({ block: 'nearest' }); return; }
+  if (a === 'psmiss') { tab = 'quiz'; startQuiz(true); panel(); $('panel').querySelector('.pb')?.scrollIntoView({ block: 'nearest' }); return; }
   if (a === 'dgm') { dgMode[b.dataset.g] = b.dataset.m; panel(); return; }
   if (a === 'topen' || a === 'tclose') { d.t.forEach(t => a === 'topen' ? openT.add(t.id) : openT.delete(t.id)); if (a === 'topen') openT.add(`${d.id}:facts`); else openT.delete(`${d.id}:facts`); }
   if (a === 'mnew') startMatch();
@@ -1078,9 +1111,8 @@ $('panel').addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (tab !== 'cards' || !deck.length || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, select, textarea, [contenteditable], #atlas, #test, figure')) return; if (e.key === ' ' && document.activeElement?.id === 'flip') return; if (fl && '1234'.includes(e.key) && e.key) { rateCard([1, 3, 4, 5][+e.key - 1]); panel(); return; } if (e.key === 'ArrowRight') { ci = (ci + 1) % deck.length; fl = false; panel(); } if (e.key === 'ArrowLeft') { ci = (ci - 1 + deck.length) % deck.length; fl = false; panel(); } });
 
-// progress
-const prog = () => { $('prog').innerHTML = D.map(d => { const k = d.k.filter(c => S.kc[c.id]).length, kp = d.k.length ? Math.round(k / d.k.length * 100) : 0, b = S.best[d.id], m = missCount(d);
-  return `<div class="pr" style="--c:${d.c}"><span class="nm">${d.s} <span class="mut">${d.w}%</span></span><div><div class="bar"><span class="track" style="flex:1"><i style="width:${kp}%"></i></span><em>${k}/${d.k.length} cards</em></div><div class="bar"><span class="track" style="flex:1"><i style="width:${b || 0}%"></i></span><em>${b === undefined ? 'no area quiz yet' : `best area quiz ${b}%`}${m ? ` · ${m} to review` : ''}</em></div></div></div>`; }).join(''); };
+// progress: shown in the area list and the strip at the top of the open area (there is no separate Progress view)
+const prog = () => { nav(); upStrip(); };
 
 // timed test: full exam (100, weighted like the MBLEx) or every question; plus untimed misses review
 let T = null, tick = null, MQ = null;
@@ -1108,14 +1140,20 @@ const ptHTML = () => { const p = ptSet(), cust = !PL.includes(p.n);
   <div class="row"><button class="btn pri" data-a="pstart"${p.a.length ? '' : ' disabled'}>Start partial exam</button></div></div>`; };
 const ptSync = () => { const el = $('pt'); if (!el) return; const p = ptSet(); el.querySelector('.pt-sum').innerHTML = ptSum(); el.querySelector('[data-a=pstart]').disabled = !p.a.length;
   el.querySelectorAll('[data-pt=a]').forEach(c => { c.checked = p.a.includes(c.value); }); };
+// mock exam history (full exams finished, not ended early), newest first
+const mockHist = () => { const ms = Object.entries(stats().mocks).sort((a, b) => b[0] - a[0]), dm = t => new Date(+t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  if (!ms.length) return `<p class="mut">${S.last ? `Last attempt: ${S.last}. ` : ''}Results show a rating per area, like the diagnostic report FSMTB sends after a failed attempt. Each full exam you finish is added to your history here.</p>`;
+  const p = m => Math.round(m.s / m.n * 100), [t0, m0] = ms[0], prev = ms[1]?.[1], dlt = prev ? p(m0) - p(prev) : null;
+  return `<div class="mk"><p class="mut"><strong class="mk-h">Mock exam history</strong> · latest ${p(m0)}% on ${dm(t0)}${dlt === null ? '' : dlt ? ` (${dlt > 0 ? 'up' : 'down'} ${Math.abs(dlt)} from the one before)` : ' (same as the one before)'}</p>
+  <ul class="mk-hist">${ms.slice(0, 8).map(([t, m]) => `<li><span>${dm(t)}</span><span class="track" aria-hidden="true"><i style="width:${p(m)}%"></i></span><em>${p(m)}% of ${m.n}${m.out ? ' · time ran out' : ''}</em></li>`).join('')}</ul>${ms.length > 8 ? `<p class="mut">And ${ms.length - 8} earlier.</p>` : ''}</div>`; };
 const tview = () => {
   const el = $('test'); $('practice-band')?.classList.toggle('running', !!(T && !T.done));
   if (MQ) { el.innerHTML = `<div class="test" style="--c:${MQ.qs[Math.min(MQ.i, MQ.qs.length - 1)]?.d.c || 'var(--ink)'}">${quizHTML(MQ, null)}${MQ.i >= MQ.qs.length || !MQ.qs.length ? '<div class="row"><button class="btn" data-a="mdone">Done</button></div>' : ''}</div>`; markHL(el); return; }
   if (!T) { const n = bank(), w = D.reduce((s, d) => s + Math.min(d.w, d.q.length), 0), m = missCount();
-    el.innerHTML = `<div class="test"><p><strong>Full exam: ${w} questions · ${Math.round(w * PER / 60)} minutes</strong></p><p class="mut">${w < 100 ? `Drawn by exam weight (up to 17 Assessment, 16 Ethics … 11 A&amp;P). The bank has ${n} questions so far, so this test is shorter than 100 until it grows.` : 'Drawn by exam weight: 17 Assessment, 16 Ethics, 15 Benefits, 15 Practice, 14 Pathology, 12 Kinesiology, 11 A&amp;P.'}</p><p class="mut">${S.last ? `Last attempt: ${S.last}` : 'Results show a rating per area, like the diagnostic report FSMTB sends after a failed attempt.'}</p><div class="row"><button class="btn pri" data-a="start">Start full exam</button><button class="btn" data-a="startall">Every question (${n})</button>${m ? `<button class="btn" data-a="mreview">Review misses (${m})</button>` : ''}</div></div>${ptHTML()}`; return; }
+    el.innerHTML = `<div class="test"><p><strong>Full exam: ${w} questions · ${Math.round(w * PER / 60)} minutes</strong></p><p class="mut">${w < 100 ? `Drawn by exam weight (up to 17 Assessment, 16 Ethics … 11 A&amp;P). The bank has ${n} questions so far, so this test is shorter than 100 until it grows.` : 'Drawn by exam weight: 17 Assessment, 16 Ethics, 15 Benefits, 15 Practice, 14 Pathology, 12 Kinesiology, 11 A&amp;P.'}</p>${mockHist()}<div class="row"><button class="btn pri" data-a="start">Start full exam</button><button class="btn" data-a="startall">Every question (${n})</button>${m ? `<button class="btn" data-a="mreview">Review misses (${m})</button>` : ''}</div></div>${ptHTML()}`; return; }
   if (T.done) { if (T.rev) { el.innerHTML = `<div class="test"><p class="q">Answer review</p><p class="mut">Every question from this test, with why each option is right or wrong.</p><ol class="rev">${T.qs.map((q, i) => `<li style="--c:${q.d.c}"><p class="mut">${q.d.s}${T.a[i] === undefined ? ' · not answered' : q.o[T.a[i]].ok ? ' · correct' : ' · missed'}</p>${q.dg ? fig(q.dg, 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${optsHTML(q, T.a[i] ?? -2)}</div><div class="why">${q.why}</div><div class="row">${star(q.id)}${flag(q, q.d.id)}</div></li>`).join('')}</ol><div class="row"><button class="btn pri" data-a="revclose">Back to results</button></div></div>`; return; }
     const per = D.map(d => { const qs = T.qs.filter(q => q.d === d); if (!qs.length) return ''; const r = T.qs.reduce((s, q, i) => s + (q.d === d && T.a[i] !== undefined && q.o[T.a[i]].ok ? 1 : 0), 0), p = Math.round(r / qs.length * 100); return `<li>${d.s}: ${r}/${qs.length}, ${p >= 75 ? 'Good' : p >= 60 ? 'Borderline' : 'Poor'}</li>`; }).join('');
-    el.innerHTML = `<div class="test">${T.part ? `<p class="mut">Partial exam · ${T.part}</p>` : ''}<p class="q">${T.score} of ${T.qs.length} correct (${Math.round(T.score / T.qs.length * 100)}%)${T.out ? ' · time ran out' : T.early ? ` · ended early with ${T.a.filter(x => x !== undefined).length} answered` : ''}</p><ul>${per}</ul><p class="mut">Good is 75% or more and Borderline 60 to 74% here; FSMTB doesn't publish its cut-offs. Unanswered questions count as wrong in this score. Every question you answered updates your readiness estimate (Today and Progress)${T.full && !T.early ? ', and this exam is added to your mock exam history' : T.full ? '. A full exam ended early is not added to your mock exam history' : ''}.</p><div class="row"><button class="btn pri" data-a="reset">Done</button><button class="btn" data-a="review">Review answers</button>${missCount() ? `<button class="btn" data-a="mreview">Review misses (${missCount()})</button>` : ''}</div></div>`; return; }
+    el.innerHTML = `<div class="test">${T.part ? `<p class="mut">Partial exam · ${T.part}</p>` : ''}<p class="q">${T.score} of ${T.qs.length} correct (${Math.round(T.score / T.qs.length * 100)}%)${T.out ? ' · time ran out' : T.early ? ` · ended early with ${T.a.filter(x => x !== undefined).length} answered` : ''}</p><ul>${per}</ul><p class="mut">Good is 75% or more and Borderline 60 to 74% here; FSMTB doesn't publish its cut-offs. Unanswered questions count as wrong in this score. Every question you answered updates your readiness estimate on Today and your numbers in each Study area${T.full && !T.early ? ', and this exam is added to your mock exam history' : T.full ? '. A full exam ended early is not added to your mock exam history' : ''}.</p><div class="row"><button class="btn pri" data-a="reset">Done</button><button class="btn" data-a="review">Review answers</button>${missCount() ? `<button class="btn" data-a="mreview">Review misses (${missCount()})</button>` : ''}</div></div>`; return; }
   const q = T.qs[T.i], s = T.nt ? 0 : Math.max(0, T.end - Date.now()) / 1000 | 0;
   el.innerHTML = `<div class="test" style="--c:${q.d.c}"><div class="row" style="margin:0 0 12px"><span class="mut">Question ${T.i + 1} of ${T.qs.length} · ${q.d.s}</span><span class="sp"></span>${T.nt ? '<span class="mut">Untimed</span>' : `<span class="timer" id="tm">${s / 60 | 0}:${String(s % 60).padStart(2, '0')}</span>`}</div>${q.dg ? fig(q.dg, q.hl ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${q.o.map((o, j) => `<button class="opt${T.a[T.i] === j ? ' sel' : ''}" data-o="${j}">${o.t}</button>`).join('')}</div><div class="row">${T.quit ? '<span class="mut">End now? Unanswered questions count as wrong.</span><button class="btn" data-a="tquit">End and score</button><button class="btn" data-a="tkeep">Keep going</button>' : '<button class="btn" data-a="tend">End test</button>'}<span class="sp"></span><button class="btn pri" data-a="tnext"${T.a[T.i] === undefined ? ' disabled' : ''}>${T.i + 1 < T.qs.length ? 'Next' : 'Finish'}</button></div></div>`;
   markHL(el);
@@ -1205,7 +1243,9 @@ window.MBLEX_APP = {
   next: () => { if (tab !== 'cards' || !deck.length) return false; ci = (ci + 1) % deck.length; fl = false; panel(); return ci !== 0; },
   quiz: (ids, label) => { if (T && !T.done) return false; T = null; clearInterval(tick); startList(ids, label); window.MBLEX_VIEWS?.reveal($('test')); $('test').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); return true; },
 };
-document.addEventListener('mblex:srs', () => { nav(); if (tab === 'cards') panel(); });
+document.addEventListener('mblex:srs', () => { nav(); if (tab === 'cards') panel(); else upStrip(); });
+// ratings change on Practice and answers on Today: bring the area list and strip up to date when Study opens
+document.addEventListener('mblex:view', e => { if (e.detail === 'study') prog(); });
 document.dispatchEvent(new Event('mblex:ready'));
 })();
 </script>
@@ -1795,32 +1835,32 @@ const act = (it, task) => {
 // what's still missing before readiness shows a number
 const notYet = r => r.N < 30 ? `Answer ${30 - r.N} more questions (or take a mock exam) for an estimate.`
   : `Your answers so far cover ${r.areas} of 7 areas. Answer at least ${MIN_PER} questions in ${MIN_AREAS - r.areas} more ${MIN_AREAS - r.areas === 1 ? 'area' : 'areas'} (or take a mock exam) for an estimate.`;
-const readyFull = r => {
-  const est = r.ok ? `<p class="big">${r.est}%<small> likely range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track: even the low end of the range clears the 75% target.' : r.est >= TARGET ? 'Close: your estimate clears the 75% target, but the range still dips under it.' : `Not there yet: aim for ${TARGET}% across the weighted areas.`}</p>`
+// readiness on Today: the estimate, and the per-area bars behind it in a fold that stays open across redraws
+let byOpen = false;
+const readyTile = () => { const r = readiness();
+  const short = r.ok ? `<p class="big">${r.est}%<small> range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track: even the low end of the range clears the 75% target.' : r.est >= TARGET ? 'Close: your estimate clears the 75% target, but the range still dips under it.' : `Not there yet: aim for ${TARGET}% across the weighted areas.`}</p>`
     : `<p class="big na">No estimate yet</p><p class="mut">${notYet(r)}</p>`;
-  return `<h3>Readiness estimate</h3>${est}
+  return `<section class="td" aria-labelledby="td-ready" id="ready"><h3 id="td-ready">Readiness</h3>${short}
+  <details class="td-more"${byOpen ? ' open' : ''}><summary>By area</summary>
     <ul class="td-bars">${r.as.map(a => `<li style="--c:${a.d.c}"><span>${a.d.s}</span><span class="track"><i style="width:${a.raw === null ? 0 : Math.round(a.raw * 100)}%"></i><b style="left:${TARGET}%"></b></span><em>${a.raw === null ? 'not yet' : `${Math.round(a.raw * 100)}% of ${a.m}`}</em></li>`).join('')}</ul>
-    <p class="mut">Weighted by the official outline (A&amp;P 11% up to Assessment 17%), using your last answer to each question. FSMTB doesn't publish a passing percentage, and these are original practice items, so treat 75% as a safety margin, not a guarantee.</p>
-    <h3>Mock exams</h3>${r.mocks.length ? `<ul class="mk-hist">${r.mocks.slice(0, 6).map(m => `<li>${new Date(m.t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}: ${m.pct}% of ${m.n}</li>`).join('')}</ul>` : `<p class="mut">No mock exam yet. <a href="#/practice" class="lnk">Take one</a> for a full-length baseline.</p>`}`;
-};
+    <p class="mut">Weighted by the official outline (A&amp;P 11% up to Assessment 17%), using your last answer to each question. The line marks 75%. FSMTB doesn't publish a passing percentage, and these are original practice items, so treat 75% as a safety margin, not a guarantee. Flashcards and quiz scores for each area are at the top of that area in <a href="#/study" class="lnk">Study</a>; mock exam history is on <a href="#/practice" class="lnk">Practice</a>.</p>
+  </details></section>`; };
 const tiles = () => {
-  const r = readiness(), it = todayItem();
-  const short = r.ok ? `<p class="big">${r.est}%<small> range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track for the 75% target.' : r.est >= TARGET ? 'Close to the 75% target.' : `Aim for ${TARGET}% across the weighted areas.`}</p>`
-    : `<p class="big na">No estimate yet</p><p class="mut">${notYet(r)}</p>`;
+  const it = todayItem();
   return `<div class="td-tiles">
   <section class="td" aria-labelledby="td-plan"><h3 id="td-plan">Today's plan</h3>${it ? `<p class="q">${it.title}</p><ul class="td-tasks">${it.tasks.map(s => `<li><span>${s}</span>${it.exam ? '' : act(it, s)}</li>`).join('')}</ul>${it.exam ? '' : `<label class="chk"><input type="checkbox" data-p="done" value="${it.date}"${P.done[it.date] ? ' checked' : ''}> Mark today done</label>`}` : `<p class="mut">${gen().length && T0() < examDate() ? 'Rest day. Clear any due flashcards if you feel like it.' : 'Set your exam date at the top of the page to build a plan.'}</p>`}<p><a href="#/plan" class="lnk">See the whole plan</a></p></section>
-  <section class="td" aria-labelledby="td-ready"><h3 id="td-ready">Readiness</h3>${short}<p><a href="#/progress" class="lnk">Progress by area</a></p></section>
+  ${readyTile()}
   </div>${weakLine()}`;
 };
 // Today's one-line shortcut to weak-area practice on the Practice view
 const weakLine = () => { const p = pool(), r = readiness(), top = p.as.slice(0, 3).map(a => `<strong style="color:color-mix(in srgb,${a.d.c} 70%,var(--ink))">${a.d.s}</strong>`).join(', ');
   return `<section class="td td-weak" aria-labelledby="td-weak"><h3 id="td-weak" class="vh">Weak-area practice</h3><p><span>${p.picked ? 'Your weak areas' : r.N ? 'Weakest right now' : 'Most heavily weighted'}: ${top}${p.as.length > 3 ? ` and ${p.as.length - 3} more` : ''}</span>
     <span class="td-weak-go"><button class="btn pri sm" style="--c:var(--hd)" data-s="sp">Start ${W.n} questions</button><a href="#weak" class="lnk">${Object.keys(W.r).some(rated) ? 'Change ratings' : 'Rate your areas'}</a></span></p></section>`; };
-const readyBox = document.getElementById('ready');
-const renderReady = () => { if (readyBox) readyBox.innerHTML = readyFull(readiness()); };
+const renderReady = () => { const el = box.querySelector('#ready'); if (el) el.outerHTML = readyTile(); };
+box.addEventListener('toggle', e => { if (e.target.matches?.('.td-more')) byOpen = e.target.open; }, true);
 const render = () => {
   box.innerHTML = `${tiles()}<section class="td td-work" aria-labelledby="td-work"><h3 id="td-work">Flashcards due today</h3>${cardsHTML()}</section>`;
-  A.markHL(box); renderReady();
+  A.markHL(box);
 };
 // ---------- weak-area practice (Practice view) ----------
 const pickHTML = () => { const p = pool(), n = Math.min(W.n, p.as.reduce((s, a) => s + a.d.q.length, 0));
@@ -1896,6 +1936,9 @@ document.getElementById('exam')?.addEventListener('change', () => { dErr = ''; r
 
 render(); renderDates(); renderPlan(); renderWeak();
 window.MBLEX_STUDY = { sm2, gen, ics, setStart, planStart: () => P.start, readiness, weakest, focus, weak: goWeak,
+  // self-rating for the progress strip in Study: {v: 0 (not rated) to 5, label, flag where scores disagree}
+  rating: id => { const a = areaStats().find(x => x.d.id === id); if (!a) return null; const v = [1, 2, 3, 4, 5].find(n => n === Number(rated(id))) || 0, mm = mismatch(a); // a plain 0 to 5, whatever was stored
+    return { v, label: RLAB[v] || '', flag: mm === 'low' ? `your score is ${Math.round(a.raw * 100)}%` : mm === 'high' ? `your score is ${Math.round(a.raw * 100)}%, maybe stronger than you think` : '' }; },
   rateCard: (id, q) => { rateId(id, q); A.prog(); if (!FS) render(); else renderReady(); },
   preview: (id, q) => ivl(sm2(R.c[id], q).i),
   isDue: id => !!R.c[id] && R.c[id].d <= T0() };
@@ -2313,7 +2356,7 @@ window.MBLEX_SYNC = { merge3, afterReset }; // merge3 for tests
 </script>
 <script>
 /*
- * Reset progress: puts every started activity back to zero (Progress view, #reset).
+ * Reset progress: puts every started activity back to zero (Sync and reset page, #/settings, #reset).
  *
  * Clears: flashcard schedules and "known" marks, question history and misses, quiz and
  * mock exam scores, matching and find-it bests, atlas and body map progress, and the
@@ -2375,7 +2418,7 @@ const reset = async alsoStars => {
   let how = 'off';
   try { how = window.MBLEX_SYNC?.afterReset ? await Promise.race([window.MBLEX_SYNC.afterReset(), new Promise(ok => setTimeout(() => ok('pending'), 8000))]) : 'off'; } catch (e) { how = 'pending'; }
   try { sessionStorage.setItem('mblex-reset-msg', how); } catch (e) {}
-  location.hash = '#/progress';
+  location.hash = '#/settings';
   location.reload(); // every module reloads its state from the cleared storage
 };
 
@@ -2633,17 +2676,19 @@ document.addEventListener('mblex:stars', () => { const sb = box.querySelector('[
 </script>
 <script>
 /*
- * Views: the page is split into six views (Today, Study, Practice, Atlas, Progress, Plan) shown one
- * at a time, with a tab bar on wide screens and a bottom bar on phones (styles.css .views).
+ * Views: the page is split into five views (Today, Study, Practice, Atlas, Plan) shown one at a time,
+ * plus a Sync and reset page (#/settings) opened from the header link rather than the bar, with a tab bar on wide screens and a bottom bar on phones (styles.css .views).
  * The address is #/<view>, so the back button and bookmarks work. Older links to an element id
  * (#dayplan, #topic-...) still work: the view that holds the element opens and it scrolls into view.
+ * The old Progress view was folded into the others (Dec 14 2026), so #/progress opens Study.
  *
  * Other scripts call window.MBLEX_VIEWS.reveal(el) before scrolling to something that may sit in a
  * hidden view (search results, atlas links, "start the mock exam" on Today). The Atlas view has two
  * panes, By structure (atlas.js) and By body region (bodymap.js); reveal() switches panes too.
  */
 (() => {
-const VIEWS = ['today', 'study', 'practice', 'atlas', 'progress', 'plan'];
+const VIEWS = ['today', 'study', 'practice', 'atlas', 'plan', 'settings'];
+const ALIAS = { progress: 'study' }; // retired views and where their content went
 const bar = document.getElementById('views'); if (!bar) return;
 const sec = {}; document.querySelectorAll('[data-view]').forEach(s => { sec[s.dataset.view] = s; });
 const panes = [...document.querySelectorAll('[data-atlas-pane]')], paneBtns = [...document.querySelectorAll('.at-sw [data-pane]')];
@@ -2658,19 +2703,17 @@ const toTop = () => { const fixed = getComputedStyle(bar).position === 'fixed';
   const y = fixed ? find.getBoundingClientRect().top + scrollY : bar.getBoundingClientRect().top + scrollY;
   if (fixed || scrollY > y) scrollTo({ top: y, behavior: 'auto' }); };
 
-const atlasProg = () => { const el = document.getElementById('atlas-prog'), A = window.MBLEX_ATLAS;
-  if (el) el.innerHTML = A?.progress ? A.progress() : '<p class="mut">The atlas is still loading.</p>'; };
-
 const show = (v, opts = {}) => {
+  if (ALIAS[v]) { v = ALIAS[v]; opts = { ...opts, hash: true, replace: true }; }
   if (!sec[v]) v = 'today';
   if (v !== cur) {
     VIEWS.forEach(n => { if (sec[n]) sec[n].hidden = n !== v; });
     bar.querySelectorAll('a[data-v]').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('a.set-l').forEach(a => { if (v === 'settings') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     cur = v; document.documentElement.dataset.on = v;
     if (opts.scroll !== false) toTop();
   }
-  if (v === 'progress') atlasProg();
-  if (opts.hash !== false && location.hash !== '#/' + v) history.pushState(null, '', '#/' + v);
+  if (opts.hash !== false && location.hash !== '#/' + v) history[opts.replace ? 'replaceState' : 'pushState'](null, '', '#/' + v);
   document.dispatchEvent(new CustomEvent('mblex:view', { detail: v }));
 };
 
@@ -2697,7 +2740,7 @@ const fromHash = () => {
 addEventListener('hashchange', fromHash);
 addEventListener('popstate', fromHash);
 bar.addEventListener('click', e => { const a = e.target.closest('a[data-v]'); if (!a) return; e.preventDefault(); show(a.dataset.v); });
-document.addEventListener('mblex:progress', () => { if (cur === 'progress') atlasProg(); });
+document.querySelectorAll('a.set-l').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show('settings'); }));
 
 window.MBLEX_VIEWS = { show: v => show(v), reveal, pane, current: () => cur };
 fromHash();
