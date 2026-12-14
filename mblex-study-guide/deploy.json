@@ -1,12 +1,21 @@
 {
- "commit": "a63a88c13224380855a55ad83c4e025e034b079a",
- "short": "a63a88c",
- "message": "app: fold the Progress tab into Study, Today, Practice and Atlas (#137)",
- "builtAt": "2026-12-14T16:59:48Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49341291545",
+ "commit": "195a657e40f229d045392880ea2f31cdcf7833c2",
+ "short": "195a657",
+ "message": "app: load diagrams when shown, non-blocking fonts, cleanup (#138)",
+ "builtAt": "2026-12-14T17:24:13Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49346519472",
  "changed": true,
- "guideKB": 3181,
+ "guideKB": 1387,
  "history": [
+  {
+   "commit": "195a657e40f229d045392880ea2f31cdcf7833c2",
+   "short": "195a657",
+   "message": "app: load diagrams when shown, non-blocking fonts, cleanup (#138)",
+   "builtAt": "2026-12-14T17:24:13Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49346519472",
+   "changed": true,
+   "guideKB": 1387
+  },
   {
    "commit": "a63a88c13224380855a55ad83c4e025e034b079a",
    "short": "a63a88c",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48829623680",
    "changed": true,
    "guideKB": 4451
-  },
-  {
-   "commit": "1029d4d3fe611709fe7bd00014fe073bd724d214",
-   "short": "1029d4d",
-   "message": "fix: deploy skips a commit the live site already includes (#99)",
-   "builtAt": "2026-12-11T14:07:36Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48798704372",
-   "changed": true,
-   "guideKB": 4442
   }
  ]
 }

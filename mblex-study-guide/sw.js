@@ -5,8 +5,8 @@
  * - The page itself and every same-origin file: network first. The browser revalidates
  *   with the server each time (cheap when nothing changed) and the copy saved here is
  *   only used when the network fails or takes longer than a few seconds to answer.
- * - Pictures under data/images/ (the live site ships them as separate files, listed in
- *   assets.json by scripts/build.py): saved once in their own cache that survives new
+ * - Pictures under data/images/ and diagrams under data/diagrams/ (the live site ships them as
+ *   separate files, listed in assets.json by scripts/build.py): saved once in their own cache that survives new
  *   versions, served from it at once and revalidated in the background. Once the page has
  *   loaded it asks the worker to fetch any it doesn't have yet, so every diagram works offline.
  * - Google Fonts: served from the saved copy, refreshed in the background.
@@ -15,7 +15,7 @@
  * reload when the live site is newer. VERSION is stamped by scripts/build.py; a new
  * version replaces this worker at once and deletes the old saved copies.
  */
-const VERSION = 'a63a88c13224';
+const VERSION = '195a657e40f2';
 const CACHE = 'mblex-' + VERSION, FONTS = 'mblex-fonts', IMG = 'mblex-img';
 const CORE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const WAIT = 4000; // ms to wait for the network before showing the saved copy
@@ -92,6 +92,6 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin || !u.href.startsWith(scope().href)) return;
   // the deploy record is the update check itself, and the agent dashboard has its own live data: never serve those saved
   if (u.pathname.endsWith('/deploy.json') || u.pathname.includes('/agents/')) return;
-  if (u.pathname.includes('/data/images/')) { e.respondWith(image(e)); return; }
+  if (u.pathname.includes('/data/images/') || u.pathname.includes('/data/diagrams/')) { e.respondWith(image(e)); return; }
   e.respondWith(networkFirst(e));
 });
