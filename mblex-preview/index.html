@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7d1f2b">
+<title>MBLEx study guide: phone preview</title>
+<style>
+/* Shows the live study guide inside phone frames so it can be clicked through on a laptop.
+   Each screen is an iframe at the phone's CSS viewport size, so the guide's phone layout
+   (media queries, bottom tab bar) is what renders. The frame is scaled down to fit the window;
+   scaling does not change the viewport the guide sees. */
+:root{color-scheme:light dark;--bg:light-dark(#f4efeb,#101115);--ink:light-dark(#16181d,#eceef2);--mut:light-dark(#5a5f6b,#a9aebb);
+  --line:light-dark(#ddd5cf,#2d2f37);--panel:light-dark(#fff,#1b1d24);--red:#7d1f2b;--btn:light-dark(#fff,#24262e)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 16px;background:var(--red);color:#fff}
+header h1{font-size:17px;margin:0 8px 0 0;font-weight:700;letter-spacing:-.01em}
+header a{color:#fff}
+.ctl{display:flex;align-items:center;gap:6px;font-size:14px}
+select,button{font:inherit;font-size:14px;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:8px;padding:5px 9px;cursor:pointer}
+header select,header button{border-color:transparent}
+button:hover,select:hover{filter:brightness(.95)}
+button:focus-visible,select:focus-visible{outline:2px solid #f5c26b;outline-offset:2px}
+.spacer{flex:1}
+main{flex:1;display:flex;justify-content:center;align-items:flex-start;gap:40px;padding:18px 16px 10px;flex-wrap:wrap;overflow:auto}
+.dev{display:flex;flex-direction:column;align-items:center;gap:8px}
+.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center}
+.bar .size{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums;min-width:74px;text-align:center}
+.box{position:relative}                 /* takes the scaled size in the layout */
+.phone{position:absolute;left:0;top:0;transform-origin:0 0;background:#0b0b0d;box-shadow:0 0 0 2px #3a3b40,0 18px 40px rgba(0,0,0,.35)}
+.screen{position:relative;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.status{flex:none;display:flex;align-items:center;justify-content:space-between;font:600 15px system-ui,sans-serif;color:#111;background:#fff;padding:0 28px}
+.status .icons{display:flex;gap:5px;align-items:center}
+.status i{display:inline-block;background:#111;border-radius:2px}
+iframe{display:block;border:0;background:#fff;flex:none}
+.nav{flex:none;background:#fff;display:flex;align-items:center;justify-content:center}
+.nav .pill{width:134px;height:5px;border-radius:3px;background:#111}
+.nav.android{gap:56px}
+.nav.android span{width:14px;height:14px;border:2px solid #444;border-radius:3px}
+.nav.android span:nth-child(2){border-radius:50%}
+.nav.android span:first-child{border:0;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:12px solid #444;border-radius:0}
+.island{position:absolute;left:50%;transform:translateX(-50%);background:#0b0b0d;border-radius:20px;z-index:2}
+.punch{position:absolute;left:50%;transform:translateX(-50%);background:#0b0b0d;border-radius:50%;z-index:2}
+.note{color:var(--mut);font-size:13px;text-align:center;padding:4px 16px 12px;margin:0}
+.narrow{display:none;padding:24px;text-align:center}
+@media (max-width:520px){main,.note{display:none}.narrow{display:block}}
+@media (prefers-color-scheme:dark){.status,.screen,.nav,iframe{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Phone preview</h1>
+  <label class="ctl">Open at
+    <select id="view">
+      <option value="today">Today</option><option value="study">Study</option><option value="practice">Practice</option>
+      <option value="atlas">Atlas</option><option value="progress">Progress</option><option value="plan">Plan</option>
+    </select>
+  </label>
+  <label class="ctl">Size
+    <select id="zoom"><option value="fit">Fit window</option><option value="1">100%</option><option value=".85">85%</option><option value=".7">70%</option><option value=".55">55%</option></select>
+  </label>
+  <button id="reloadAll" type="button">Reload both</button>
+  <span class="spacer"></span>
+  <a href="../mblex-study-guide/" target="_blank" rel="noopener">Open the real site</a>
+</header>
+<main id="stage"></main>
+<p class="note">Both phones run the live site at real phone screen sizes and share your saved progress with it.
+  A change in one phone shows in the other after a reload. Install and offline mode only work on a real phone.</p>
+<div class="narrow">You are already on a small screen. <a href="../mblex-study-guide/">Open the study guide</a> directly.</div>
+<script>
+'use strict';
+// CSS viewport sizes (width x height in portrait) as listed in Chrome DevTools' device toolbar.
+const MODELS = {
+  ios: [
+    {id: 'iphone14', name: 'iPhone 14 / 15', w: 390, h: 844},
+    {id: 'iphonepm', name: 'iPhone Pro Max', w: 430, h: 932},
+    {id: 'iphonese', name: 'iPhone SE', w: 375, h: 667, home: true}
+  ],
+  android: [
+    {id: 'pixel7', name: 'Pixel 7', w: 412, h: 915},
+    {id: 'galaxys8', name: 'Galaxy S8+', w: 360, h: 740},
+    {id: 'galaxyfold', name: 'Galaxy Z Fold 5 (folded)', w: 344, h: 882}
+  ]
+};
+const SITE = '../mblex-study-guide/';
+const devices = [
+  {kind: 'ios', label: 'iPhone', model: MODELS.ios[0], land: false},
+  {kind: 'android', label: 'Android', model: MODELS.android[0], land: false}
+];
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), viewSel = $('#view'), zoomSel = $('#zoom');
+
+// remember choices between visits
+const SAVE = 'mblex-preview-v1';
+try {
+  const s = JSON.parse(localStorage.getItem(SAVE) || '{}');
+  if (s.view) viewSel.value = s.view;
+  if (s.zoom) zoomSel.value = s.zoom;
+  (s.devices || []).forEach((d, i) => {
+    const m = devices[i] && MODELS[devices[i].kind].find(x => x.id === d.model);
+    if (m) { devices[i].model = m; devices[i].land = !!d.land; }
+  });
+} catch (e) { /* ignore a bad saved value */ }
+const save = () => { try { localStorage.setItem(SAVE, JSON.stringify({view: viewSel.value, zoom: zoomSel.value,
+  devices: devices.map(d => ({model: d.model.id, land: d.land}))})); } catch (e) {} };
+
+const BEZEL = 12;
+function geometry(d) {
+  const m = d.model, ios = d.kind === 'ios';
+  const vw = d.land ? m.h : m.w, vh = d.land ? m.w : m.h;
+  // the status bar and nav area sit outside the viewport, like a phone browser's own chrome
+  const status = d.land ? 0 : (ios ? (m.home ? 20 : 47) : 24);
+  const nav = ios ? (m.home ? 0 : (d.land ? 21 : 34)) : 40;
+  return {vw, vh, status, nav,
+    outerW: vw + 2 * BEZEL,
+    outerH: vh + status + nav + 2 * BEZEL,
+    radius: ios ? (m.home ? 38 : 54) : 34};
+}
+
+function build() {
+  stage.textContent = '';
+  devices.forEach((d, i) => {
+    const wrap = document.createElement('section');
+    wrap.className = 'dev';
+    wrap.setAttribute('aria-label', d.label + ' preview');
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    const sel = document.createElement('select');
+    sel.setAttribute('aria-label', d.label + ' model');
+    MODELS[d.kind].forEach(m => sel.add(new Option(m.name, m.id, false, m.id === d.model.id)));
+    sel.onchange = () => { d.model = MODELS[d.kind].find(m => m.id === sel.value); save(); render(i, true); };
+    const rot = button('Rotate', () => { d.land = !d.land; save(); render(i, true); });
+    const rel = button('Reload', () => reload(i));
+    const size = document.createElement('span'); size.className = 'size';
+    const box = document.createElement('div'); box.className = 'box';
+    bar.append(sel, rot, rel, size);
+    wrap.append(bar, box);
+    stage.append(wrap);
+    d.el = {box, size, rot};
+    render(i, false);
+  });
+  fit();
+}
+
+function button(text, fn) {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = fn; return b;
+}
+
+function siteUrl() { return SITE + '#/' + viewSel.value; }
+
+// keep the view the phone is on when its frame is rebuilt (rotate, model change)
+function currentUrl(d) {
+  try { const h = d.frame.contentWindow.location.hash; if (h) return SITE + h; } catch (e) {}
+  return siteUrl();
+}
+
+function render(i, keepPlace) {
+  const d = devices[i], g = geometry(d), ios = d.kind === 'ios';
+  const url = keepPlace && d.frame ? currentUrl(d) : siteUrl();
+  const phone = document.createElement('div');
+  phone.className = 'phone';
+  Object.assign(phone.style, {width: g.outerW + 'px', height: g.outerH + 'px', padding: BEZEL + 'px', borderRadius: g.radius + 'px'});
+  const screen = document.createElement('div');
+  screen.className = 'screen';
+  Object.assign(screen.style, {width: g.vw + 'px', height: (g.vh + g.status + g.nav) + 'px', borderRadius: (g.radius - BEZEL) + 'px'});
+  if (g.status) {
+    const st = document.createElement('div');
+    st.className = 'status';
+    st.style.height = g.status + 'px';
+    st.innerHTML = '<span>9:41</span><span class="icons"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px;border-radius:5px 5px 2px 2px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span>';
+    if (!ios) st.style.padding = '0 16px';
+    screen.append(st);
+    if (ios && !d.model.home) {
+      const isl = document.createElement('div'); isl.className = 'island';
+      Object.assign(isl.style, {top: (BEZEL + 11) + 'px', width: '120px', height: '34px'});
+      phone.append(isl);
+    } else if (!ios) {
+      const p = document.createElement('div'); p.className = 'punch';
+      Object.assign(p.style, {top: (BEZEL + 5) + 'px', width: '14px', height: '14px'});
+      phone.append(p);
+    }
+  }
+  const frame = document.createElement('iframe');
+  frame.title = d.label + ' screen showing the study guide';
+  frame.width = g.vw; frame.height = g.vh;
+  frame.src = url;
+  screen.append(frame);
+  if (g.nav) {
+    const nav = document.createElement('div');
+    nav.className = ios ? 'nav' : 'nav android';
+    nav.style.height = g.nav + 'px';
+    nav.innerHTML = ios ? '<span class="pill"></span>' : '<span></span><span></span><span></span>';
+    screen.append(nav);
+  }
+  phone.append(screen);
+  d.el.box.textContent = '';
+  d.el.box.append(phone);
+  d.frame = frame; d.phone = phone; d.g = g;
+  d.el.size.textContent = g.vw + ' × ' + g.vh;
+  d.el.rot.textContent = d.land ? 'Portrait' : 'Landscape';
+  fit();
+}
+
+function reload(i) {
+  const d = devices[i];
+  try { d.frame.contentWindow.location.reload(); } catch (e) { d.frame.src = currentUrl(d); }
+}
+
+function fit() {
+  const note = document.querySelector('.note').offsetHeight;
+  devices.forEach(d => {
+    if (!d.g) return;
+    const avail = window.innerHeight - (d.el.box.getBoundingClientRect().top + stage.scrollTop) - note - 14;
+    let s = zoomSel.value === 'fit' ? Math.min(1, Math.max(.35, avail / d.g.outerH)) : +zoomSel.value;
+    d.phone.style.transform = 'scale(' + s + ')';
+    d.el.box.style.width = Math.round(d.g.outerW * s) + 'px';
+    d.el.box.style.height = Math.round(d.g.outerH * s) + 'px';
+  });
+}
+
+viewSel.onchange = () => { save(); devices.forEach(d => { d.frame.src = siteUrl(); }); };
+zoomSel.onchange = () => { save(); fit(); };
+$('#reloadAll').onclick = () => devices.forEach((d, i) => reload(i));
+let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 80); });
+build();
+</script>
+</body>
+</html>

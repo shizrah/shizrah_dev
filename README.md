@@ -10,6 +10,7 @@ Development environment site, hosted on GitHub Pages.
 .
 ├── index.html              # Landing page
 ├── mblex-study-guide/      # MBLEx study guide (built from shizrah/mblex-study-guide)
+├── mblex-preview/          # The study guide inside iPhone and Android frames, for laptops
 ├── 404.html                # Custom not-found page
 ├── assets/css/style.css    # Shared styles
 ├── robots.txt              # Blocks indexing (dev environment)
