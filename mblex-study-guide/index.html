@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="5123e4e24cc43edc0915e5da38d87ec3957b63bf">
-<meta name="mblex-built" content="2026-12-14T16:17:02Z">
+<meta name="mblex-build" content="d1f0f225aea4d34b318b60ad2a3cb3753d10b3ff">
+<meta name="mblex-built" content="2026-12-14T16:29:51Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
@@ -951,7 +951,10 @@ document.addEventListener('keydown', e => { const f = e.target.closest?.(ZSEL); 
 // countdown
 const ex = $('exam'); ex.value = S.exam || '';
 const defaultExam = DATA.plan.examTargetDefault || '2027-04-15';
-const cd = () => { const dt = S.exam ? pd(S.exam) : pd(defaultExam); const n = Math.round((dt - today()) / 864e5); $('days').textContent = S.exam ? (n >= 0 ? `${n} days to your exam` : 'Exam date has passed') : `About ${n} days to mid-April 2027`; };
+// countdown from the exam date the person set; with none set, ask for one instead of guessing
+const cd = () => { const el = $('days'); if (!S.exam) { el.textContent = 'Set your exam date to start the countdown'; return; }
+  const n = Math.round((pd(S.exam) - today()) / 864e5), on = pd(S.exam).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  el.textContent = n > 1 ? `${n} days to your exam (${on})` : n === 1 ? `1 day to your exam (${on})` : n === 0 ? `Your exam is today (${on})` : `Your exam date (${on}) has passed`; };
 ex.addEventListener('change', () => { S.exam = ex.value || undefined; save(); cd(); plan(); }); cd();
 
 // shared quiz component (area quiz and misses review)

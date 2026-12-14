@@ -1,12 +1,21 @@
 {
- "commit": "5123e4e24cc43edc0915e5da38d87ec3957b63bf",
- "short": "5123e4e",
- "message": "app: let users pick the plan start date (#135)",
- "builtAt": "2026-12-14T16:17:38Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49332149658",
+ "commit": "d1f0f225aea4d34b318b60ad2a3cb3753d10b3ff",
+ "short": "d1f0f22",
+ "message": "app: count down to the picked exam date, not mid-April 2027 (#136)",
+ "builtAt": "2026-12-14T16:30:29Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49334936804",
  "changed": true,
  "guideKB": 3175,
  "history": [
+  {
+   "commit": "d1f0f225aea4d34b318b60ad2a3cb3753d10b3ff",
+   "short": "d1f0f22",
+   "message": "app: count down to the picked exam date, not mid-April 2027 (#136)",
+   "builtAt": "2026-12-14T16:30:29Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49334936804",
+   "changed": true,
+   "guideKB": 3175
+  },
   {
    "commit": "5123e4e24cc43edc0915e5da38d87ec3957b63bf",
    "short": "5123e4e",
@@ -267,15 +276,6 @@
    "ciRunUrl": "",
    "changed": true,
    "guideKB": 4442
-  },
-  {
-   "commit": "7c8aa9dab00cf3f27d0d86a7f96fe27858141c12",
-   "short": "7c8aa9d",
-   "message": "app: realistic 3D-rendered nerve plates with nerve-shaped hotspots (#98)",
-   "builtAt": "2026-12-11T13:50:00Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48795618938",
-   "changed": true,
-   "guideKB": 4427
   }
  ]
 }
