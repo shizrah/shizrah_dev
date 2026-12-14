@@ -1,12 +1,21 @@
 {
- "commit": "f5162730ede3dc62c976c87dfb9037c9a5ae894b",
- "short": "f516273",
- "message": "app: let the user choose the plan start date instead of defaulting to today (#140)",
- "builtAt": "2026-12-14T17:38:34Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49349697567",
+ "commit": "435234ef0e40de3230a243221c21530d55215f90",
+ "short": "435234e",
+ "message": "app: stop phone layout jump, load Atlas and Plan when opened, back up progress (#141)",
+ "builtAt": "2026-12-14T17:51:39Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49352438246",
  "changed": true,
- "guideKB": 1390,
+ "guideKB": 1042,
  "history": [
+  {
+   "commit": "435234ef0e40de3230a243221c21530d55215f90",
+   "short": "435234e",
+   "message": "app: stop phone layout jump, load Atlas and Plan when opened, back up progress (#141)",
+   "builtAt": "2026-12-14T17:51:39Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49352438246",
+   "changed": true,
+   "guideKB": 1042
+  },
   {
    "commit": "f5162730ede3dc62c976c87dfb9037c9a5ae894b",
    "short": "f516273",
@@ -265,15 +274,6 @@
    "message": "docs: end sprint, shift agents to review and polish (#104)",
    "builtAt": "2026-12-11T19:05:59Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48854132704",
-   "changed": true,
-   "guideKB": 5054
-  },
-  {
-   "commit": "4261e0b9a27db630e943b02d5a62f7a2462c42cd",
-   "short": "4261e0b",
-   "message": "diagram: realistic 3D lymph flow and movements; new major organs diagram (#103)",
-   "builtAt": "2026-12-11T18:59:25Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48853041950",
    "changed": true,
    "guideKB": 5054
   }
