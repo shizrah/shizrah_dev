@@ -1,12 +1,21 @@
 {
- "commit": "507ddce506fbec2c4fa32e59c948f0a1ddd2524b",
- "short": "507ddce",
- "message": "fix: dashboard animations toggle and same replay on every device (#149)",
- "builtAt": "2026-12-15T13:40:12Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49552888097",
+ "commit": "efc443d33b70adc0fb396785e6ef399b0625ef89",
+ "short": "efc443d",
+ "message": "diagram: realistic COPD positioning; realistic massage modality tree (#131)",
+ "builtAt": "2026-12-15T13:45:08Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49553817801",
  "changed": true,
- "guideKB": 1064,
+ "guideKB": 1071,
  "history": [
+  {
+   "commit": "efc443d33b70adc0fb396785e6ef399b0625ef89",
+   "short": "efc443d",
+   "message": "diagram: realistic COPD positioning; realistic massage modality tree (#131)",
+   "builtAt": "2026-12-15T13:45:08Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49553817801",
+   "changed": true,
+   "guideKB": 1071
+  },
   {
    "commit": "507ddce506fbec2c4fa32e59c948f0a1ddd2524b",
    "short": "507ddce",
@@ -265,15 +274,6 @@
    "message": "agents: add auditor agent and 12-hour site audit workflow (#115)",
    "builtAt": "2026-12-12T17:46:56Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49005597402",
-   "changed": true,
-   "guideKB": 3018
-  },
-  {
-   "commit": "b2281df601cf8b5c8c313c426bf90a1c6a8ec182",
-   "short": "b2281df",
-   "message": "fix: site-health fetches live pictures; record author on migrated items (#114)",
-   "builtAt": "2026-12-12T17:30:47Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49003955057",
    "changed": true,
    "guideKB": 3018
   }
