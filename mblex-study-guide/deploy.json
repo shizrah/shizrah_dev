@@ -1,12 +1,21 @@
 {
- "commit": "1060d33021b91f6e33debca45f8c8b6c98a065ee",
- "short": "1060d33",
- "message": "app: unselect atlas parts and fix Filter counts (#147)",
- "builtAt": "2026-12-14T22:14:30Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49405663028",
+ "commit": "522651e61e37b47413bc3c66b83f930b2b800a3a",
+ "short": "522651e",
+ "message": "review: eth 60 items (#130)",
+ "builtAt": "2026-12-15T04:21:19Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49462003600",
  "changed": true,
- "guideKB": 1055,
+ "guideKB": 1058,
  "history": [
+  {
+   "commit": "522651e61e37b47413bc3c66b83f930b2b800a3a",
+   "short": "522651e",
+   "message": "review: eth 60 items (#130)",
+   "builtAt": "2026-12-15T04:21:19Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49462003600",
+   "changed": true,
+   "guideKB": 1058
+  },
   {
    "commit": "1060d33021b91f6e33debca45f8c8b6c98a065ee",
    "short": "1060d33",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49002881407",
    "changed": true,
    "guideKB": 2998
-  },
-  {
-   "commit": "dee45e6fe43559277cb72bf28e10a73b4275fdd9",
-   "short": "dee45e6",
-   "message": "app: per-area due-today flashcard counts and deck (#112)",
-   "builtAt": "2026-12-12T08:38:29Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/48953106852",
-   "changed": true,
-   "guideKB": 2925
   }
  ]
 }
