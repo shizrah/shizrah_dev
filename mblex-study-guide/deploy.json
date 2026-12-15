@@ -1,12 +1,21 @@
 {
- "commit": "522651e61e37b47413bc3c66b83f930b2b800a3a",
- "short": "522651e",
- "message": "review: eth 60 items (#130)",
- "builtAt": "2026-12-15T04:21:19Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49462003600",
+ "commit": "3e4d656a81a4c40d247ea1ff31a165f5b9b31772",
+ "short": "3e4d656",
+ "message": "audit: 2026-12-15 asmt rationales q077-q088, 10 spot checks (#148)",
+ "builtAt": "2026-12-15T13:22:29Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49549395934",
  "changed": true,
- "guideKB": 1058,
+ "guideKB": 1064,
  "history": [
+  {
+   "commit": "3e4d656a81a4c40d247ea1ff31a165f5b9b31772",
+   "short": "3e4d656",
+   "message": "audit: 2026-12-15 asmt rationales q077-q088, 10 spot checks (#148)",
+   "builtAt": "2026-12-15T13:22:29Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49549395934",
+   "changed": true,
+   "guideKB": 1064
+  },
   {
    "commit": "522651e61e37b47413bc3c66b83f930b2b800a3a",
    "short": "522651e",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49003667501",
    "changed": true,
    "guideKB": 3016
-  },
-  {
-   "commit": "38b5c094807b6bb14a5b8b0a246c8ed8860ea1b9",
-   "short": "38b5c09",
-   "message": "atlas: deep-muscle, pelvis and ossicle plates; noPlate reasons; 5 missing rationales (#113)",
-   "builtAt": "2026-12-12T17:20:33Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49002881407",
-   "changed": true,
-   "guideKB": 2998
   }
  ]
 }
