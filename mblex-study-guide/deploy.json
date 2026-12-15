@@ -1,12 +1,21 @@
 {
- "commit": "3e4d656a81a4c40d247ea1ff31a165f5b9b31772",
- "short": "3e4d656",
- "message": "audit: 2026-12-15 asmt rationales q077-q088, 10 spot checks (#148)",
- "builtAt": "2026-12-15T13:22:29Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49549395934",
+ "commit": "507ddce506fbec2c4fa32e59c948f0a1ddd2524b",
+ "short": "507ddce",
+ "message": "fix: dashboard animations toggle and same replay on every device (#149)",
+ "builtAt": "2026-12-15T13:40:12Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49552888097",
  "changed": true,
  "guideKB": 1064,
  "history": [
+  {
+   "commit": "507ddce506fbec2c4fa32e59c948f0a1ddd2524b",
+   "short": "507ddce",
+   "message": "fix: dashboard animations toggle and same replay on every device (#149)",
+   "builtAt": "2026-12-15T13:40:12Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49552888097",
+   "changed": true,
+   "guideKB": 1064
+  },
   {
    "commit": "3e4d656a81a4c40d247ea1ff31a165f5b9b31772",
    "short": "3e4d656",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49003955057",
    "changed": true,
    "guideKB": 3018
-  },
-  {
-   "commit": "fb7feca73a2e82e5d12ba490bb08d126bc5bae8c",
-   "short": "fb7feca",
-   "message": "ci: Bump the actions group across 1 directory with 4 updates (#74)",
-   "builtAt": "2026-12-12T17:27:46Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49003667501",
-   "changed": true,
-   "guideKB": 3016
   }
  ]
 }
