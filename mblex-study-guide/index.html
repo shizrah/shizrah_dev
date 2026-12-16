@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="3ca0360c8c489a3250027171c821b221e4372c92">
-<meta name="mblex-built" content="2026-12-16T04:27:41Z">
+<meta name="mblex-build" content="2c29eccdc07237d091b07464b5f389ee81c6c6c5">
+<meta name="mblex-built" content="2026-12-16T08:36:51Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
@@ -901,7 +901,7 @@ const D = DATA.areas.slice().sort((a, b) => b.weight - a.weight || a.order - b.o
   id: a.id, n: esc(a.name), s: esc(a.short), w: a.weight, c: esc(a.color),
   t: (a.topics || []).filter(live).map(x => ({ ...x, title: esc(x.title), body: (x.body || []).map(esc) })),
   f: a.facts.filter(live).map(x => esc(x.text)),
-  k: a.flashcards.filter(live).map(x => ({ id: x.id, f: esc(x.front), b: esc(x.back), dg: x.diagram, hl: x.highlight, st: x.status, rb: x.reviewedBy, raw: x.front, tf: x.front, tb: x.back })),
+  k: a.flashcards.filter(live).map(x => ({ id: x.id, f: esc(x.front), b: esc(x.back), dg: x.diagram, hl: x.highlight, st: x.status, rb: x.reviewedBy, tg: Array.isArray(x.tags) ? x.tags : [], raw: x.front, tf: x.front, tb: x.back })),
   q: a.questions.filter(live).map(x => ({ id: x.id, stem: esc(x.stem), options: x.options.map(esc), notes: x.options.map(o => RN[x.id]?.[o] ? esc(RN[x.id][o]) : ''), answer: x.answer, why: esc(x.explanation), dg: x.diagram, hl: x.highlight, st: x.status, rb: x.reviewedBy, raw: x.stem })),
   g: (DATA.diagrams || []).filter(d => d.area === a.id)
 }));
@@ -1218,7 +1218,11 @@ const strip = d => { const N = x => esc(Math.round(Number(x)) || 0); // every nu
   <div class="ps-i"><span class="ps-k">Questions</span><span class="track" aria-hidden="true"><i style="width:${q.m ? N(pct(q.ok, q.m)) : 0}%"></i></span><span class="ps-v">${q.m ? `<b>${N(pct(q.ok, q.m))}%</b> right · ${N(q.m)} of ${N(d.q.length)} answered` : 'None answered yet'}${b !== undefined ? ` · best quiz ${N(b)}%` : ''}${m ? ` · <button class="lnk" data-a="psmiss">${N(m)} to review</button>` : ''}</span></div>
   ${r ? `<div class="ps-i ps-r"><span class="ps-k">Your rating</span><span class="ps-v">${r.v ? `<b>${esc(r.label)}</b> (${N(r.v)} of 5)` : 'Not rated'}${r.flag ? ` · <span class="ps-f">${esc(r.flag)}</span>` : ''} · <a href="#weak" class="lnk">${r.v ? 'Change' : 'Rate it'}</a></span></div>` : ''}</div>`; };
 const upStrip = () => { const w = $('panel').querySelector('.ps-w'); if (w) w.innerHTML = strip(D[cur]); };
-const startDeck = () => { const d = D[cur]; deck = sh(d.k.map((_, i) => i).filter(i => cf === 'learning' ? !S.kc[d.k[i].id] : cf === 'due' ? isDue(d.k[i].id) : true)); ci = 0; fl = false; };
+const stars = () => window.MBLEX_STARS;
+const inCf = (k, f = cf) => f === 'learning' ? !S.kc[k.id] : f === 'due' ? isDue(k.id) : f === 'star' ? !!stars()?.has(k.id) : f.startsWith('tag:') ? k.tg.includes(f.slice(4)) : true;
+const startDeck = () => { const d = D[cur]; if (!cfOk(d)) cf = 'all'; deck = sh(d.k.map((_, i) => i).filter(i => inCf(d.k[i]))); ci = 0; fl = false; };
+const areaTags = d => [...new Set(d.k.flatMap(k => k.tg))].sort(); // tags a card carries in data/areas (none yet; chips appear once content has them)
+const cfOk = d => !cf.startsWith('tag:') || areaTags(d).includes(cf.slice(4));
 const startQuiz = misses => { const d = D[cur]; qz = newQuiz(sh(d.q.filter(q => !misses || S.miss[q.id])).map(q => mkQ(d, q)), misses); };
 const TABS = [['notes', 'Study notes'], ['diagrams', 'Diagrams'], ['cards', 'Flashcards'], ['match', 'Match'], ['quiz', 'Quiz']];
 // matching game: pair 6 flashcard fronts with their backs
@@ -1261,8 +1265,8 @@ const body = () => {
   if (tab === 'match') return matchHTML(d);
   if (tab === 'cards') {
     const known = d.k.filter(k => S.kc[k.id]).length;
-    const filt = `<div class="row" style="margin:0 0 8px"><button class="btn" data-a="all" aria-pressed="${cf === 'all'}">All cards (${d.k.length})</button><button class="btn" data-a="learning" aria-pressed="${cf === 'learning'}">Not known yet (${d.k.length - known})</button><button class="btn" data-a="due" aria-pressed="${cf === 'due'}">Due today (${dueN(d)})</button><span class="mut">${d.k.filter(x => x.st === 'reviewed').length} of ${d.k.length} reviewed</span></div><p class="mut" style="margin:0 0 14px">Your rating schedules the card in your daily flashcards on Today, the same as rating it there.</p>`;
-    if (!deck.length) return filt + `<p class="mut">${cf === 'learning' ? 'You rated every card here Good or Easy last time. Switch to All cards to keep reviewing.' : cf === 'due' ? `Nothing due in this area today.${window.MBLEX_STUDY?.isDue ? ' Cards you rate come back here on their due date.' : ''} Switch to All cards to study ahead.` : 'No flashcards in this area yet.'}</p>`;
+    const filt = `<div class="row" style="margin:0 0 8px"><button class="btn" data-a="all" aria-pressed="${cf === 'all'}">All cards (${d.k.length})</button><button class="btn" data-a="learning" aria-pressed="${cf === 'learning'}">Not known yet (${d.k.length - known})</button><button class="btn" data-a="due" aria-pressed="${cf === 'due'}">Due today (${dueN(d)})</button>${stars() ? `<button class="btn" data-a="starf" aria-pressed="${cf === 'star'}">Starred (${d.k.filter(k => stars().has(k.id)).length})</button>` : ''}${areaTags(d).map(t => `<button class="btn" data-a="tagf" data-tg="${esc(t)}" aria-pressed="${cf === 'tag:' + t}">${esc(t)} (${d.k.filter(k => k.tg.includes(t)).length})</button>`).join('')}<span class="mut">${d.k.filter(x => x.st === 'reviewed').length} of ${d.k.length} reviewed</span></div><p class="mut" style="margin:0 0 14px">Your rating schedules the card in your daily flashcards on Today, the same as rating it there.</p>`;
+    if (!deck.length) return filt + `<p class="mut">${cf === 'learning' ? 'You rated every card here Good or Easy last time. Switch to All cards to keep reviewing.' : cf === 'star' ? 'No starred cards in this area yet. Star a card while studying, then come back here to review just those.' : cf.startsWith('tag:') ? 'No cards with that tag in this area.' : cf === 'due' ? `Nothing due in this area today.${window.MBLEX_STUDY?.isDue ? ' Cards you rate come back here on their due date.' : ''} Switch to All cards to study ahead.` : 'No flashcards in this area yet.'}</p>`;
     const k = d.k[deck[ci]];
     return `${filt}${k.dg ? fig(k.dg, k.hl ? 'hl' : 'show', k.hl) : ''}<button class="flip${fl ? ' back' : ''}" id="flip" aria-live="polite">${fl ? k.b : k.f}<small>${fl ? 'Answer' : 'Tap to flip'}</small></button>
     <div class="row">${fl ? [[1, 'Again'], [3, 'Hard'], [4, 'Good'], [5, 'Easy']].map(([q, l]) => `<button class="btn${q === 4 ? ' pri' : ''}" data-a="rate" data-q="${q}">${l}${ivl(k.id, q)}</button>`).join('') : '<button class="btn pri" data-a="show">Show answer</button>'}<span class="sp"></span><button class="btn" data-a="shuffle">Shuffle</button>${star(k.id)}</div>
@@ -1310,6 +1314,8 @@ $('panel').addEventListener('click', e => {
   if (a === 'show') { fl = true; panel(); $('panel').querySelector('[data-a=rate][data-q="4"]')?.focus(); return; }
   if (a === 'rate') { rateCard(+b.dataset.q); panel(); $('flip')?.focus(); return; }
   if (a === 'all' || a === 'learning' || a === 'due') { cf = a; startDeck(); }
+  if (a === 'starf') { cf = 'star'; startDeck(); }
+  if (a === 'tagf') { cf = 'tag:' + b.dataset.tg; startDeck(); }
   if (a === 'shuffle') startDeck();
   if (a === 'next') { qz.i++; qz.ans = -1; if (qz.i >= qz.qs.length && !qz.misses) { const p = Math.round(qz.right / qz.qs.length * 100); S.best[d.id] = Math.max(S.best[d.id] || 0, p); save(); prog(); } if (qz.i >= qz.qs.length) prog(); }
   if (a === 'retry') startQuiz(qz.misses);

@@ -1,12 +1,21 @@
 {
- "commit": "3ca0360c8c489a3250027171c821b221e4372c92",
- "short": "3ca0360",
- "message": "review: ben 38 rationale entries (#151)",
- "builtAt": "2026-12-16T04:28:11Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49718045937",
+ "commit": "2c29eccdc07237d091b07464b5f389ee81c6c6c5",
+ "short": "2c29ecc",
+ "message": "app: filter flashcards by starred and tag (#153)",
+ "builtAt": "2026-12-16T08:37:22Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49754665328",
  "changed": true,
- "guideKB": 1072,
+ "guideKB": 1073,
  "history": [
+  {
+   "commit": "2c29eccdc07237d091b07464b5f389ee81c6c6c5",
+   "short": "2c29ecc",
+   "message": "app: filter flashcards by starred and tag (#153)",
+   "builtAt": "2026-12-16T08:37:22Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49754665328",
+   "changed": true,
+   "guideKB": 1073
+  },
   {
    "commit": "3ca0360c8c489a3250027171c821b221e4372c92",
    "short": "3ca0360",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026633533",
    "changed": true,
    "guideKB": 3145
-  },
-  {
-   "commit": "4a56b82feb8e12eb5b2afe3392cae63b151ea55f",
-   "short": "4a56b82",
-   "message": "app: add time travel to the agent dashboard's live board (#118)",
-   "builtAt": "2026-12-12T21:07:09Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026086989",
-   "changed": true,
-   "guideKB": 3018
   }
  ]
 }
