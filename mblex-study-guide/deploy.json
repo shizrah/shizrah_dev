@@ -1,12 +1,21 @@
 {
- "commit": "2c29eccdc07237d091b07464b5f389ee81c6c6c5",
- "short": "2c29ecc",
- "message": "app: filter flashcards by starred and tag (#153)",
- "builtAt": "2026-12-16T08:37:22Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49754665328",
+ "commit": "4d20a138d0b33ff73304db18d340456b09e7f3de",
+ "short": "4d20a13",
+ "message": "diagram: realistic seizure first aid; realistic business structures (#152)",
+ "builtAt": "2026-12-16T15:36:54Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49834226556",
  "changed": true,
- "guideKB": 1073,
+ "guideKB": 1074,
  "history": [
+  {
+   "commit": "4d20a138d0b33ff73304db18d340456b09e7f3de",
+   "short": "4d20a13",
+   "message": "diagram: realistic seizure first aid; realistic business structures (#152)",
+   "builtAt": "2026-12-16T15:36:54Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49834226556",
+   "changed": true,
+   "guideKB": 1074
+  },
   {
    "commit": "2c29eccdc07237d091b07464b5f389ee81c6c6c5",
    "short": "2c29ecc",
@@ -265,15 +274,6 @@
    "message": "agents: batch reviewer Perplexity checks, enforce the 6-run daily cap, record models (#119)",
    "builtAt": "2026-12-12T21:14:01Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026790775",
-   "changed": true,
-   "guideKB": 3145
-  },
-  {
-   "commit": "9f1e7e992e76e6a9fe1736d2198c3ef2e2cafbdd",
-   "short": "9f1e7e9",
-   "message": "content: coverage sprint, all 7 areas at target (#116)",
-   "builtAt": "2026-12-12T21:12:37Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026633533",
    "changed": true,
    "guideKB": 3145
   }
