@@ -1,12 +1,21 @@
 {
- "commit": "efc443d33b70adc0fb396785e6ef399b0625ef89",
- "short": "efc443d",
- "message": "diagram: realistic COPD positioning; realistic massage modality tree (#131)",
- "builtAt": "2026-12-15T13:45:08Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49553817801",
+ "commit": "3ca0360c8c489a3250027171c821b221e4372c92",
+ "short": "3ca0360",
+ "message": "review: ben 38 rationale entries (#151)",
+ "builtAt": "2026-12-16T04:28:11Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49718045937",
  "changed": true,
- "guideKB": 1071,
+ "guideKB": 1072,
  "history": [
+  {
+   "commit": "3ca0360c8c489a3250027171c821b221e4372c92",
+   "short": "3ca0360",
+   "message": "review: ben 38 rationale entries (#151)",
+   "builtAt": "2026-12-16T04:28:11Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49718045937",
+   "changed": true,
+   "guideKB": 1072
+  },
   {
    "commit": "efc443d33b70adc0fb396785e6ef399b0625ef89",
    "short": "efc443d",
@@ -265,15 +274,6 @@
    "message": "app: add time travel to the agent dashboard's live board (#118)",
    "builtAt": "2026-12-12T21:07:09Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026086989",
-   "changed": true,
-   "guideKB": 3018
-  },
-  {
-   "commit": "2204d7559a45807d894f366ded15a9ed42be8483",
-   "short": "2204d75",
-   "message": "agents: add auditor agent and 12-hour site audit workflow (#115)",
-   "builtAt": "2026-12-12T17:46:56Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49005597402",
    "changed": true,
    "guideKB": 3018
   }
