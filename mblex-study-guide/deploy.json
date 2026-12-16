@@ -1,12 +1,21 @@
 {
- "commit": "f108da022d7425df6026f204fe5c8da1f5d601c9",
- "short": "f108da0",
- "message": "Merge pull request #132 from shizrah/dependabot/github_actions/actions-674967a53d",
- "builtAt": "2026-12-16T15:47:33Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49836546330",
+ "commit": "12b43ad4ea526ec7df6d87cf7749bc2f62435b58",
+ "short": "12b43ad",
+ "message": "fix: remove unused script variables and stale doc references (#154)",
+ "builtAt": "2026-12-16T16:30:15Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49846112770",
  "changed": true,
  "guideKB": 1074,
  "history": [
+  {
+   "commit": "12b43ad4ea526ec7df6d87cf7749bc2f62435b58",
+   "short": "12b43ad",
+   "message": "fix: remove unused script variables and stale doc references (#154)",
+   "builtAt": "2026-12-16T16:30:15Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49846112770",
+   "changed": true,
+   "guideKB": 1074
+  },
   {
    "commit": "f108da022d7425df6026f204fe5c8da1f5d601c9",
    "short": "f108da0",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49122259273",
    "changed": true,
    "guideKB": 3148
-  },
-  {
-   "commit": "14ccde1767e3f3bc5b13ad4856e34319f8016590",
-   "short": "14ccde1",
-   "message": "agents: gate every run, thin the schedule, skip idle work (#121)",
-   "builtAt": "2026-12-12T22:51:45Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49036513207",
-   "changed": true,
-   "guideKB": 3145
   }
  ]
 }
