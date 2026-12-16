@@ -1,12 +1,21 @@
 {
- "commit": "4d20a138d0b33ff73304db18d340456b09e7f3de",
- "short": "4d20a13",
- "message": "diagram: realistic seizure first aid; realistic business structures (#152)",
- "builtAt": "2026-12-16T15:36:54Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49834226556",
+ "commit": "9ccf5cb644ef57534cc79a644751f8ce99969967",
+ "short": "9ccf5cb",
+ "message": "docs: licensing audit of sources and images for commercial use (#150)",
+ "builtAt": "2026-12-16T15:41:49Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49835412980",
  "changed": true,
  "guideKB": 1074,
  "history": [
+  {
+   "commit": "9ccf5cb644ef57534cc79a644751f8ce99969967",
+   "short": "9ccf5cb",
+   "message": "docs: licensing audit of sources and images for commercial use (#150)",
+   "builtAt": "2026-12-16T15:41:49Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49835412980",
+   "changed": true,
+   "guideKB": 1074
+  },
   {
    "commit": "4d20a138d0b33ff73304db18d340456b09e7f3de",
    "short": "4d20a13",
@@ -265,15 +274,6 @@
    "message": "docs: record the Sonnet switch line for writer, digest and freshness tasks (#120)",
    "builtAt": "2026-12-12T21:24:18Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49027848672",
-   "changed": true,
-   "guideKB": 3145
-  },
-  {
-   "commit": "b4a64c8a37491daf7e500724ec43502a8704f38c",
-   "short": "b4a64c8",
-   "message": "agents: batch reviewer Perplexity checks, enforce the 6-run daily cap, record models (#119)",
-   "builtAt": "2026-12-12T21:14:01Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49026790775",
    "changed": true,
    "guideKB": 3145
   }
