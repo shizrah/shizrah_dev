@@ -1,12 +1,21 @@
 {
- "commit": "72a6a2188dcff5dc273de7eaf694dbd1f580247a",
- "short": "72a6a21",
- "message": "audit: 2026-12-17 spot-check, reword path-q045 option (#156)",
- "builtAt": "2026-12-17T08:37:13Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50011325936",
+ "commit": "14e149f4be4c63bf4a5f67173f3c28c67f020c9f",
+ "short": "14e149f",
+ "message": "app: classic serif headings and plate rules (stage 1, no colour change) (#157)",
+ "builtAt": "2026-12-17T21:35:19Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50162605644",
  "changed": true,
- "guideKB": 1075,
+ "guideKB": 1076,
  "history": [
+  {
+   "commit": "14e149f4be4c63bf4a5f67173f3c28c67f020c9f",
+   "short": "14e149f",
+   "message": "app: classic serif headings and plate rules (stage 1, no colour change) (#157)",
+   "builtAt": "2026-12-17T21:35:19Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50162605644",
+   "changed": true,
+   "guideKB": 1076
+  },
   {
    "commit": "72a6a2188dcff5dc273de7eaf694dbd1f580247a",
    "short": "72a6a21",
@@ -265,15 +274,6 @@
    "message": "review: let reviewer merge rationale edits; soften asmt-q013 key (#125)",
    "builtAt": "2026-12-13T14:45:43Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49123166739",
-   "changed": true,
-   "guideKB": 3153
-  },
-  {
-   "commit": "16e702aec5477b85d2328d345694da7f3a079db5",
-   "short": "16e702a",
-   "message": "review: asmt 60 items (#123)",
-   "builtAt": "2026-12-13T14:41:03Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49122619360",
    "changed": true,
    "guideKB": 3153
   }

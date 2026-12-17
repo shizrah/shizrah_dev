@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="72a6a2188dcff5dc273de7eaf694dbd1f580247a">
-<meta name="mblex-built" content="2026-12-17T08:36:34Z">
+<meta name="mblex-build" content="14e149f4be4c63bf4a5f67173f3c28c67f020c9f">
+<meta name="mblex-built" content="2026-12-17T21:34:52Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load without blocking the first paint; system fonts show until they arrive -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
 <!-- which view the address opens, before first paint: the laptop header is smaller on every view but Today (styles.css), so setting it here stops a jump when views.js runs -->
 <script>document.documentElement.dataset.on = (/^#\/(today|study|practice|atlas|plan|settings)$/.exec(location.hash) || [, location.hash.length > 1 ? 'study' : 'today'])[1];</script>
 <style>
@@ -23,23 +23,22 @@
    IDEA a massage-school anatomy wall chart: colour-coded plates, one per exam area
    PICTURE seven original illustrated plates; the selected one drawn large over its working study panel
    COLOUR white ground, deep muscle-red header field, anatomy-chart inks per area (artery red, tendon orange, vein blue, nerve yellow)
-   TYPE Archivo 800 display + Source Sans 3 text
+   TYPE Source Serif 4 600/700 display (classic anatomy-text look) + Source Sans 3 text
    LAYOUT six views (Today, Study, Practice, Atlas, Progress, Plan) behind a tab bar, a fixed bottom bar on phones;
           Study: area list with weight bars left, panel right; phone: wrapped area chips above the panel */
 /* Metric-matched fallbacks: local Arial/Roboto resized to the web fonts' widths, so text doesn't reflow
    (layout shift) when the web fonts arrive. Values measured from the fonts' glyph widths against Arial. */
+@font-face{font-family:"Source Serif 4 fb";src:local("Georgia"),local("Gelasio"),local("Liberation Serif");font-weight:600 700;size-adjust:96%;ascent-override:96%;descent-override:30%;line-gap-override:0%}
 @font-face{font-family:"Source Sans 3 fb";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");font-weight:400;size-adjust:93.1%;ascent-override:110%;descent-override:43%;line-gap-override:0%}
 @font-face{font-family:"Source Sans 3 fb";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold");font-weight:600 700;size-adjust:92.3%;ascent-override:111%;descent-override:43.3%;line-gap-override:0%}
-@font-face{font-family:"Archivo fb";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold");font-weight:700;size-adjust:98.5%;ascent-override:89.1%;descent-override:21.3%;line-gap-override:0%}
-@font-face{font-family:"Archivo fb";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold");font-weight:800;size-adjust:103.7%;ascent-override:84.7%;descent-override:20.3%;line-gap-override:0%}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121317);--ink:light-dark(#16181d,#eceef2);--mut:light-dark(#5a5f6b,#a9aebb);--line:light-dark(#e6e1dd,#2d2f37);--tile:light-dark(#f7f1ed,#1d1f26);--hd:light-dark(#7d1f2b,#3d1018);--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Source Sans 3 fb",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,"Archivo fb",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px);font-weight:800}
-h2{font-size:clamp(26px,3.2vw,34px);font-weight:800}
+h1,h2,h3{font-family:"Source Serif 4","Source Serif 4 fb",Georgia,serif;letter-spacing:-.01em;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:700}
 h3{font-size:21px;font-weight:700}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -48,7 +47,7 @@ h3{font-size:21px;font-weight:700}
 .top p{margin:12px 0 0;max-width:60ch;color:#f5dfe2}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stat{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px}
-.stat b{display:block;font:800 26px/1.1 Archivo,"Archivo fb",sans-serif;white-space:nowrap}
+.stat b{display:block;font:700 26px/1.1 "Source Serif 4","Source Serif 4 fb",Georgia,serif;white-space:nowrap}
 .stat span{font-size:14px;color:#f5dfe2}
 .cd{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}
 .cd input{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;color-scheme:dark}
@@ -95,7 +94,7 @@ h3{font-size:21px;font-weight:700}
 .alt{background:var(--tile)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 .test{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg);margin-top:16px}
-.timer{font:800 22px Archivo,"Archivo fb",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.timer{font:700 22px "Source Serif 4","Source Serif 4 fb",Georgia,serif;white-space:nowrap;font-variant-numeric:tabular-nums}
 #practice-band.running .wrap>p{display:none}
 .pt-set{border:0;padding:0;margin:14px 0 0}.pt-set legend{font-weight:700;padding:0;margin-bottom:6px}
 .pt-opts,.pt-ar{display:flex;flex-wrap:wrap;gap:6px 18px}.pt-ar .chk input{accent-color:var(--c)}.pt-ar .chk{min-width:12em}
@@ -109,7 +108,7 @@ h3{font-size:21px;font-weight:700}
 .plan{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
 .plan li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:12px 14px;border-radius:12px}
 .plan li.now{background:var(--tile);outline:2px solid var(--hd)}
-.plan .d{font:700 17px Archivo,"Archivo fb",sans-serif;white-space:nowrap}
+.plan .d{font:700 17px "Source Serif 4","Source Serif 4 fb",Georgia,serif;white-space:nowrap}
 .plan p{margin:4px 0 0}
 footer{font-size:14px;color:var(--mut)}
 footer a{color:inherit}
@@ -250,7 +249,7 @@ figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
 .td h3{margin-bottom:10px}
 .td ul{margin:0 0 10px;padding-left:20px}
 .td-work{margin-top:16px}
-.big{font:800 40px/1 Archivo,"Archivo fb",sans-serif;margin:4px 0 8px}
+.big{font:700 40px/1 "Source Serif 4","Source Serif 4 fb",Georgia,serif;margin:4px 0 8px}
 .big small{display:block;font:400 15px "Source Sans 3","Source Sans 3 fb",sans-serif;color:var(--mut);margin-top:6px}
 .td-bars{list-style:none;padding:0!important;display:grid;gap:6px;font-size:14px}
 .td-bars li{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6.5em;gap:8px;align-items:center}
@@ -297,7 +296,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 /* search and starred (assets/js/search.js, stars.js) */
 .find{padding-top:clamp(16px,2.4vw,28px);padding-bottom:clamp(16px,2.4vw,28px);border-bottom:1px solid var(--line)}
 .find-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.find-l{font:800 20px/1 Archivo,"Archivo fb",system-ui,sans-serif}
+.find-l{font:700 20px/1 "Source Serif 4","Source Serif 4 fb",Georgia,serif}
 .find-bar input{flex:1 1 260px;font:inherit;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--mut);background:var(--bg);color:var(--ink)}
 .find-bar input:focus-visible,.find .btn:focus-visible,.hit summary:focus-visible{outline:3px solid #2b59c3;outline-offset:2px}
 .find-hint{margin:6px 0 0;font-size:14px}
@@ -528,6 +527,12 @@ footer .lnk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .srcs .src-hd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -24px 8px;padding:14px 24px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
 .srcs .src-hd h2{margin:0}
 .about h2:focus{outline:none}
+
+/* Classic plate details (no colour changes): printed-plate rule under the header, thin inner rule on panels, small-caps captions */
+.top{border-bottom:4px double rgba(255,255,255,.4)}
+.panel{border-radius:4px;box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px var(--line)}
+.stat{border-radius:3px}
+.views a{font-family:"Source Serif 4","Source Serif 4 fb",Georgia,serif}
 </style>
 <style>
 /* Anatomy atlas (assets/js/atlas.js). Uses the main stylesheet's tokens: --ink, --mut, --line, --tile, --bg, --ok, --bad. */
