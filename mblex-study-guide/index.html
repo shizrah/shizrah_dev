@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="14e149f4be4c63bf4a5f67173f3c28c67f020c9f">
-<meta name="mblex-built" content="2026-12-17T21:34:52Z">
+<meta name="mblex-build" content="dfb0144b219c9e86e6197b092ee9dc97ce098a55">
+<meta name="mblex-built" content="2026-12-17T21:39:47Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
@@ -907,7 +907,7 @@ const D = DATA.areas.slice().sort((a, b) => b.weight - a.weight || a.order - b.o
   t: (a.topics || []).filter(live).map(x => ({ ...x, title: esc(x.title), body: (x.body || []).map(esc) })),
   f: a.facts.filter(live).map(x => esc(x.text)),
   k: a.flashcards.filter(live).map(x => ({ id: x.id, f: esc(x.front), b: esc(x.back), dg: x.diagram, hl: x.highlight, st: x.status, rb: x.reviewedBy, tg: Array.isArray(x.tags) ? x.tags : [], raw: x.front, tf: x.front, tb: x.back })),
-  q: a.questions.filter(live).map(x => ({ id: x.id, stem: esc(x.stem), options: x.options.map(esc), notes: x.options.map(o => RN[x.id]?.[o] ? esc(RN[x.id][o]) : ''), answer: x.answer, why: esc(x.explanation), dg: x.diagram, hl: x.highlight, st: x.status, rb: x.reviewedBy, raw: x.stem })),
+  q: a.questions.filter(live).map(x => ({ id: x.id, stem: esc(x.stem), options: x.options.map(esc), notes: x.options.map(o => RN[x.id]?.[o] ? esc(RN[x.id][o]) : ''), answer: x.answer, why: esc(x.explanation), tg: Array.isArray(x.tags) ? x.tags : [], dg: x.diagram, hl: x.highlight, st: x.status, rb: x.reviewedBy, raw: x.stem })),
   g: (DATA.diagrams || []).filter(d => d.area === a.id)
 }));
 // review status badge and "flag this item" link (opens a prefilled GitHub issue labelled content-flag)
@@ -1191,7 +1191,7 @@ ex.addEventListener('change', () => { S.exam = ex.value || undefined; save(); cd
 
 // shared quiz component (area quiz and misses review)
 const quizHTML = (qz, d) => {
-  if (!qz.qs.length) return `<p class="mut">${qz.misses ? 'No missed questions to review. Nice work.' : 'No quiz questions in this area yet.'}</p>`;
+  if (!qz.qs.length) return `<p class="mut">${qz.misses ? 'No missed questions to review. Nice work.' : qz.part ? (qf === 'star' ? 'No starred questions in this area yet. Star a question after answering it, then come back here.' : 'No questions with that tag in this area.') : 'No quiz questions in this area yet.'}</p>`;
   if (qz.i >= qz.qs.length) { const p = Math.round(qz.right / qz.qs.length * 100);
     const left = missCount(d), redo = qz.misses && !qz.ids; // a misses review: "try again" and "review misses" were the same action
     return `<p class="q">You scored ${qz.right} of ${qz.qs.length} (${p}%).</p>${d && !qz.misses ? `<p class="mut">Best so far: ${S.best[d.id] ?? p}%</p>` : redo ? `<p class="mut">${left ? `${pl(left, 'question')} still to clear. A question leaves this list once you answer it correctly.` : 'Every missed question is cleared.'}</p>` : ''}<div class="row">${redo ? (left ? `<button class="btn pri" data-a="misses">Review remaining misses (${left})</button>` : '') + (d ? '<button class="btn" data-a="full">Take the full quiz</button>' : '')
@@ -1204,7 +1204,7 @@ const newQuiz = (qs, misses, label, ids) => ({ qs, misses, label, ids, i: 0, rig
 
 // nav + panel
 const openT = new Set();
-let cur = 0, tab = 'notes', deck = [], ci = 0, fl = false, qz = null, cf = 'all', MT = null; // cf: flashcard filter 'all' | 'learning' (not known yet) | 'due' (due today)
+let cur = 0, tab = 'notes', deck = [], ci = 0, fl = false, qz = null, cf = 'all', qf = 'all', MT = null; // cf: flashcard filter 'all' | 'learning' (not known yet) | 'due' (due today)
 const dgMode = {};
 // cards due today come from the SM-2 schedule in study.js (null until it has loaded)
 const isDue = id => !!window.MBLEX_STUDY?.isDue?.(id), dueN = d => d.k.filter(k => isDue(k.id)).length;
@@ -1228,7 +1228,10 @@ const inCf = (k, f = cf) => f === 'learning' ? !S.kc[k.id] : f === 'due' ? isDue
 const startDeck = () => { const d = D[cur]; if (!cfOk(d)) cf = 'all'; deck = sh(d.k.map((_, i) => i).filter(i => inCf(d.k[i]))); ci = 0; fl = false; };
 const areaTags = d => [...new Set(d.k.flatMap(k => k.tg))].sort(); // tags a card carries in data/areas (none yet; chips appear once content has them)
 const cfOk = d => !cf.startsWith('tag:') || areaTags(d).includes(cf.slice(4));
-const startQuiz = misses => { const d = D[cur]; qz = newQuiz(sh(d.q.filter(q => !misses || S.miss[q.id])).map(q => mkQ(d, q)), misses); };
+const inQf = q => qf === 'star' ? !!stars()?.has(q.id) : qf.startsWith('tag:') ? q.tg.includes(qf.slice(4)) : true;
+const qTags = d => [...new Set(d.q.flatMap(q => q.tg))].sort();
+const startQuiz = misses => { const d = D[cur]; if (qf.startsWith('tag:') && !qTags(d).includes(qf.slice(4))) qf = 'all'; qz = newQuiz(sh(d.q.filter(q => misses ? S.miss[q.id] : inQf(q))).map(q => mkQ(d, q)), misses); qz.part = !misses && qf !== 'all'; };
+const qFilt = d => `<div class="row" style="margin:0 0 8px"><button class="btn" data-a="qall" aria-pressed="${qf === 'all'}">All questions (${d.q.length})</button>${stars() ? `<button class="btn" data-a="qstar" aria-pressed="${qf === 'star'}">Starred (${d.q.filter(q => stars().has(q.id)).length})</button>` : ''}${qTags(d).map(t => `<button class="btn" data-a="qtag" data-tg="${esc(t)}" aria-pressed="${qf === 'tag:' + t}">${esc(t)} (${d.q.filter(q => q.tg.includes(t)).length})</button>`).join('')}</div>`;
 const TABS = [['notes', 'Study notes'], ['diagrams', 'Diagrams'], ['cards', 'Flashcards'], ['match', 'Match'], ['quiz', 'Quiz']];
 // matching game: pair 6 flashcard fronts with their backs
 const mm = t => `${t / 60 | 0}:${String(t % 60).padStart(2, '0')}`;
@@ -1278,7 +1281,7 @@ const body = () => {
     <div class="row"><span class="mut">Card ${ci + 1} of ${deck.length} · ${known} of ${d.k.length} known</span>${badge(k)}${flag(k, d.id)}</div><div id="au"></div>`;
   }
   const m = missCount(d);
-  return (qz.i === 0 && qz.ans < 0 && !qz.misses && m ? `<div class="row" style="margin:0 0 14px"><span class="mut">${m} missed question${m > 1 ? 's' : ''} in this area.</span><button class="btn" data-a="misses">Review misses</button></div>` : '') + quizHTML(qz, d);
+  return (!qz.misses ? qFilt(d) : '') + (qz.i === 0 && qz.ans < 0 && !qz.misses && m ? `<div class="row" style="margin:0 0 14px"><span class="mut">${m} missed question${m > 1 ? 's' : ''} in this area.</span><button class="btn" data-a="misses">Review misses</button></div>` : '') + quizHTML(qz, d);
 };
 const panel = () => {
   const d = D[cur], p = $('panel'); p.style.setProperty('--c', d.c);
@@ -1319,10 +1322,11 @@ $('panel').addEventListener('click', e => {
   if (a === 'show') { fl = true; panel(); $('panel').querySelector('[data-a=rate][data-q="4"]')?.focus(); return; }
   if (a === 'rate') { rateCard(+b.dataset.q); panel(); $('flip')?.focus(); return; }
   if (a === 'all' || a === 'learning' || a === 'due') { cf = a; startDeck(); }
+  if (a === 'qall' || a === 'qstar' || a === 'qtag') { qf = a === 'qall' ? 'all' : a === 'qstar' ? 'star' : 'tag:' + b.dataset.tg; startQuiz(); }
   if (a === 'starf') { cf = 'star'; startDeck(); }
   if (a === 'tagf') { cf = 'tag:' + b.dataset.tg; startDeck(); }
   if (a === 'shuffle') startDeck();
-  if (a === 'next') { qz.i++; qz.ans = -1; if (qz.i >= qz.qs.length && !qz.misses) { const p = Math.round(qz.right / qz.qs.length * 100); S.best[d.id] = Math.max(S.best[d.id] || 0, p); save(); prog(); } if (qz.i >= qz.qs.length) prog(); }
+  if (a === 'next') { qz.i++; qz.ans = -1; if (qz.i >= qz.qs.length && !qz.misses && !qz.part) { const p = Math.round(qz.right / qz.qs.length * 100); S.best[d.id] = Math.max(S.best[d.id] || 0, p); save(); prog(); } if (qz.i >= qz.qs.length) prog(); }
   if (a === 'retry') startQuiz(qz.misses);
   if (a === 'misses') startQuiz(true);
   if (a === 'full') startQuiz();
