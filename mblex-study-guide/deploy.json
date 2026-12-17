@@ -1,12 +1,21 @@
 {
- "commit": "7b490b172e975e1de5c51a5913630e41db83ef49",
- "short": "7b490b1",
- "message": "review: prac 48 items (#155)",
- "builtAt": "2026-12-17T04:29:49Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49975751488",
+ "commit": "72a6a2188dcff5dc273de7eaf694dbd1f580247a",
+ "short": "72a6a21",
+ "message": "audit: 2026-12-17 spot-check, reword path-q045 option (#156)",
+ "builtAt": "2026-12-17T08:37:13Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50011325936",
  "changed": true,
  "guideKB": 1075,
  "history": [
+  {
+   "commit": "72a6a2188dcff5dc273de7eaf694dbd1f580247a",
+   "short": "72a6a21",
+   "message": "audit: 2026-12-17 spot-check, reword path-q045 option (#156)",
+   "builtAt": "2026-12-17T08:37:13Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50011325936",
+   "changed": true,
+   "guideKB": 1075
+  },
   {
    "commit": "7b490b172e975e1de5c51a5913630e41db83ef49",
    "short": "7b490b1",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49122619360",
    "changed": true,
    "guideKB": 3153
-  },
-  {
-   "commit": "8dfe68577ac58f7541e6bc6a387b3f8a95aa0b57",
-   "short": "8dfe685",
-   "message": "audit: 2026-12-13 eth rationales, option-length balance, 10 spot checks (#124)",
-   "builtAt": "2026-12-13T14:40:23Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49122613153",
-   "changed": true,
-   "guideKB": 3151
   }
  ]
 }
