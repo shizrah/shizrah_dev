@@ -1,12 +1,21 @@
 {
- "commit": "dfb0144b219c9e86e6197b092ee9dc97ce098a55",
- "short": "dfb0144",
- "message": "app: starred and tag filters on the Quiz tab (#158)",
- "builtAt": "2026-12-17T21:40:18Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50163592161",
+ "commit": "905ebeeb7558ca04d6c57ca46aa23b7bd25d8008",
+ "short": "905ebee",
+ "message": "review: path 38 items (#161)",
+ "builtAt": "2026-12-18T04:29:16Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50224663337",
  "changed": true,
- "guideKB": 1077,
+ "guideKB": 1078,
  "history": [
+  {
+   "commit": "905ebeeb7558ca04d6c57ca46aa23b7bd25d8008",
+   "short": "905ebee",
+   "message": "review: path 38 items (#161)",
+   "builtAt": "2026-12-18T04:29:16Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50224663337",
+   "changed": true,
+   "guideKB": 1078
+  },
   {
    "commit": "dfb0144b219c9e86e6197b092ee9dc97ce098a55",
    "short": "dfb0144",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49123995687",
    "changed": true,
    "guideKB": 3156
-  },
-  {
-   "commit": "46dc42f210ba5310362edc9a8b844544f98a2724",
-   "short": "46dc42f",
-   "message": "app: big play button and speeds for dashboard time travel (#126)",
-   "builtAt": "2026-12-13T14:52:48Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49123913163",
-   "changed": true,
-   "guideKB": 3153
   }
  ]
 }
