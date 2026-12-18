@@ -1,12 +1,21 @@
 {
- "commit": "59f53d380cab2c82003fee7f13c79324b00de976",
- "short": "59f53d3",
- "message": "Merge pull request #162 from shizrah/claude/project-thread-jih1ia",
- "builtAt": "2026-12-18T15:42:35Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50328934985",
+ "commit": "e94693f5aa2dde374f8a2326c07fcbc4aee84f4c",
+ "short": "e94693f",
+ "message": "revert: classic serif headings and plate rules (#157) (#160)",
+ "builtAt": "2026-12-18T15:45:44Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50329537968",
  "changed": true,
  "guideKB": 1078,
  "history": [
+  {
+   "commit": "e94693f5aa2dde374f8a2326c07fcbc4aee84f4c",
+   "short": "e94693f",
+   "message": "revert: classic serif headings and plate rules (#157) (#160)",
+   "builtAt": "2026-12-18T15:45:44Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50329537968",
+   "changed": true,
+   "guideKB": 1078
+  },
   {
    "commit": "59f53d380cab2c82003fee7f13c79324b00de976",
    "short": "59f53d3",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49332149658",
    "changed": true,
    "guideKB": 3175
-  },
-  {
-   "commit": "572acc9cba671dbd3f2cedb1ce5675b7e1eb6d98",
-   "short": "572acc9",
-   "message": "app: weak-area practice on Practice with per-area confidence ratings (#134)",
-   "builtAt": "2026-12-14T15:42:59Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49324562011",
-   "changed": true,
-   "guideKB": 3170
   }
  ]
 }
