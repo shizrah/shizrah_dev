@@ -1,12 +1,21 @@
 {
- "commit": "0ea9605045b2f965bf439da6fa65088f18689da5",
- "short": "0ea9605",
- "message": "audit: 2026-12-19 clearer explanations, spot check (#165)",
- "builtAt": "2026-12-19T14:21:41Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50497951013",
+ "commit": "8e52862a686cd062066aade327a605c0c895f96e",
+ "short": "8e52862",
+ "message": "review: asmt 47 items (#164)",
+ "builtAt": "2026-12-19T14:34:10Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50499250850",
  "changed": true,
- "guideKB": 1079,
+ "guideKB": 1080,
  "history": [
+  {
+   "commit": "8e52862a686cd062066aade327a605c0c895f96e",
+   "short": "8e52862",
+   "message": "review: asmt 47 items (#164)",
+   "builtAt": "2026-12-19T14:34:10Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50499250850",
+   "changed": true,
+   "guideKB": 1080
+  },
   {
    "commit": "0ea9605045b2f965bf439da6fa65088f18689da5",
    "short": "0ea9605",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49341291545",
    "changed": true,
    "guideKB": 3181
-  },
-  {
-   "commit": "d1f0f225aea4d34b318b60ad2a3cb3753d10b3ff",
-   "short": "d1f0f22",
-   "message": "app: count down to the picked exam date, not mid-April 2027 (#136)",
-   "builtAt": "2026-12-14T16:30:29Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49334936804",
-   "changed": true,
-   "guideKB": 3175
   }
  ]
 }
