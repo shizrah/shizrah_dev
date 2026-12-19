@@ -1,12 +1,21 @@
 {
- "commit": "e3bd686e60d7901e38e5525ca7a409d0b0a7aa20",
- "short": "e3bd686",
- "message": "diagram: outlines for gait cycle, ROM, boundaries, sliding filament (#167)",
- "builtAt": "2026-12-19T16:19:41Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50509912283",
+ "commit": "9aae9f75a8698b7ae0c134ab882038a21be3c5f6",
+ "short": "9aae9f7",
+ "message": "app: rebuild Atlas By body region around endangerment sites, conditions, practice and a drill (#169)",
+ "builtAt": "2026-12-19T17:10:45Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50515158483",
  "changed": true,
- "guideKB": 1093,
+ "guideKB": 1135,
  "history": [
+  {
+   "commit": "9aae9f75a8698b7ae0c134ab882038a21be3c5f6",
+   "short": "9aae9f7",
+   "message": "app: rebuild Atlas By body region around endangerment sites, conditions, practice and a drill (#169)",
+   "builtAt": "2026-12-19T17:10:45Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50515158483",
+   "changed": true,
+   "guideKB": 1135
+  },
   {
    "commit": "e3bd686e60d7901e38e5525ca7a409d0b0a7aa20",
    "short": "e3bd686",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49352438246",
    "changed": true,
    "guideKB": 1042
-  },
-  {
-   "commit": "f5162730ede3dc62c976c87dfb9037c9a5ae894b",
-   "short": "f516273",
-   "message": "app: let the user choose the plan start date instead of defaulting to today (#140)",
-   "builtAt": "2026-12-14T17:38:34Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49349697567",
-   "changed": true,
-   "guideKB": 1390
   }
  ]
 }
