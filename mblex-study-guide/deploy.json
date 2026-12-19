@@ -1,12 +1,21 @@
 {
- "commit": "8e52862a686cd062066aade327a605c0c895f96e",
- "short": "8e52862",
- "message": "review: asmt 47 items (#164)",
- "builtAt": "2026-12-19T14:34:10Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50499250850",
+ "commit": "5438482213c48562ea465a02d7736a1e3888ce8a",
+ "short": "5438482",
+ "message": "app: Atlas View menu, drills, focus and 360 turn (mockup, draft) (#166)",
+ "builtAt": "2026-12-19T15:40:08Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50505909394",
  "changed": true,
- "guideKB": 1080,
+ "guideKB": 1093,
  "history": [
+  {
+   "commit": "5438482213c48562ea465a02d7736a1e3888ce8a",
+   "short": "5438482",
+   "message": "app: Atlas View menu, drills, focus and 360 turn (mockup, draft) (#166)",
+   "builtAt": "2026-12-19T15:40:08Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50505909394",
+   "changed": true,
+   "guideKB": 1093
+  },
   {
    "commit": "8e52862a686cd062066aade327a605c0c895f96e",
    "short": "8e52862",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49346519472",
    "changed": true,
    "guideKB": 1387
-  },
-  {
-   "commit": "a63a88c13224380855a55ad83c4e025e034b079a",
-   "short": "a63a88c",
-   "message": "app: fold the Progress tab into Study, Today, Practice and Atlas (#137)",
-   "builtAt": "2026-12-14T16:59:48Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49341291545",
-   "changed": true,
-   "guideKB": 3181
   }
  ]
 }
