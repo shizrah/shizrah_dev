@@ -1,12 +1,21 @@
 {
- "commit": "e94693f5aa2dde374f8a2326c07fcbc4aee84f4c",
- "short": "e94693f",
- "message": "revert: classic serif headings and plate rules (#157) (#160)",
- "builtAt": "2026-12-18T15:45:44Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50329537968",
+ "commit": "0ea9605045b2f965bf439da6fa65088f18689da5",
+ "short": "0ea9605",
+ "message": "audit: 2026-12-19 clearer explanations, spot check (#165)",
+ "builtAt": "2026-12-19T14:21:41Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50497951013",
  "changed": true,
- "guideKB": 1078,
+ "guideKB": 1079,
  "history": [
+  {
+   "commit": "0ea9605045b2f965bf439da6fa65088f18689da5",
+   "short": "0ea9605",
+   "message": "audit: 2026-12-19 clearer explanations, spot check (#165)",
+   "builtAt": "2026-12-19T14:21:41Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50497951013",
+   "changed": true,
+   "guideKB": 1079
+  },
   {
    "commit": "e94693f5aa2dde374f8a2326c07fcbc4aee84f4c",
    "short": "e94693f",
@@ -265,15 +274,6 @@
    "message": "app: count down to the picked exam date, not mid-April 2027 (#136)",
    "builtAt": "2026-12-14T16:30:29Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49334936804",
-   "changed": true,
-   "guideKB": 3175
-  },
-  {
-   "commit": "5123e4e24cc43edc0915e5da38d87ec3957b63bf",
-   "short": "5123e4e",
-   "message": "app: let users pick the plan start date (#135)",
-   "builtAt": "2026-12-14T16:17:38Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49332149658",
    "changed": true,
    "guideKB": 3175
   }
