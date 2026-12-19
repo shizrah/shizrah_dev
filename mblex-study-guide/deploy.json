@@ -1,12 +1,21 @@
 {
- "commit": "76de84bfe6482329f69a59dcaeb2754b5005093d",
- "short": "76de84b",
- "message": "ci: weekly workflow to prune finished branches (#168)",
- "builtAt": "2026-12-19T16:02:49Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50508124637",
+ "commit": "e3bd686e60d7901e38e5525ca7a409d0b0a7aa20",
+ "short": "e3bd686",
+ "message": "diagram: outlines for gait cycle, ROM, boundaries, sliding filament (#167)",
+ "builtAt": "2026-12-19T16:19:41Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50509912283",
  "changed": true,
  "guideKB": 1093,
  "history": [
+  {
+   "commit": "e3bd686e60d7901e38e5525ca7a409d0b0a7aa20",
+   "short": "e3bd686",
+   "message": "diagram: outlines for gait cycle, ROM, boundaries, sliding filament (#167)",
+   "builtAt": "2026-12-19T16:19:41Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50509912283",
+   "changed": true,
+   "guideKB": 1093
+  },
   {
    "commit": "76de84bfe6482329f69a59dcaeb2754b5005093d",
    "short": "76de84b",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49349697567",
    "changed": true,
    "guideKB": 1390
-  },
-  {
-   "commit": "84062c15b43a8ec5043d59aa565bd10810598d3d",
-   "short": "84062c1",
-   "message": "app: reset dates and reset plan on the Plan view (#139)",
-   "builtAt": "2026-12-14T17:26:32Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49347081618",
-   "changed": true,
-   "guideKB": 1389
   }
  ]
 }
