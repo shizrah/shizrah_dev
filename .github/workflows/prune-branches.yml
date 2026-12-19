@@ -1,0 +1,92 @@
+name: Prune stale branches
+
+# Deletes branches that are finished with, so the branch list stays short.
+# A branch is deleted only when ALL of these hold:
+#   - it isn't the default branch or a protected branch,
+#   - no open pull request uses it,
+#   - its last commit is older than MIN_AGE_DAYS,
+#   - and either every pull request from it is closed (merged or not) and the
+#     branch still points at the last PR's head commit (nothing pushed since),
+#     or it has no pull request and is fully contained in the default branch.
+# Branches listed in the `also` input are deleted if no open PR uses them
+# (for work that landed through another PR, e.g. a squash of the same files).
+# Approved by the owner on 2026-12-19. Same file as in shizrah/mblex-study-guide.
+
+on:
+  schedule:
+    - cron: "41 6 * * 0"  # Sundays 06:41 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "List what would be deleted without deleting"
+        type: boolean
+        default: true
+      also:
+        description: "Extra branch names to delete (space separated)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: prune-branches
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Prune
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+          ALSO: ${{ inputs.also }}
+          MIN_AGE_DAYS: "3"
+        run: |
+          set -euo pipefail
+          owner="${REPO%%/*}"
+          default=$(gh api "repos/$REPO" --jq .default_branch)
+          cutoff=$(date -u -d "-${MIN_AGE_DAYS} days" +%s)
+          branches=$(for p in $(seq 1 10); do gh api "repos/$REPO/branches?per_page=100&page=$p" --jq '.[] | select(.protected | not) | .name'; done | sort -u)
+          deleted=0; kept=0
+          {
+            echo "### Branch prune (dry run: $DRY_RUN)"
+            echo
+            echo "| Branch | Result | Why |"
+            echo "|---|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for b in $branches; do
+            [ "$b" = "$default" ] && continue
+            enc=$(jq -rn --arg s "$b" '$s|@uri')
+            prs=$(gh api "repos/$REPO/pulls?state=all&head=$owner:$enc&per_page=100&sort=created&direction=desc")
+            open=$(jq '[.[] | select(.state=="open")] | length' <<<"$prs")
+            n=$(jq 'length' <<<"$prs")
+            sha=$(gh api "repos/$REPO/branches/$enc" --jq .commit.sha)
+            when=$(gh api "repos/$REPO/commits/$sha" --jq .commit.committer.date)
+            age_ok=$([ "$(date -u -d "$when" +%s)" -lt "$cutoff" ] && echo 1 || echo 0)
+            why=""; del=0
+            if [ "$open" -gt 0 ]; then why="open PR"
+            elif [[ " $ALSO " == *" $b "* ]]; then del=1; why="listed in 'also'"
+            elif [ "$age_ok" = 0 ]; then why="last commit under ${MIN_AGE_DAYS} days old"
+            elif [ "$n" -gt 0 ]; then
+              head=$(jq -r '.[0].head.sha' <<<"$prs")
+              if [ "$head" = "$sha" ]; then del=1; why="PR closed ($(jq -r 'if .[0].merged_at then "merged" else "not merged" end' <<<"$prs"))"
+              else why="commits pushed after its PR closed"; fi
+            else
+              ahead=$(gh api "repos/$REPO/compare/$default...$enc" --jq .ahead_by)
+              if [ "$ahead" = 0 ]; then del=1; why="no PR, already in $default"
+              else why="no PR, $ahead commit(s) not in $default"; fi
+            fi
+            if [ "$del" = 1 ]; then
+              if [ "$DRY_RUN" = "true" ]; then res="would delete"
+              else gh api -X DELETE "repos/$REPO/git/refs/heads/$enc" >/dev/null && res="deleted"; fi
+              deleted=$((deleted+1))
+            else res="kept"; kept=$((kept+1)); fi
+            echo "| \`$b\` | $res | $why |" >> "$GITHUB_STEP_SUMMARY"
+            echo "$res: $b ($why)"
+          done
+          printf '\n%s removed, %s kept.\n' "$deleted" "$kept" | tee -a "$GITHUB_STEP_SUMMARY"
