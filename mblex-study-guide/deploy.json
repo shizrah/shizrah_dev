@@ -1,12 +1,21 @@
 {
- "commit": "5438482213c48562ea465a02d7736a1e3888ce8a",
- "short": "5438482",
- "message": "app: Atlas View menu, drills, focus and 360 turn (mockup, draft) (#166)",
- "builtAt": "2026-12-19T15:40:08Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50505909394",
+ "commit": "76de84bfe6482329f69a59dcaeb2754b5005093d",
+ "short": "76de84b",
+ "message": "ci: weekly workflow to prune finished branches (#168)",
+ "builtAt": "2026-12-19T16:02:49Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50508124637",
  "changed": true,
  "guideKB": 1093,
  "history": [
+  {
+   "commit": "76de84bfe6482329f69a59dcaeb2754b5005093d",
+   "short": "76de84b",
+   "message": "ci: weekly workflow to prune finished branches (#168)",
+   "builtAt": "2026-12-19T16:02:49Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50508124637",
+   "changed": true,
+   "guideKB": 1093
+  },
   {
    "commit": "5438482213c48562ea465a02d7736a1e3888ce8a",
    "short": "5438482",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49347081618",
    "changed": true,
    "guideKB": 1389
-  },
-  {
-   "commit": "195a657e40f229d045392880ea2f31cdcf7833c2",
-   "short": "195a657",
-   "message": "app: load diagrams when shown, non-blocking fonts, cleanup (#138)",
-   "builtAt": "2026-12-14T17:24:13Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49346519472",
-   "changed": true,
-   "guideKB": 1387
   }
  ]
 }
