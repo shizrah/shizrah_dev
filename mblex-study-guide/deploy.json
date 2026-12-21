@@ -1,12 +1,21 @@
 {
- "commit": "cb562cb7f427541d17672b42a0fde4c5b836ec00",
- "short": "cb562cb",
- "message": "Merge pull request #171 from shizrah/claude/project-thread-cp5nkl",
- "builtAt": "2026-12-21T16:13:47Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50842732678",
+ "commit": "70e5219fe373de0f6c86e19bec509a3ad4d1fc56",
+ "short": "70e5219",
+ "message": "Merge pull request #172 from shizrah/claude/project-thread-wlz3s1",
+ "builtAt": "2026-12-21T16:14:30Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50842792163",
  "changed": true,
  "guideKB": 1137,
  "history": [
+  {
+   "commit": "70e5219fe373de0f6c86e19bec509a3ad4d1fc56",
+   "short": "70e5219",
+   "message": "Merge pull request #172 from shizrah/claude/project-thread-wlz3s1",
+   "builtAt": "2026-12-21T16:14:30Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50842792163",
+   "changed": true,
+   "guideKB": 1137
+  },
   {
    "commit": "cb562cb7f427541d17672b42a0fde4c5b836ec00",
    "short": "cb562cb",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49387875490",
    "changed": true,
    "guideKB": 1047
-  },
-  {
-   "commit": "d45129885afaf3bb20adb0b959ab67dc8790093d",
-   "short": "d451298",
-   "message": "app: clearer diagram label practice and bigger tap targets (#143)",
-   "builtAt": "2026-12-14T18:55:03Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49365479351",
-   "changed": true,
-   "guideKB": 1044
   }
  ]
 }
