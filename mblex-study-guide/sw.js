@@ -15,7 +15,7 @@
  * reload when the live site is newer. VERSION is stamped by scripts/build.py; a new
  * version replaces this worker at once and deletes the old saved copies.
  */
-const VERSION = '9aae9f75a869';
+const VERSION = '808751b2a537';
 const CACHE = 'mblex-' + VERSION, FONTS = 'mblex-fonts', IMG = 'mblex-img';
 const CORE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const WAIT = 4000; // ms to wait for the network before showing the saved copy

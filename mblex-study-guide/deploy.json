@@ -1,12 +1,21 @@
 {
- "commit": "9aae9f75a8698b7ae0c134ab882038a21be3c5f6",
- "short": "9aae9f7",
- "message": "app: rebuild Atlas By body region around endangerment sites, conditions, practice and a drill (#169)",
- "builtAt": "2026-12-19T17:10:45Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50515158483",
+ "commit": "808751b2a537c450fc1c62aa1d3be8ab4f6906ae",
+ "short": "808751b",
+ "message": "audit: 2026-12-21 spot-check of 10 reviewed items (#174)",
+ "builtAt": "2026-12-21T16:08:56Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50841714817",
  "changed": true,
  "guideKB": 1135,
  "history": [
+  {
+   "commit": "808751b2a537c450fc1c62aa1d3be8ab4f6906ae",
+   "short": "808751b",
+   "message": "audit: 2026-12-21 spot-check of 10 reviewed items (#174)",
+   "builtAt": "2026-12-21T16:08:56Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50841714817",
+   "changed": true,
+   "guideKB": 1135
+  },
   {
    "commit": "9aae9f75a8698b7ae0c134ab882038a21be3c5f6",
    "short": "9aae9f7",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49355685430",
    "changed": true,
    "guideKB": 1043
-  },
-  {
-   "commit": "435234ef0e40de3230a243221c21530d55215f90",
-   "short": "435234e",
-   "message": "app: stop phone layout jump, load Atlas and Plan when opened, back up progress (#141)",
-   "builtAt": "2026-12-14T17:51:39Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49352438246",
-   "changed": true,
-   "guideKB": 1042
   }
  ]
 }
