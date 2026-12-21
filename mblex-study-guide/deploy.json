@@ -1,12 +1,21 @@
 {
- "commit": "808751b2a537c450fc1c62aa1d3be8ab4f6906ae",
- "short": "808751b",
- "message": "audit: 2026-12-21 spot-check of 10 reviewed items (#174)",
- "builtAt": "2026-12-21T16:08:56Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50841714817",
+ "commit": "cb562cb7f427541d17672b42a0fde4c5b836ec00",
+ "short": "cb562cb",
+ "message": "Merge pull request #171 from shizrah/claude/project-thread-cp5nkl",
+ "builtAt": "2026-12-21T16:13:47Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50842732678",
  "changed": true,
- "guideKB": 1135,
+ "guideKB": 1137,
  "history": [
+  {
+   "commit": "cb562cb7f427541d17672b42a0fde4c5b836ec00",
+   "short": "cb562cb",
+   "message": "Merge pull request #171 from shizrah/claude/project-thread-cp5nkl",
+   "builtAt": "2026-12-21T16:13:47Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50842732678",
+   "changed": true,
+   "guideKB": 1137
+  },
   {
    "commit": "808751b2a537c450fc1c62aa1d3be8ab4f6906ae",
    "short": "808751b",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49365479351",
    "changed": true,
    "guideKB": 1044
-  },
-  {
-   "commit": "7be4aa028447404c14263c87454d4757cc4b99a4",
-   "short": "7be4aa0",
-   "message": "app: hide diagram Find it mode behind a FIND_IT switch (#142)",
-   "builtAt": "2026-12-14T18:16:54Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49355685430",
-   "changed": true,
-   "guideKB": 1043
   }
  ]
 }
