@@ -1,12 +1,21 @@
 {
- "commit": "70e5219fe373de0f6c86e19bec509a3ad4d1fc56",
- "short": "70e5219",
- "message": "Merge pull request #172 from shizrah/claude/project-thread-wlz3s1",
- "builtAt": "2026-12-21T16:14:30Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50842792163",
+ "commit": "8148086eb1a03c3de57566aeddc593d7451a5784",
+ "short": "8148086",
+ "message": "review: ap 56 items (#175)",
+ "builtAt": "2026-12-22T04:29:27Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50972035882",
  "changed": true,
- "guideKB": 1137,
+ "guideKB": 1139,
  "history": [
+  {
+   "commit": "8148086eb1a03c3de57566aeddc593d7451a5784",
+   "short": "8148086",
+   "message": "review: ap 56 items (#175)",
+   "builtAt": "2026-12-22T04:29:27Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50972035882",
+   "changed": true,
+   "guideKB": 1139
+  },
   {
    "commit": "70e5219fe373de0f6c86e19bec509a3ad4d1fc56",
    "short": "70e5219",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49392389342",
    "changed": true,
    "guideKB": 1051
-  },
-  {
-   "commit": "4a5527b8323141f66ca23251eb4642eeb450dca0",
-   "short": "4a5527b",
-   "message": "app: add About this guide disclaimer and footer note (#144)",
-   "builtAt": "2026-12-14T20:44:20Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49387875490",
-   "changed": true,
-   "guideKB": 1047
   }
  ]
 }
