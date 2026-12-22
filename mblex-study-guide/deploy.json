@@ -1,12 +1,21 @@
 {
- "commit": "8148086eb1a03c3de57566aeddc593d7451a5784",
- "short": "8148086",
- "message": "review: ap 56 items (#175)",
- "builtAt": "2026-12-22T04:29:27Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50972035882",
+ "commit": "9b0bc6522ce47057a425de0f3cf9a73409bbd803",
+ "short": "9b0bc65",
+ "message": "diagram: outline hit areas for stretch reflex arc (#176)",
+ "builtAt": "2026-12-22T06:33:41Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50990864032",
  "changed": true,
  "guideKB": 1139,
  "history": [
+  {
+   "commit": "9b0bc6522ce47057a425de0f3cf9a73409bbd803",
+   "short": "9b0bc65",
+   "message": "diagram: outline hit areas for stretch reflex arc (#176)",
+   "builtAt": "2026-12-22T06:33:41Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50990864032",
+   "changed": true,
+   "guideKB": 1139
+  },
   {
    "commit": "8148086eb1a03c3de57566aeddc593d7451a5784",
    "short": "8148086",
@@ -265,15 +274,6 @@
    "message": "app: move 3D-render credits from under pictures to the Sources list (#146)",
    "builtAt": "2026-12-14T21:31:46Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49397355799",
-   "changed": true,
-   "guideKB": 1051
-  },
-  {
-   "commit": "ead104ec8c53754d41213a3713013a6419d728c9",
-   "short": "ead104e",
-   "message": "app: add a Sources list built from sources.json, linked from About and the footer (#145)",
-   "builtAt": "2026-12-14T21:12:03Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49392389342",
    "changed": true,
    "guideKB": 1051
   }
