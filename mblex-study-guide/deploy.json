@@ -1,12 +1,21 @@
 {
- "commit": "37b42c50a676a8a0c6bdb158b9330b05e7752d1d",
- "short": "37b42c5",
- "message": "app: quiz keyboard shortcuts (#177)",
- "builtAt": "2026-12-22T08:37:00Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51011849386",
+ "commit": "f410daed751bb45b7ec0f26b0201705b4279fca0",
+ "short": "f410dae",
+ "message": "review: ben 18 items (#178)",
+ "builtAt": "2026-12-23T04:31:19Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51247224633",
  "changed": true,
- "guideKB": 1140,
+ "guideKB": 1141,
  "history": [
+  {
+   "commit": "f410daed751bb45b7ec0f26b0201705b4279fca0",
+   "short": "f410dae",
+   "message": "review: ben 18 items (#178)",
+   "builtAt": "2026-12-23T04:31:19Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51247224633",
+   "changed": true,
+   "guideKB": 1141
+  },
   {
    "commit": "37b42c50a676a8a0c6bdb158b9330b05e7752d1d",
    "short": "37b42c5",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49462003600",
    "changed": true,
    "guideKB": 1058
-  },
-  {
-   "commit": "1060d33021b91f6e33debca45f8c8b6c98a065ee",
-   "short": "1060d33",
-   "message": "app: unselect atlas parts and fix Filter counts (#147)",
-   "builtAt": "2026-12-14T22:14:30Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49405663028",
-   "changed": true,
-   "guideKB": 1055
   }
  ]
 }
