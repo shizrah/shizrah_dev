@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="ad3be36e49cdca7286727051de641c30d8a53aba">
-<meta name="mblex-built" content="2026-12-24T04:31:16Z">
+<meta name="mblex-build" content="062d78341bc2303d0fa2cacd92e3a57fab85fc5b">
+<meta name="mblex-built" content="2026-12-24T08:42:57Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
@@ -1401,6 +1401,14 @@ document.addEventListener('keydown', e => { if (tab !== 'quiz' || !qz || e.altKe
   else if (qz.ans >= 0 && (e.key === 'n' || e.key === 'N' || e.key === 'Enter' || e.key === 'ArrowRight')) b = $('panel').querySelector('[data-a="next"]');
   if (b) { e.preventDefault(); b.click(); } });
 
+// Practice view keys (full exam, partial exam, misses review): 1 to 4 pick an answer; N, Enter or the right arrow move on (clicks the same buttons)
+document.addEventListener('keydown', e => { const run = MQ || (T && !T.done && !T.rev ? T : null); if (!run || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.('input, select, textarea, button, a, [contenteditable], #atlas, figure')) return;
+  const el = $('test'); if (!el?.offsetParent) return;
+  const k = e.key, nxt = k === 'n' || k === 'N' || k === 'Enter' || k === 'ArrowRight'; let b = null;
+  if ('1234'.includes(k) && k.length === 1) { if (MQ ? MQ.ans < 0 : true) b = el.querySelector(`.opts .opt[data-o="${+k - 1}"]`); }
+  else if (nxt) b = el.querySelector(MQ ? '[data-a="next"]' : '[data-a="tnext"]:not([disabled])');
+  if (b) { e.preventDefault(); b.click(); } });
+
 // progress: shown in the area list and the strip at the top of the open area (there is no separate Progress view)
 const prog = () => { nav(); upStrip(); };
 
@@ -1436,7 +1444,8 @@ const mockHist = () => { const ms = Object.entries(stats().mocks).sort((a, b) =>
   const p = m => Math.round(m.s / m.n * 100), [t0, m0] = ms[0], prev = ms[1]?.[1], dlt = prev ? p(m0) - p(prev) : null;
   return `<div class="mk"><p class="mut"><strong class="mk-h">Mock exam history</strong> · latest ${p(m0)}% on ${dm(t0)}${dlt === null ? '' : dlt ? ` (${dlt > 0 ? 'up' : 'down'} ${Math.abs(dlt)} from the one before)` : ' (same as the one before)'}</p>
   <ul class="mk-hist">${ms.slice(0, 8).map(([t, m]) => `<li><span>${dm(t)}</span><span class="track" aria-hidden="true"><i style="width:${p(m)}%"></i></span><em>${p(m)}% of ${m.n}${m.out ? ' · time ran out' : ''}</em></li>`).join('')}</ul>${ms.length > 8 ? `<p class="mut">And ${ms.length - 8} earlier.</p>` : ''}</div>`; };
-const tview = () => {
+const kHint = el => { if (!(MQ ? MQ.i < MQ.qs.length : T && !T.done && !T.rev)) return; el.querySelector('.test')?.insertAdjacentHTML('beforeend', '<p class="mut kh">Keys: 1 to 4 pick an answer, N or Enter for the next question.</p>'); };
+const tview0 = () => {
   const el = $('test'); $('practice-band')?.classList.toggle('running', !!(T && !T.done));
   if (MQ) { el.innerHTML = `<div class="test" style="--c:${MQ.qs[Math.min(MQ.i, MQ.qs.length - 1)]?.d.c || 'var(--ink)'}">${quizHTML(MQ, null)}${MQ.i >= MQ.qs.length || !MQ.qs.length ? '<div class="row"><button class="btn" data-a="mdone">Done</button></div>' : ''}</div>`; markHL(el); return; }
   if (!T) { const n = bank(), w = D.reduce((s, d) => s + Math.min(d.w, d.q.length), 0), m = missCount();
@@ -1448,6 +1457,7 @@ const tview = () => {
   el.innerHTML = `<div class="test" style="--c:${q.d.c}"><div class="row" style="margin:0 0 12px"><span class="mut">Question ${T.i + 1} of ${T.qs.length} · ${q.d.s}</span><span class="sp"></span>${T.nt ? '<span class="mut">Untimed</span>' : `<span class="timer" id="tm">${s / 60 | 0}:${String(s % 60).padStart(2, '0')}</span>`}</div>${q.dg ? fig(q.dg, q.hl ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${q.o.map((o, j) => `<button class="opt${T.a[T.i] === j ? ' sel' : ''}" data-o="${j}">${o.t}</button>`).join('')}</div><div class="row">${T.quit ? '<span class="mut">End now? Unanswered questions count as wrong.</span><button class="btn" data-a="tquit">End and score</button><button class="btn" data-a="tkeep">Keep going</button>' : '<button class="btn" data-a="tend">End test</button>'}<span class="sp"></span><button class="btn pri" data-a="tnext"${T.a[T.i] === undefined ? ' disabled' : ''}>${T.i + 1 < T.qs.length ? 'Next' : 'Finish'}</button></div></div>`;
   markHL(el);
 };
+const tview = () => { tview0(); kHint($('test')); };
 const finish = (out, early) => { clearInterval(tick); T.done = true; T.out = out; T.early = early; T.score = T.qs.reduce((s, q, i) => { const ok = T.a[i] !== undefined && q.o[T.a[i]].ok; if (T.a[i] !== undefined) record(q, ok); return s + (ok ? 1 : 0); }, 0); const t = today();
   if (T.full && !early) { const x = stats(), a = {}; T.qs.forEach((q, i) => { const r = a[q.d.id] = a[q.d.id] || [0, 0]; r[1]++; if (T.a[i] !== undefined && q.o[T.a[i]].ok) r[0]++; }); x.mocks[Date.now()] = { s: T.score, n: T.qs.length, a, out: out ? 1 : 0 }; saveStats(x); }
   document.dispatchEvent(new CustomEvent('mblex:progress')); S.last = `${T.score}/${T.qs.length} on ${t.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`; save(); prog(); tview(); };
