@@ -1,12 +1,21 @@
 {
- "commit": "88d021441fc98f73140cb4dfe5a8c35bb3a452f5",
- "short": "88d0214",
- "message": "review: eth 27 rationales + flag ben-q006 (#183)",
- "builtAt": "2026-12-25T04:30:39Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51724428986",
+ "commit": "026c4abc163b1506f67797dc7e0e3e9ccafcfdf3",
+ "short": "026c4ab",
+ "message": "audit: 2026-12-25 spot-check 10 items, expand asmt-q004 explanation (#184)",
+ "builtAt": "2026-12-25T08:37:58Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51756191592",
  "changed": true,
  "guideKB": 1144,
  "history": [
+  {
+   "commit": "026c4abc163b1506f67797dc7e0e3e9ccafcfdf3",
+   "short": "026c4ab",
+   "message": "audit: 2026-12-25 spot-check 10 items, expand asmt-q004 explanation (#184)",
+   "builtAt": "2026-12-25T08:37:58Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51756191592",
+   "changed": true,
+   "guideKB": 1144
+  },
   {
    "commit": "88d021441fc98f73140cb4dfe5a8c35bb3a452f5",
    "short": "88d0214",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49754665328",
    "changed": true,
    "guideKB": 1073
-  },
-  {
-   "commit": "3ca0360c8c489a3250027171c821b221e4372c92",
-   "short": "3ca0360",
-   "message": "review: ben 38 rationale entries (#151)",
-   "builtAt": "2026-12-16T04:28:11Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49718045937",
-   "changed": true,
-   "guideKB": 1072
   }
  ]
 }
