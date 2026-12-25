@@ -1,12 +1,21 @@
 {
- "commit": "062d78341bc2303d0fa2cacd92e3a57fab85fc5b",
- "short": "062d783",
- "message": "app: keyboard shortcuts for Practice quizzes (#182)",
- "builtAt": "2026-12-24T08:43:22Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51547692355",
+ "commit": "88d021441fc98f73140cb4dfe5a8c35bb3a452f5",
+ "short": "88d0214",
+ "message": "review: eth 27 rationales + flag ben-q006 (#183)",
+ "builtAt": "2026-12-25T04:30:39Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51724428986",
  "changed": true,
- "guideKB": 1143,
+ "guideKB": 1144,
  "history": [
+  {
+   "commit": "88d021441fc98f73140cb4dfe5a8c35bb3a452f5",
+   "short": "88d0214",
+   "message": "review: eth 27 rationales + flag ben-q006 (#183)",
+   "builtAt": "2026-12-25T04:30:39Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51724428986",
+   "changed": true,
+   "guideKB": 1144
+  },
   {
    "commit": "062d78341bc2303d0fa2cacd92e3a57fab85fc5b",
    "short": "062d783",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49718045937",
    "changed": true,
    "guideKB": 1072
-  },
-  {
-   "commit": "efc443d33b70adc0fb396785e6ef399b0625ef89",
-   "short": "efc443d",
-   "message": "diagram: realistic COPD positioning; realistic massage modality tree (#131)",
-   "builtAt": "2026-12-15T13:45:08Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49553817801",
-   "changed": true,
-   "guideKB": 1071
   }
  ]
 }
