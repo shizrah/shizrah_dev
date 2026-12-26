@@ -1,12 +1,21 @@
 {
- "commit": "d91a4a4558796dc76e4c40c8b6ba4f630a4d71ba",
- "short": "d91a4a4",
- "message": "review: prac 8 items (#185)",
- "builtAt": "2026-12-26T04:28:30Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51896415711",
+ "commit": "df8c4121f05b142d461a40a717b65a6fbaa68f36",
+ "short": "df8c412",
+ "message": "app: print view for study notes and flashcards (#186)",
+ "builtAt": "2026-12-26T08:38:50Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51922612348",
  "changed": true,
- "guideKB": 1144,
+ "guideKB": 1146,
  "history": [
+  {
+   "commit": "df8c4121f05b142d461a40a717b65a6fbaa68f36",
+   "short": "df8c412",
+   "message": "app: print view for study notes and flashcards (#186)",
+   "builtAt": "2026-12-26T08:38:50Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51922612348",
+   "changed": true,
+   "guideKB": 1146
+  },
   {
    "commit": "d91a4a4558796dc76e4c40c8b6ba4f630a4d71ba",
    "short": "d91a4a4",
@@ -265,15 +274,6 @@
    "message": "docs: licensing audit of sources and images for commercial use (#150)",
    "builtAt": "2026-12-16T15:41:49Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49835412980",
-   "changed": true,
-   "guideKB": 1074
-  },
-  {
-   "commit": "4d20a138d0b33ff73304db18d340456b09e7f3de",
-   "short": "4d20a13",
-   "message": "diagram: realistic seizure first aid; realistic business structures (#152)",
-   "builtAt": "2026-12-16T15:36:54Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49834226556",
    "changed": true,
    "guideKB": 1074
   }
