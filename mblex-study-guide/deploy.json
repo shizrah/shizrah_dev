@@ -1,12 +1,21 @@
 {
- "commit": "026c4abc163b1506f67797dc7e0e3e9ccafcfdf3",
- "short": "026c4ab",
- "message": "audit: 2026-12-25 spot-check 10 items, expand asmt-q004 explanation (#184)",
- "builtAt": "2026-12-25T08:37:58Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51756191592",
+ "commit": "d91a4a4558796dc76e4c40c8b6ba4f630a4d71ba",
+ "short": "d91a4a4",
+ "message": "review: prac 8 items (#185)",
+ "builtAt": "2026-12-26T04:28:30Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51896415711",
  "changed": true,
  "guideKB": 1144,
  "history": [
+  {
+   "commit": "d91a4a4558796dc76e4c40c8b6ba4f630a4d71ba",
+   "short": "d91a4a4",
+   "message": "review: prac 8 items (#185)",
+   "builtAt": "2026-12-26T04:28:30Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/51896415711",
+   "changed": true,
+   "guideKB": 1144
+  },
   {
    "commit": "026c4abc163b1506f67797dc7e0e3e9ccafcfdf3",
    "short": "026c4ab",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49834226556",
    "changed": true,
    "guideKB": 1074
-  },
-  {
-   "commit": "2c29eccdc07237d091b07464b5f389ee81c6c6c5",
-   "short": "2c29ecc",
-   "message": "app: filter flashcards by starred and tag (#153)",
-   "builtAt": "2026-12-16T08:37:22Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49754665328",
-   "changed": true,
-   "guideKB": 1073
   }
  ]
 }
