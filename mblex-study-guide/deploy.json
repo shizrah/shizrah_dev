@@ -1,12 +1,21 @@
 {
- "commit": "033eeb43053e347e42d3ffde1e39c43873bcd681",
- "short": "033eeb4",
- "message": "review: prac 8 items (#189)",
- "builtAt": "2026-12-28T04:31:33Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52224323557",
+ "commit": "04a58ed5113b63da09fab8923831eeaaac426e2b",
+ "short": "04a58ed",
+ "message": "app: print cheat sheet and questions-with-answers options (#190)",
+ "builtAt": "2026-12-28T08:36:33Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52257595646",
  "changed": true,
- "guideKB": 1147,
+ "guideKB": 1148,
  "history": [
+  {
+   "commit": "04a58ed5113b63da09fab8923831eeaaac426e2b",
+   "short": "04a58ed",
+   "message": "app: print cheat sheet and questions-with-answers options (#190)",
+   "builtAt": "2026-12-28T08:36:33Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52257595646",
+   "changed": true,
+   "guideKB": 1148
+  },
   {
    "commit": "033eeb43053e347e42d3ffde1e39c43873bcd681",
    "short": "033eeb4",
@@ -265,15 +274,6 @@
    "message": "audit: 2026-12-17 spot-check, reword path-q045 option (#156)",
    "builtAt": "2026-12-17T08:37:13Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50011325936",
-   "changed": true,
-   "guideKB": 1075
-  },
-  {
-   "commit": "7b490b172e975e1de5c51a5913630e41db83ef49",
-   "short": "7b490b1",
-   "message": "review: prac 48 items (#155)",
-   "builtAt": "2026-12-17T04:29:49Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49975751488",
    "changed": true,
    "guideKB": 1075
   }
