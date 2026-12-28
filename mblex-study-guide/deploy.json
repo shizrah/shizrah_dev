@@ -1,12 +1,21 @@
 {
- "commit": "26c7d3db20f795d770f275eda099b7e7d4915a5c",
- "short": "26c7d3d",
- "message": "audit: 2026-12-27 all clear, 10 spot checks pass (#188)",
- "builtAt": "2026-12-27T08:37:32Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52082095598",
+ "commit": "033eeb43053e347e42d3ffde1e39c43873bcd681",
+ "short": "033eeb4",
+ "message": "review: prac 8 items (#189)",
+ "builtAt": "2026-12-28T04:31:33Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52224323557",
  "changed": true,
- "guideKB": 1146,
+ "guideKB": 1147,
  "history": [
+  {
+   "commit": "033eeb43053e347e42d3ffde1e39c43873bcd681",
+   "short": "033eeb4",
+   "message": "review: prac 8 items (#189)",
+   "builtAt": "2026-12-28T04:31:33Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52224323557",
+   "changed": true,
+   "guideKB": 1147
+  },
   {
    "commit": "26c7d3db20f795d770f275eda099b7e7d4915a5c",
    "short": "26c7d3d",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49975751488",
    "changed": true,
    "guideKB": 1075
-  },
-  {
-   "commit": "12b43ad4ea526ec7df6d87cf7749bc2f62435b58",
-   "short": "12b43ad",
-   "message": "fix: remove unused script variables and stale doc references (#154)",
-   "builtAt": "2026-12-16T16:30:15Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/49846112770",
-   "changed": true,
-   "guideKB": 1074
   }
  ]
 }
