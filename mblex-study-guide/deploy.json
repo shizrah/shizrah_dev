@@ -1,12 +1,21 @@
 {
- "commit": "04a58ed5113b63da09fab8923831eeaaac426e2b",
- "short": "04a58ed",
- "message": "app: print cheat sheet and questions-with-answers options (#190)",
- "builtAt": "2026-12-28T08:36:33Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52257595646",
+ "commit": "47aec63243127d58066791892aaa9eabddf86f1d",
+ "short": "47aec63",
+ "message": "review: ben 5 study notes (#192)",
+ "builtAt": "2026-12-29T04:31:23Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52448866832",
  "changed": true,
  "guideKB": 1148,
  "history": [
+  {
+   "commit": "47aec63243127d58066791892aaa9eabddf86f1d",
+   "short": "47aec63",
+   "message": "review: ben 5 study notes (#192)",
+   "builtAt": "2026-12-29T04:31:23Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52448866832",
+   "changed": true,
+   "guideKB": 1148
+  },
   {
    "commit": "04a58ed5113b63da09fab8923831eeaaac426e2b",
    "short": "04a58ed",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50162605644",
    "changed": true,
    "guideKB": 1076
-  },
-  {
-   "commit": "72a6a2188dcff5dc273de7eaf694dbd1f580247a",
-   "short": "72a6a21",
-   "message": "audit: 2026-12-17 spot-check, reword path-q045 option (#156)",
-   "builtAt": "2026-12-17T08:37:13Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50011325936",
-   "changed": true,
-   "guideKB": 1075
   }
  ]
 }
