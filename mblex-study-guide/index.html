@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="b4c5186d36ffd9f3a6345a2fcb264496e195c5ab">
-<meta name="mblex-built" content="2026-12-30T04:27:52Z">
+<meta name="mblex-build" content="bf3b66005f7597a882ee97df93eaa71fdfce6518">
+<meta name="mblex-built" content="2026-12-30T08:49:43Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
@@ -2161,7 +2161,7 @@ const newList = () => { // today's plan area first, then every area interleaved 
 const mature = () => Object.values(R.c).filter(r => r.i >= 21).length;
 
 let FS = null; // flashcard session { q: [card], i, fl, seen, again }
-const startCards = () => { const due = dueList(), nw = newList().slice(0, newLeft()); FS = { q: [...A.sh(due), ...nw], i: 0, fl: false, reviewed: 0 }; };
+const startCards = area => { const due = dueList().filter(x => !area || x.d.id === area), nw = area ? [] : newList().slice(0, newLeft()); FS = { q: [...A.sh(due), ...nw], i: 0, fl: false, reviewed: 0 }; };
 // one rating path for Today's stack and the area Flashcards tab (app.js calls MBLEX_STUDY.rateCard)
 const rateId = (id, q) => {
   const was = R.c[id], t = T0();
@@ -2177,10 +2177,13 @@ const rate = q => {
   if (q < 3) FS.q.splice(Math.min(FS.i + 4, FS.q.length), 0, x); // see it again later in this session
   FS.i++; FS.fl = false;
 };
+const dueByArea = () => { const n = {}; dueList().forEach(x => { n[x.d.id] = (n[x.d.id] || 0) + 1; });
+  const rows = D.filter(d => n[d.id]); if (rows.length < 2) return '';
+  return `<p class="mut">Or clear one area's due cards only:</p><div class="row td-due">${rows.map(d => `<button class="btn sm" style="--c:${esc(d.c)}" data-s="cards" data-area="${esc(d.id)}">${esc(d.s)} <b>${esc(String(n[d.id]))}</b></button>`).join('')}</div>`; };
 const cardsHTML = () => {
   if (!FS) { const due = dueList().length, nw = Math.min(newLeft(), CARDS.filter(x => !R.c[x.k.id]).length);
     return `<p class="q">${due || nw ? `${pl(due, 'card')} due and ${nw} new` : 'Nothing due right now'}</p><p class="mut">${due || nw ? 'Rate each card honestly: Again brings it back soon, Easy pushes it weeks out.' : `Come back tomorrow. ${pl(dueTomorrow(), 'card')} due then.`}</p>
-    <div class="row">${due || nw ? '<button class="btn pri" style="--c:var(--hd)" data-s="cards">Start flashcards</button>' : ''}<label class="mut">New cards a day <select data-s="lim">${[5, 10, 15, 20, 30, 50].map(n => `<option${n === R.lim ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>`; }
+    <div class="row">${due || nw ? '<button class="btn pri" style="--c:var(--hd)" data-s="cards">Start flashcards</button>' : ''}<label class="mut">New cards a day <select data-s="lim">${[5, 10, 15, 20, 30, 50].map(n => `<option${n === R.lim ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>${dueByArea()}`; }
   if (FS.i >= FS.q.length) return `<p class="q">Stack cleared: ${pl(FS.reviewed, 'review')} today.</p><p class="mut">${pl(dueTomorrow(), 'card')} due tomorrow. ${mature()} of ${CARDS.length} cards are now mature (next review 3 weeks or more away).</p><div class="row"><button class="btn" data-s="close">Done</button></div>`;
   const x = FS.q[FS.i], rec = R.c[x.k.id], isNew = !rec;
   const btn = (q, l) => `<button class="btn${q === 4 ? ' pri' : ''}" data-r="${q}" style="--c:${x.d.c}">${l}<small class="mut"> ${ivl(sm2(rec, q).i)}</small></button>`;
@@ -2451,7 +2454,7 @@ box.addEventListener('click', e => {
   const b = e.target.closest('button, a'); if (!b || b.closest('figure')) return;
   const s = b.dataset.s, r = b.dataset.r;
   if (r) { rate(+r); render(); refocus('[data-s=flip]'); return; }
-  if (s === 'cards') { SP = null; startCards(); render(); box.querySelector('.td-work').scrollIntoView({ block: 'nearest' }); refocus('[data-s=flip]'); return; }
+  if (s === 'cards') { SP = null; startCards(b.dataset.area || null); render(); box.querySelector('.td-work').scrollIntoView({ block: 'nearest' }); refocus('[data-s=flip]'); return; }
   if (s === 'go') { A.go({ area: b.dataset.area, tab: b.dataset.tab, topic: b.dataset.topic || undefined }); return; }
   if (s === 'mock') { A.practice(); return; }
   if (s === 'misses') { if (!A.misses()) A.practice(); return; } // a timed test is running: show it rather than do nothing

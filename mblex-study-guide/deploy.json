@@ -1,12 +1,21 @@
 {
- "commit": "b4c5186d36ffd9f3a6345a2fcb264496e195c5ab",
- "short": "b4c5186",
- "message": "review: path 8 items (#194)",
- "builtAt": "2026-12-30T04:28:27Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52678694936",
+ "commit": "bf3b66005f7597a882ee97df93eaa71fdfce6518",
+ "short": "bf3b660",
+ "message": "app: due cards by area on Today (#195)",
+ "builtAt": "2026-12-30T08:50:09Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52714753731",
  "changed": true,
  "guideKB": 1149,
  "history": [
+  {
+   "commit": "bf3b66005f7597a882ee97df93eaa71fdfce6518",
+   "short": "bf3b660",
+   "message": "app: due cards by area on Today (#195)",
+   "builtAt": "2026-12-30T08:50:09Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52714753731",
+   "changed": true,
+   "guideKB": 1149
+  },
   {
    "commit": "b4c5186d36ffd9f3a6345a2fcb264496e195c5ab",
    "short": "b4c5186",
@@ -265,15 +274,6 @@
    "message": "Merge pull request #162 from shizrah/claude/project-thread-jih1ia",
    "builtAt": "2026-12-18T15:42:35Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50328934985",
-   "changed": true,
-   "guideKB": 1078
-  },
-  {
-   "commit": "905ebeeb7558ca04d6c57ca46aa23b7bd25d8008",
-   "short": "905ebee",
-   "message": "review: path 38 items (#161)",
-   "builtAt": "2026-12-18T04:29:16Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50224663337",
    "changed": true,
    "guideKB": 1078
   }
