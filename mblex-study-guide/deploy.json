@@ -1,12 +1,21 @@
 {
- "commit": "bf3b66005f7597a882ee97df93eaa71fdfce6518",
- "short": "bf3b660",
- "message": "app: due cards by area on Today (#195)",
- "builtAt": "2026-12-30T08:50:09Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52714753731",
+ "commit": "e0b79e78d6c6adf83e26e7ddc78523ad203f6ea9",
+ "short": "e0b79e7",
+ "message": "review: ben 3 items (#196)",
+ "builtAt": "2026-12-31T04:27:51Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52901076433",
  "changed": true,
  "guideKB": 1149,
  "history": [
+  {
+   "commit": "e0b79e78d6c6adf83e26e7ddc78523ad203f6ea9",
+   "short": "e0b79e7",
+   "message": "review: ben 3 items (#196)",
+   "builtAt": "2026-12-31T04:27:51Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52901076433",
+   "changed": true,
+   "guideKB": 1149
+  },
   {
    "commit": "bf3b66005f7597a882ee97df93eaa71fdfce6518",
    "short": "bf3b660",
@@ -265,15 +274,6 @@
    "message": "revert: classic serif headings and plate rules (#157) (#160)",
    "builtAt": "2026-12-18T15:45:44Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50329537968",
-   "changed": true,
-   "guideKB": 1078
-  },
-  {
-   "commit": "59f53d380cab2c82003fee7f13c79324b00de976",
-   "short": "59f53d3",
-   "message": "Merge pull request #162 from shizrah/claude/project-thread-jih1ia",
-   "builtAt": "2026-12-18T15:42:35Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50328934985",
    "changed": true,
    "guideKB": 1078
   }
