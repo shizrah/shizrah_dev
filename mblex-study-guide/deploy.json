@@ -1,12 +1,21 @@
 {
- "commit": "e0b79e78d6c6adf83e26e7ddc78523ad203f6ea9",
- "short": "e0b79e7",
- "message": "review: ben 3 items (#196)",
- "builtAt": "2026-12-31T04:27:51Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52901076433",
+ "commit": "c51b29957e57d7e499799414da6c65338e055f23",
+ "short": "c51b299",
+ "message": "audit: 2026-12-31 all clear, 10 spot checks pass (#197)",
+ "builtAt": "2026-12-31T08:37:37Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52932316110",
  "changed": true,
  "guideKB": 1149,
  "history": [
+  {
+   "commit": "c51b29957e57d7e499799414da6c65338e055f23",
+   "short": "c51b299",
+   "message": "audit: 2026-12-31 all clear, 10 spot checks pass (#197)",
+   "builtAt": "2026-12-31T08:37:37Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/52932316110",
+   "changed": true,
+   "guideKB": 1149
+  },
   {
    "commit": "e0b79e78d6c6adf83e26e7ddc78523ad203f6ea9",
    "short": "e0b79e7",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50497951013",
    "changed": true,
    "guideKB": 1079
-  },
-  {
-   "commit": "e94693f5aa2dde374f8a2326c07fcbc4aee84f4c",
-   "short": "e94693f",
-   "message": "revert: classic serif headings and plate rules (#157) (#160)",
-   "builtAt": "2026-12-18T15:45:44Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50329537968",
-   "changed": true,
-   "guideKB": 1078
   }
  ]
 }
