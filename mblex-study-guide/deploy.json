@@ -1,12 +1,21 @@
 {
- "commit": "05d3ad9c506c298d83058d9b61f22b0f78327eaf",
- "short": "05d3ad9",
- "message": "review: kin 2 items (#199)",
- "builtAt": "2027-01-01T04:29:25Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/53088250420",
+ "commit": "6f5c6700dcfd9c83940936fb2350d7fd62a655d0",
+ "short": "6f5c670",
+ "message": "fix: freshness queue counts open source-links issue; hold 4 NIAMS sources for replacement (#198)",
+ "builtAt": "2027-01-01T11:41:14Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/53133113351",
  "changed": true,
  "guideKB": 1150,
  "history": [
+  {
+   "commit": "6f5c6700dcfd9c83940936fb2350d7fd62a655d0",
+   "short": "6f5c670",
+   "message": "fix: freshness queue counts open source-links issue; hold 4 NIAMS sources for replacement (#198)",
+   "builtAt": "2027-01-01T11:41:14Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/53133113351",
+   "changed": true,
+   "guideKB": 1150
+  },
   {
    "commit": "05d3ad9c506c298d83058d9b61f22b0f78327eaf",
    "short": "05d3ad9",
@@ -267,15 +276,6 @@
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50505909394",
    "changed": true,
    "guideKB": 1093
-  },
-  {
-   "commit": "8e52862a686cd062066aade327a605c0c895f96e",
-   "short": "8e52862",
-   "message": "review: asmt 47 items (#164)",
-   "builtAt": "2026-12-19T14:34:10Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50499250850",
-   "changed": true,
-   "guideKB": 1080
   }
  ]
 }
