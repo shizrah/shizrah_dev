@@ -1,12 +1,21 @@
 {
- "commit": "6f5c6700dcfd9c83940936fb2350d7fd62a655d0",
- "short": "6f5c670",
- "message": "fix: freshness queue counts open source-links issue; hold 4 NIAMS sources for replacement (#198)",
- "builtAt": "2027-01-01T11:41:14Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/53133113351",
+ "commit": "cc1c51b54359e54dcb520e26c1d4694aac935a84",
+ "short": "cc1c51b",
+ "message": "review: prac 1 rationale (#200)",
+ "builtAt": "2027-01-02T04:29:14Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/53248015165",
  "changed": true,
  "guideKB": 1150,
  "history": [
+  {
+   "commit": "cc1c51b54359e54dcb520e26c1d4694aac935a84",
+   "short": "cc1c51b",
+   "message": "review: prac 1 rationale (#200)",
+   "builtAt": "2027-01-02T04:29:14Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/53248015165",
+   "changed": true,
+   "guideKB": 1150
+  },
   {
    "commit": "6f5c6700dcfd9c83940936fb2350d7fd62a655d0",
    "short": "6f5c670",
@@ -265,15 +274,6 @@
    "message": "ci: weekly workflow to prune finished branches (#168)",
    "builtAt": "2026-12-19T16:02:49Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50508124637",
-   "changed": true,
-   "guideKB": 1093
-  },
-  {
-   "commit": "5438482213c48562ea465a02d7736a1e3888ce8a",
-   "short": "5438482",
-   "message": "app: Atlas View menu, drills, focus and 360 turn (mockup, draft) (#166)",
-   "builtAt": "2026-12-19T15:40:08Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50505909394",
    "changed": true,
    "guideKB": 1093
   }
