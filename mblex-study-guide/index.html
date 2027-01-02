@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="mblex-build" content="cc1c51b54359e54dcb520e26c1d4694aac935a84">
-<meta name="mblex-built" content="2027-01-02T04:28:43Z">
+<meta name="mblex-build" content="f041209563fb104674aca95c06bb99b3e519ef1a">
+<meta name="mblex-built" content="2027-01-02T08:38:13Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#7d1f2b">
@@ -1283,6 +1283,7 @@ const openT = new Set();
 let cur = 0, tab = 'notes', deck = [], ci = 0, fl = false, qz = null, cf = 'all', qf = 'all', MT = null; // cf: flashcard filter 'all' | 'learning' (not known yet) | 'due' (due today)
 const dgMode = {};
 // cards due today come from the SM-2 schedule in study.js (null until it has loaded)
+const nextDueNote = d => { const n = window.MBLEX_STUDY?.nextDue?.(d.k.map(k => k.id)); if (!n) return ''; const dt = new Date(...n.date.split('-').map((v, i) => i === 1 ? v - 1 : +v)); return ` Next card due ${n.days === 1 ? 'tomorrow' : 'in ' + n.days + ' days'} (${dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}).`; };
 const isDue = id => !!window.MBLEX_STUDY?.isDue?.(id), dueN = d => d.k.filter(k => isDue(k.id)).length;
 // phones get a one-line area picker (select) in place of the wrapped area buttons; both stay in the DOM and CSS shows one
 // progress per area: flashcards rated Good or Easy last time, and the last answer to each question (same rule as readiness)
@@ -1350,7 +1351,7 @@ const body = () => {
   if (tab === 'cards') {
     const known = d.k.filter(k => S.kc[k.id]).length;
     const filt = `<div class="row" style="margin:0 0 8px"><button class="btn" data-a="all" aria-pressed="${cf === 'all'}">All cards (${d.k.length})</button><button class="btn" data-a="learning" aria-pressed="${cf === 'learning'}">Not known yet (${d.k.length - known})</button><button class="btn" data-a="due" aria-pressed="${cf === 'due'}">Due today (${dueN(d)})</button>${stars() ? `<button class="btn" data-a="starf" aria-pressed="${cf === 'star'}">Starred (${d.k.filter(k => stars().has(k.id)).length})</button>` : ''}${areaTags(d).map(t => `<button class="btn" data-a="tagf" data-tg="${esc(t)}" aria-pressed="${cf === 'tag:' + t}">${esc(t)} (${d.k.filter(k => k.tg.includes(t)).length})</button>`).join('')}<span class="mut">${d.k.filter(x => x.st === 'reviewed').length} of ${d.k.length} reviewed</span></div><p class="mut" style="margin:0 0 14px">Your rating schedules the card in your daily flashcards on Today, the same as rating it there.</p>`;
-    if (!deck.length) return filt + `<p class="mut">${cf === 'learning' ? 'You rated every card here Good or Easy last time. Switch to All cards to keep reviewing.' : cf === 'star' ? 'No starred cards in this area yet. Star a card while studying, then come back here to review just those.' : cf.startsWith('tag:') ? 'No cards with that tag in this area.' : cf === 'due' ? `Nothing due in this area today.${window.MBLEX_STUDY?.isDue ? ' Cards you rate come back here on their due date.' : ''} Switch to All cards to study ahead.` : 'No flashcards in this area yet.'}</p>`;
+    if (!deck.length) return filt + `<p class="mut">${cf === 'learning' ? 'You rated every card here Good or Easy last time. Switch to All cards to keep reviewing.' : cf === 'star' ? 'No starred cards in this area yet. Star a card while studying, then come back here to review just those.' : cf.startsWith('tag:') ? 'No cards with that tag in this area.' : cf === 'due' ? `Nothing due in this area today.${window.MBLEX_STUDY?.isDue ? ' Cards you rate come back here on their due date.' : ''}${nextDueNote(d)} Switch to All cards to study ahead.` : 'No flashcards in this area yet.'}</p>`;
     const k = d.k[deck[ci]];
     return `${filt}${k.dg ? fig(k.dg, k.hl ? 'hl' : 'show', k.hl) : ''}<button class="flip${fl ? ' back' : ''}" id="flip" aria-live="polite">${fl ? k.b : k.f}<small>${fl ? 'Answer' : 'Tap to flip'}</small></button>
     <div class="row">${fl ? [[1, 'Again'], [3, 'Hard'], [4, 'Good'], [5, 'Easy']].map(([q, l]) => `<button class="btn${q === 4 ? ' pri' : ''}" data-a="rate" data-q="${q}">${l}${ivl(k.id, q)}</button>`).join('') : '<button class="btn pri" data-a="show">Show answer</button>'}<span class="sp"></span><button class="btn" data-a="shuffle">Shuffle</button>${star(k.id)}</div>
@@ -2513,7 +2514,9 @@ window.MBLEX_STUDY = { sm2, gen, ics, setStart, planStart: () => P.start || '', 
     return { v, label: RLAB[v] || '', flag: mm === 'low' ? `your score is ${Math.round(a.raw * 100)}%` : mm === 'high' ? `your score is ${Math.round(a.raw * 100)}%, maybe stronger than you think` : '' }; },
   rateCard: (id, q) => { rateId(id, q); A.prog(); if (!FS) render(); else renderReady(); },
   preview: (id, q) => ivl(sm2(R.c[id], q).i),
-  isDue: id => !!R.c[id] && R.c[id].d <= T0() };
+  isDue: id => !!R.c[id] && R.c[id].d <= T0(),
+  // earliest future due date among these card ids: {date: 'YYYY-MM-DD', days} or null when none is scheduled ahead
+  nextDue: ids => { const t = T0(), f = ids.map(i => R.c[i] && R.c[i].d).filter(d => d && d > t).sort()[0]; if (!f) return null; const [y, m, d] = f.split('-').map(Number); return { date: f, days: Math.round((new Date(y, m - 1, d) - new Date(...t.split('-').map((v, i) => i === 1 ? v - 1 : +v))) / 864e5) }; } };
 document.dispatchEvent(new Event('mblex:srs')); // app.js redraws the area list with due counts
 };
 if (window.MBLEX_APP) start(); else document.addEventListener('mblex:ready', start, { once: true });

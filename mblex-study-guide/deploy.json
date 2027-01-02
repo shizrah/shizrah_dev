@@ -1,12 +1,21 @@
 {
- "commit": "cc1c51b54359e54dcb520e26c1d4694aac935a84",
- "short": "cc1c51b",
- "message": "review: prac 1 rationale (#200)",
- "builtAt": "2027-01-02T04:29:14Z",
- "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/53248015165",
+ "commit": "f041209563fb104674aca95c06bb99b3e519ef1a",
+ "short": "f041209",
+ "message": "app: show when the next card is due in an empty Due today deck (#201)",
+ "builtAt": "2027-01-02T08:38:42Z",
+ "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/53273023894",
  "changed": true,
  "guideKB": 1150,
  "history": [
+  {
+   "commit": "f041209563fb104674aca95c06bb99b3e519ef1a",
+   "short": "f041209",
+   "message": "app: show when the next card is due in an empty Due today deck (#201)",
+   "builtAt": "2027-01-02T08:38:42Z",
+   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/53273023894",
+   "changed": true,
+   "guideKB": 1150
+  },
   {
    "commit": "cc1c51b54359e54dcb520e26c1d4694aac935a84",
    "short": "cc1c51b",
@@ -265,15 +274,6 @@
    "message": "diagram: outlines for gait cycle, ROM, boundaries, sliding filament (#167)",
    "builtAt": "2026-12-19T16:19:41Z",
    "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50509912283",
-   "changed": true,
-   "guideKB": 1093
-  },
-  {
-   "commit": "76de84bfe6482329f69a59dcaeb2754b5005093d",
-   "short": "76de84b",
-   "message": "ci: weekly workflow to prune finished branches (#168)",
-   "builtAt": "2026-12-19T16:02:49Z",
-   "ciRunUrl": "https://github.com/shizrah/mblex-study-guide/actions/runs/50508124637",
    "changed": true,
    "guideKB": 1093
   }
